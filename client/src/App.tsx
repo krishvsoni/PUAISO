@@ -7,11 +7,13 @@ function App() {
   return (
     <>
       <div>
-        <a href="https://puaisociety-thepuaisocietys-projects.vercel.app/" target="_blank">
-          <img src="https://puaisociety-thepuaisocietys-projects.vercel.app/assets/brain-3doaVnYa.png" className="logo" alt="puaiso" />
+        
+        <a href="https://paruluniversity.ac.in" target="_blank">
+          <img src="https://digitalbighit.com/wp-content/uploads/2022/06/portfolio-01-2048x1908.png" className="logo pu" alt="pu" />
         </a>
-        <a href="https://react.dev" target="_blank">
-          <img src="https://logowik.com/content/uploads/images/parul-university9542.jpg" className="logo react" alt="pu" />
+
+        <a href="https://puaisociety-thepuaisocietys-projects.vercel.app/" target="_blank">
+          <img src="https://puaisociety-thepuaisocietys-projects.vercel.app/assets/brain-3doaVnYa.png" className="logo puaiso" alt="puaiso" />
         </a>
       </div>
       <h1>Welcome To The PUAISO</h1>
@@ -20,11 +22,11 @@ function App() {
           click me  {count}
         </button>
         <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
+
         </p>
       </div>
       <p className="read-the-docs">
-        Will Launch Sooon
+        Will Launch Sooon 👾
       </p>
     </>
   )
