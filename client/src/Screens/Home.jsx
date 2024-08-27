@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import  { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const Home = () => {
@@ -57,10 +57,10 @@ const Home = () => {
             <Link to="/"><p>PUAISO</p></Link>
           </div>
           <nav className="flex space-x-8 text-gray-600">
-            <a href="#" className="hover:text-black ml-[50px]">
+            <a href="/events" className="hover:text-black ml-[50px]">
               Event
             </a>
-            <a href="#" className="hover:text-black">
+            <a href="" className="hover:text-black">
               Workshop
             </a>
             <a href="#" className="hover:text-black">
