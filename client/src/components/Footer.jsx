@@ -1,0 +1,92 @@
+import React from "react";
+
+const Footer = () => {
+  return (
+    <footer className=" text-white">
+      {/* Top Section */}
+      <div className="container mx-auto p-3 rounded-[20px] md:p-20 lg:p-10 bg-[#2F2F2F]">
+        <div className="flex flex-col md:flex-row justify-between">
+          {/* Left Side */}
+          <div className="flex flex-col space-y-7 md:w-1/2">
+            <h1 className="font-bold text-2xl pl-[120px]">PUAISO</h1>
+            <div className="flex space-x-[60px] pl-12">
+              <nav className="space-y-7 text-gray-400 font-semibold">
+                <a href="#" className="block">
+                  About Us
+                </a>
+                <a href="#" className="block">
+                  Work with us
+                </a>
+                <a href="#" className="block">
+                  Contact us
+                </a>
+              </nav>
+              <nav className="space-y-7 text-gray-400 font-semibold">
+                <a href="#" className="block">
+                  Vision
+                </a>
+                <a href="#" className="block">
+                  Mission
+                </a>
+              </nav>
+            </div>
+          </div>
+
+          {/* Social Media */}
+          <div className="flex flex-col items-center pt-4 md:mt-[40px] md:w-1/2">
+            <h1 className="font-bold text-xl">Social Media</h1>
+            <div className="flex space-x-4 mt-4 ">
+              <a href="#" className="bg-gray-700 rounded-full">
+                <img
+                  src="/facebook.png"
+                  alt="Facebook"
+                  className="h-full w-full"
+                />
+              </a>
+              <a href="#" className="bg-gray-700 rounded-full">
+                <img src="/twitter.png" alt="X" className="h-full w-full" />
+              </a>
+              <a href="#" className="bg-gray-700 rounded-full">
+                <img
+                  src="/linkedin.png"
+                  alt="LinkedIn"
+                  className="h-full w-full"
+                />
+              </a>
+              <a href="#" className="bg-gray-700 rounded-full">
+                <img src="/insta.png" alt="Instagram" className="h-full w-full" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* PUAISO Text */}
+      <div className="flex justify-center py-1 px-2 lg:py-8">
+        <img
+          src="/PUAISO.png" // Replace with the actual path to your PUAISO image
+          alt="PUAISO"
+          className="h-auto w-full max-w-[1350px]" // Adjust the height as needed
+        />
+      </div>
+
+      {/* Bottom Links */}
+      <div className="flex justify-between items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[12px] lg:px-10 lg:text-[17px]">
+        <p>Copyright 2024 PUAISO</p>
+        <div className="flex space-x-4">
+          <a href="#" className="hover:underline">
+            Term Of Use
+          </a>
+          <a href="#" className="hover:underline">
+            Privacy Policy
+          </a>
+          <a href="#" className="hover:underline">
+            Licensing
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

@@ -10,9 +10,9 @@ const Profile = ({ closePopup }) => {
       ></div>
 
       {/* Profile Popup Content */}
-      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[700px] h-[500px] flex p-8 ml-[700px] border-2 border-white">
+      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-full md:w-[700px] lg:w-[500px] xl:w-[600px] sm:w-[300px] lg:h-[400px] flex flex-wrap p-2 border-2 border-white xl:right-[-380px] lg:top-[-70px] top-[-10px]">
         {/* Left side: Avatar and user details */}
-        <div className="flex flex-col items-center justify-center w-1/2">
+        <div className="flex flex-col items-center justify-center w-full md:w-1/2 xl:w-1/2">
           <img
             src="/profilephoto.png"
             alt="User Avatar"
@@ -28,12 +28,12 @@ const Profile = ({ closePopup }) => {
         </div>
 
         {/* Right side: Profile details */}
-        <div className="flex flex-col justify-center w-1/2 ml-8">
+        <div className="flex flex-col justify-center w-full md:w-1/2 xl:w-1/2 lg:px-0 px-9 mb-2 md:ml-0 xl:ml-0">
           <div className="mb-4">
             <h3 className="text-black">Program</h3>
             <input
               type="text"
-              className="border border-gray-300 rounded-[15px] p-2 text-gray-800 shadow-lg w-[250px] mt-2"
+              className="border border-gray-300 rounded-[15px] p-2 text-gray-800 shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
               placeholder="Enter Program"
               defaultValue="XYZ"
             />
@@ -42,7 +42,7 @@ const Profile = ({ closePopup }) => {
             <h3 className="text-black">Course</h3>
             <input
               type="text"
-              className="border border-gray-300 rounded-[15px] p-2 text-gray-800 shadow-lg w-[250px] mt-2"
+              className="border border-gray-300 rounded-[15px] p-2 text-gray-800 shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
               placeholder="Enter Course"
               defaultValue="----"
             />
@@ -51,12 +51,12 @@ const Profile = ({ closePopup }) => {
             <h3 className="text-black">Semester</h3>
             <input
               type="text"
-              className="border border-gray-300 rounded-[15px] p-2 text-gray-800 shadow-lg w-[250px] mt-2"
+              className="border border-gray-300 rounded-[15px] p-2 text-gray-800 shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
               placeholder="Enter Semester"
               defaultValue="----"
             />
           </div>
-          <button className="bg-black text-white py-2 px-6 rounded-[15px] mt-8 w-[250px]">
+          <button className="bg-black text-white py-2 px-6 rounded-[15px] mt-8 w-full xl:w-[250px] sm:w-full">
             Change Password
           </button>
         </div>
