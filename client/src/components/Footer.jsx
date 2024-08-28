@@ -4,13 +4,13 @@ const Footer = () => {
   return (
     <footer className=" text-white">
       {/* Top Section */}
-      <div className="container mx-auto p-3 rounded-[20px] md:p-20 lg:p-10 bg-[#2F2F2F]">
+      <div className="container mx-auto p-3 rounded-[40px] md:p-20 lg:p-10 bg-[#000000] opacity-[82%]">
         <div className="flex flex-col md:flex-row justify-between">
           {/* Left Side */}
           <div className="flex flex-col space-y-7 md:w-1/2">
-            <h1 className="font-bold text-2xl pl-[120px]">PUAISO</h1>
-            <div className="flex space-x-[60px] pl-12">
-              <nav className="space-y-7 text-gray-400 font-semibold">
+            <h1 className="font-extrabold text-[21px] tracking-[2%] roboto-flex">PUAISO</h1>
+            <div className="flex space-x-[60px]">
+              <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
                 <a href="#" className="block">
                   About Us
                 </a>
@@ -21,7 +21,7 @@ const Footer = () => {
                   Contact us
                 </a>
               </nav>
-              <nav className="space-y-7 text-gray-400 font-semibold">
+              <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
                 <a href="#" className="block">
                   Vision
                 </a>
@@ -34,7 +34,7 @@ const Footer = () => {
 
           {/* Social Media */}
           <div className="flex flex-col items-center pt-4 md:mt-[40px] md:w-1/2">
-            <h1 className="font-bold text-xl">Social Media</h1>
+            <h1 className="font-extrabold text-[21px] tracking-[2%] roboto-flex">Social Media</h1>
             <div className="flex space-x-4 mt-4 ">
               <a href="#" className="bg-gray-700 rounded-full">
                 <img
