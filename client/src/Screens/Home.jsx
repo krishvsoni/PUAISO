@@ -1,5 +1,7 @@
-import  { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 const Home = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -27,59 +29,31 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-purple-200 to-blue-100 min-h-screen p-5">
+    <div className="bg-gradient-to-r from-purple-200 to-blue-100 min-h-screen lg:p-5">
       {/* Go to Top Button */}
       {isVisible && (
         <button
           onClick={scrollToTop}
           className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
         >
-          <img
-            src="/gototop.png"
-            alt="Go to Top"
-            className="h-6 w-6"
-          />
+          <img src="/gototop.png" alt="Go to Top" className="h-6 w-6" />
         </button>
       )}
-      <h1 className="text-white text-[12rem] font-bold opacity-50 absolute top-[440px] left-[250px] flex flex-col items-center justify-center z-0">
+      <h1 className="text-white text-[5rem] lg:text-[12rem] font-bold opacity-50 mt-[-2rem] absolute top-[950px] lg:top-[500px] left-[60px] lg:left-[250px] flex flex-col items-center justify-center z-0">
         FUTURE
       </h1>
-      <h2 className="text-white text-[12rem] font-bold opacity-50 mt-[-2rem] absolute top-[680px] left-[570px] flex flex-col items-center justify-center z-0">
+      <h2 className="text-white text-[5rem] lg:text-[12rem] font-bold opacity-50 mt-[-2rem] absolute top-[1050px] lg:top-[700px] left-[100px] lg:left-[710px] flex flex-col items-center justify-center z-0">
         TECH
       </h2>
-      <h1 className="text-white text-[13rem] tracking-[0.15em] font-bold opacity-50 absolute top-[1360px] left-[150px] flex flex-col items-center justify-center z-0">
+      <h1 className="text-white text-[4rem] lg:text-[12rem] font-bold opacity-50 mt-[-2rem] absolute top-[1950px] lg:top-[1480px] left-[60px] lg:left-[270px] flex flex-col items-center justify-center z-0">
         NUMBERS
       </h1>
-      <header className="flex justify-between items-center p-3 backdrop-blur-lg shadow-lg rounded-[30px] z-10">
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center gap-3">
-            <img src="logo.png" alt="PUAISO Logo" className="h-10" />
-            <Link to="/"><p>PUAISO</p></Link>
-          </div>
-          <nav className="flex space-x-8 text-gray-600">
-            <a href="/events" className="hover:text-black ml-[50px]">
-              Event
-            </a>
-            <a href="" className="hover:text-black">
-              Workshop
-            </a>
-            <a href="#" className="hover:text-black">
-              Seminar
-            </a>
-          </nav>
-        </div>
-        <div className="flex items-center space-x-4">
-          <p className="text-gray-600">Already a member?</p>
-          <Link to="/login"><button className="bg-black text-white px-6 py-1 rounded-full">
-            Login
-          </button></Link>
-        </div>
-      </header>
+      <Header />
 
-      <main className="container mx-auto px-6 mt-12 z-10">
-        <section className="text-center md:text-left flex flex-col md:flex-row justify-center items-center">
+      <main className="mx-auto px-6 z-10 mt-5">
+        <section className="w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center">
           <div className="space-y-6 md:w-1/2">
-            <h1 className="text-6xl font-bold text-gray-800">
+            <h1 className="text-3xl lg:text-6xl font-bold text-gray-800">
               WELCOME TO <br /> AI COMMUNITY
             </h1>
             <p className="text-gray-600">
@@ -90,14 +64,17 @@ const Home = () => {
               alike.
             </p>
             <Link to="signup">
-            <button className="flex items-center bg-black text-white py-1 px-2 rounded-full">
-              <p className="mx-4">Join the Community</p>
-              <span className="ml-3">
-                <img src="/hoarr.png" alt="" className="w-11 h-11" />
-              </span>
-            </button></Link>
+              <button className="flex items-center bg-black text-white py-1 px-4 rounded-full mt-5">
+                <p className="mx-4 text-[15px] lg:text-[17px] ">
+                  Join the Community
+                </p>
+                <span className="ml-3">
+                  <img src="/hoarr.png" alt="" className="w-11 h-11" />
+                </span>
+              </button>
+            </Link>
           </div>
-          <div className="md:w-[500px] mt-12 md:mt-0 flex-justify-start z-10">
+          <div className="w-80 md:w-[500px] mt-12 md:mt-0 flex-justify-start z-10">
             <img
               src="/hobrain.png"
               alt="AI Brain"
@@ -106,17 +83,19 @@ const Home = () => {
           </div>
         </section>
 
-        <section className="mt-1 grid grid-cols-1 md:grid-cols-2 gap-10 z-10">
-          <div className="bg-white p-3 rounded-lg shadow-lg w-[412px] flex items-center mx-[110px]">
-            <div className="flex space-x-4">
+        <section className="mt-1 grid grid-cols-1 md:grid-cols-2 ">
+          <div className="bg-white p-3 lg:p-3 xl:p-4 rounded-lg shadow-lg w-full lg:w-[412px] xl:w-[500px] mx-auto flex items-center z-10">
+            <div className="flex space-x-4 lg:space-x-6 xl:space-x-8">
               <img
                 src="/hovision.png"
                 alt="Vision"
-                className="w-24 h-auto object-cover"
+                className="w-24 lg:w-32 xl:w-40 h-auto object-cover"
               />
               <div className="z-10">
-                <h2 className="text-lg font-bold">Vision</h2>
-                <p className="text-sm text-gray-600">
+                <h2 className=" text-lg lg:text-xl xl:text-2xl font-bold">
+                  Vision
+                </h2>
+                <p className=" text-sm lg:text-base xl:text-lg text-gray-600">
                   We envision a world where AI and Web3 converge to create a
                   decentralized and intelligent ecosystem.
                 </p>
@@ -124,7 +103,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="  flex items-center h-[40px] w-[350px] mx-auto gap-0 z-10">
+          <div className="flex items-center h-[40px] w-[350px] mx-auto gap-0 z-10">
             <div className="w-[30%] h-full flex flex-col justify-center p-2">
               <h3 className="text-[10px] font-bold text-gray-800">
                 AI Technology
@@ -144,57 +123,65 @@ const Home = () => {
             </div>
           </div>
         </section>
-        <section className="mt-[150px] flex flex-col md:flex-row items-center md:justify-center ml-[120px]">
-          <div className="md:w-1/2 text-left">
-            <h1
-              className="text-gray-800 text-6xl font-bold"
-              style={{ lineHeight: "1" }}
-            >
-              JAW
-              <br />
-              DROP
-              <br />
-              PER
-            </h1>
 
-            <p className="text-gray-600 mt-4 text-[10px] w-[400px]">
-              Today marks the inaugural day of our AI Society Community, a
-              pioneering initiative founded to unite AI and Web3 enthusiasts
-              from around the globe. Our journey begins with a shared vision to
-              foster collaboration, innovation, and growth in these cutting-edge
-              fields. As we embark on this exciting adventure, we invite you to
-              join us in shaping the future of technology and making impactful
-              strides together.
-            </p>
-            <br />
-            <div className="bg-white p-3 rounded-lg shadow-lg w-[412px] flex items-center">
-              <div className="flex space-x-4">
-                <img
-                  src="/hovision.png"
-                  alt="Mission"
-                  className="w-24 h-auto object-cover"
-                />
-                <div className="z-10">
-                  <h2 className="text-lg font-bold">Mission</h2>
-                  <p className="text-[12px] text-gray-600">
-                    We envision a world where AI and Web3 converge to create a
-                    decentralized and intelligent ecosystem. This synergy will
-                    enable unprecedented advancements in automation,
-                    decision-making, and digital interactions, empowering
-                    individuals and organizations alike.
-                  </p>
+        {/* --------------------------------------------- JAW DROPPER ----------------------------------------------------- */}
+        {/* ---------------------------------------------------------------------------------------------------------------- */}
+
+        <section className="mt-[100px] flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto px-4 py-3 ">
+          <div className="md:w-1/2 text-left flex flex-col  mx-auto justify-center  py-4">
+            <div className="lg:ml-20 z-10">
+              <h1
+                className="text-gray-800 text-[45px] lg:text-[85px] font-bold"
+                style={{ lineHeight: "1" }}
+              >
+                JAW
+                <br />
+                DROP
+                <br />
+                PER
+              </h1>
+
+              <p className="text-gray-600 mt-4 text-[14px] w-fit">
+                Today marks the inaugural day of our AI Society Community, a
+                pioneering initiative founded to unite AI and Web3 enthusiasts
+                from around the globe. Our journey begins with a shared vision
+                to foster collaboration, innovation, and growth in these
+                cutting-edge fields. As we embark on this exciting adventure, we
+                invite you to join us in shaping the future of technology and
+                making impactful strides together.
+              </p>
+              <br />
+
+              <div className="bg-white p-3 rounded-lg shadow-lg min-h-fit lg:w-fit">
+                <div className="flex space-x-4">
+                  <img
+                    src="/hovision.png"
+                    alt="Mission"
+                    className="w-24 h-auto object-cover"
+                  />
+                  <div className="z-10">
+                    <h2 className="text-lg font-bold">Mission</h2>
+                    <p className="text-[12px] text-gray-600 w-fit lg:w-[350px] leading-4">
+                      We envision a world where AI and Web3 converge to create a
+                      decentralized and intelligent ecosystem. This synergy will
+                      enable unprecedented advancements in automation,
+                      decision-making, and digital interactions, empowering
+                      individuals and organizations alike.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div className="md:w-1/2 mt-10 md:mt-0 relative flex justify-center">
+
+          <div className="md:w-1/2 mt-10 md:mt-0 relative flex justify-center ">
             <div className="relative w-[80%]">
               <img
                 src="/hojdp.png" // replace with actual image path
                 alt="Person"
                 className="rounded-lg shadow-xl"
               />
-              <div className="absolute top-[27%] left-[-12%] space-y-4 text-right">
+              <div className="absolute lg:top-[27%] lg:left-[-12%] space-y-4 text-right top-[27%] left-[-25%]">
                 <div className="backdrop-blur-2xl p-3 rounded-[30px] text-white text-center shadow-2xl w-[150px] ml-auto">
                   12+ Events
                 </div>
@@ -208,93 +195,12 @@ const Home = () => {
             </div>
           </div>
         </section>
-        <section className="mt-[240px]">
+
+        {/* -------------------------------------------- Footer ---------------------------------- */}
+        {/* -------------------------------------------------------------------------------------- */}
+        <section className="lg:mt-[220px] mt-[90px] mb-1">
           {/* Footer Design */}
-          <footer className="">
-            <div className="flex flex-col md:flex-row justify-between bg-[#2F2F2F] text-white p-10 rounded-[30px]">
-              {/* Left side */}
-              <div className="flex flex-col space-y-7">
-                <h1 className="font-bold text-2xl">PUAISO</h1>
-                <div className="flex space-x-[60px]">
-                  <nav className="space-y-7 text-gray-400 font-semibold">
-                    <a href="#" className="block">
-                      About Us
-                    </a>
-                    <a href="#" className="block">
-                      Work with us
-                    </a>
-                    <a href="#" className="block">
-                      Contact us
-                    </a>
-                  </nav>
-                  <nav className="space-y-7 text-gray-400 font-semibold">
-                    <a href="#" className="block">
-                      Vision
-                    </a>
-                    <a href="#" className="block">
-                      Mission
-                    </a>
-                  </nav>
-                </div>
-              </div>
-
-              {/* Social Media */}
-              <div className="flex flex-col items-center mt-6 md:mt-[40px] mr-[260px]">
-                <h1 className="font-bold text-xl mr-[125px]">Social Media</h1>
-                <div className="flex space-x-4 mt-4 ">
-                  <a href="#" className="bg-gray-700 rounded-full">
-                    <img
-                      src="/facebook.png"
-                      alt="Facebook"
-                      className="h-full w-full"
-                    />
-                  </a>
-                  <a href="#" className="bg-gray-700 rounded-full">
-                    <img src="/twitter.png" alt="X" className="h-full w-full" />
-                  </a>
-                  <a href="#" className="bg-gray-700 rounded-full">
-                    <img
-                      src="/linkedin.png"
-                      alt="LinkedIn"
-                      className="h-full w-full"
-                    />
-                  </a>
-                  <a href="#" className="bg-gray-700 rounded-full">
-                    <img
-                      src="/insta.png"
-                      alt="Instagram"
-                      className="h-full w-full"
-                    />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* PUASIO Text */}
-            <div className="flex justify-center mt-10">
-              <img
-                src="/PUAISO.png" // Replace with the actual path to your PUAISO image
-                alt="PUAISO"
-                className="h-auto w-[1350px]" // Adjust the height as needed
-              />
-            </div>
-
-            {/* Bottom Links */}
-            <div className="flex justify-between items-center mt-10 border-t border-gray-700 bg-[#2F2F2F] text-white p-8 rounded-[30px]">
-              <p>Copyright©2024PUAISO</p>
-              <div className="flex space-x-4">
-                <a href="#" className="hover:underline">
-                  Term Of Use
-                </a>
-                <a href="#" className="hover:underline">
-                  Privacy Policy
-                </a>
-                <a href="#" className="hover:underline">
-                  Licensing
-                </a>
-              </div>
-            </div>
-          </footer>
+          <Footer />
         </section>
       </main>
     </div>

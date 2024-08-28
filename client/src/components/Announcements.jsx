@@ -1,4 +1,5 @@
 import React from "react";
+import AnnouncementCard from "./Cards/AnnouncementCard/AnnouncementCard";
 
 const Announcements = ({ closePopup }) => {
   return (
@@ -10,17 +11,9 @@ const Announcements = ({ closePopup }) => {
       ></div>
 
       {/* Announcement Popup Content */}
-      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[700px] h-[300px] p-8 ml-[450px] mb-[210px] border-2 border-white">
+      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[400px] top-[-180px] md:w-[600px] md:top-[-250px] md:right-[-20px] p-4 lg:top-[-110px] lg:right-[-150px] border-2 border-white">
         {/* Announcement Text */}
-        <div className="flex flex-col justify-center h-full">
-          <h2 className="text-lg font-bold text-black mb-4">Announcement 1</h2>
-          <p className="text-black text-md mb-4">
-            Join a vibrant community of innovators, access state-of-the-art
-            facilities, and connect with industry leaders. Our comprehensive
-            programs prepare you for exciting opportunities.
-          </p>
-          <div className="border-t border-black mt-4"></div>
-        </div>
+        <AnnouncementCard />
       </div>
     </div>
   );
