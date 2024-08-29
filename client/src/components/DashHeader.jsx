@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 const DashHeader = ({
@@ -20,13 +20,19 @@ const DashHeader = ({
   return (
     <header class="flex justify-between items-center py-2 px-4 lg:px-6 xl:px-8 backdrop-blur-lg shadow-lg rounded-[30px] z-10 relative">
       <div class="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
-        <div class="flex items-center gap-3">
-          <img src="logo.png" alt="PUAISO Logo" class="h-10 lg:h-12 xl:h-14" />
+        <div className="flex items-center gap-2">
+          <img
+            src="logo.png"
+            alt="PUAISO Logo"
+            className="h-10 lg:h-12 xl:h-14"
+          />
           <Link to="/dashboard">
-            <p class="text-lg lg:text-xl xl:text-2xl">PUAISO</p>
+            <p className="text-[#3E3F4E] text-[36px] font-extrabold roboto-flex lg:text-xl xl:text-2xl">
+              PUAISO
+            </p>
           </Link>
         </div>
-        <nav class="lg:flex hidden space-x-8 text-gray-600">
+        <nav class="lg:flex hidden space-x-8 font-bold text-[#87868A]">
           <Link to="/events#event" class="hover:text-black">
             Event
           </Link>
@@ -63,7 +69,7 @@ const DashHeader = ({
         <div className="lg:hidden flex items-center space-x-2">
           <button
             aria-label="Toggle navigation menu"
-            className="flex justify-center w-8 h-8 bg-black rounded-xl"
+            className="flex justify-center w-8 h-8 rounded-xl"
             onClick={handleToggle}
           >
             <svg
@@ -71,7 +77,7 @@ const DashHeader = ({
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className="text-white"
+              className="text-black"
             >
               <line x1="4" y1="8" x2="20" y2="8" />
               <line x1="4" y1="12" x2="20" y2="12" />
@@ -82,15 +88,19 @@ const DashHeader = ({
       </div>
       {/* Dropdown Menu with Blur Background */}
       {isMenuOpen && (
-        <div className="absolute right-6 top-[67px] backdrop-blur-[300px]  flex flex-row bg-gradient-to-r from-purple-300 to-blue-200 z-40">
-          <nav className="flex flex-col  text-black font-medium text-xl w-[120px] space-y-2">
-            <Link to="/event" className="hover:text-gray-300 ">
+        <div className="absolute right-3 top-[67px] backdrop-blur-[300px]  flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
+          <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
+            <Link to="/event" className="outfit" style={{ color: "#29292B" }}>
               Event
             </Link>
-            <Link to="/workshop" className="hover:text-gray-300">
+            <Link
+              to="/workshop"
+              className="outfit"
+              style={{ color: "#29292B" }}
+            >
               Workshop
             </Link>
-            <Link to="/seminar" className="hover:text-gray-300">
+            <Link to="/seminar" className="outfit" style={{ color: "#29292B" }}>
               Seminar
             </Link>
           </nav>

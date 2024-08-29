@@ -24,19 +24,33 @@ const Otp = () => {
       <div className="flex flex-col justify-center h-screen bg-gradient-to-b from-purple-100 to-blue-100">
         <div className="absolute top-9 left-9 flex ">
           <div className="flex w-fit gap-2 items-center text-gray-800 ">
-            <img src="/logo.png" alt="PUAISO Logo" />
+            <img
+              src="/logo.png"
+              alt="PUAISO Logo"
+              className="h-10 lg:h-12 xl:h-14"
+            />
             <Link to="/">
-              <p className="text-3xl font-bold text-gray-800">PUAISO</p>
+              <p
+                className="text-3xl roboto-flex font-extrabold"
+                style={{ color: "#3E3F4E" }}
+              >
+                PUAISO
+              </p>
             </Link>
           </div>
         </div>
 
         <div className="flex flex-col items-center justify-center space-y-8">
           <div className="text-center">
-            <h1 className="text-5xl md:text-8xl font-bold text-gray-800">
+            <h1
+              className="text-5xl md:text-8xl font-bold outfit"
+              style={{ color: "#3E3F4E" }}
+            >
               VERIFICATION
             </h1>
-            <p className="text-gray-800 mt-2">Please Enter 4-Digit OTP</p>
+            <p className="outfit mt-2" style={{ color: "#29292B" }}>
+              Please Enter 4-Digit OTP
+            </p>
           </div>
 
           <form
@@ -60,7 +74,10 @@ const Otp = () => {
               })}
             </div>
 
-            <div className="flex justify-end w-full px-8 text-sm text-gray-400">
+            <div
+              className="flex justify-end w-full px-8 text-sm inter opacity-45"
+              style={{ color: "#29292B" }}
+            >
               <a href="#" className="hover:text-blue-800 underline">
                 Resend
               </a>
@@ -68,21 +85,21 @@ const Otp = () => {
 
             <button
               type="submit"
-              className="w-64 md:w-72 py-3 text-white bg-black rounded-full focus:outline-none hover:bg-gray-800"
+              className="w-64 md:w-72 py-3 text-white bg-black rounded-full focus:outline-none inter font-semibold hover:bg-gray-800"
             >
               Submit
             </button>
 
-            <a
-              href="#"
-              className="w-64 md:w-72 text-center py-3 text-sm text-gray-600 bg-gray-100 hover:text-gray-800 rounded-full focus:outline-none"
+            <button
+              className="w-full px-4 py-2 bg-white bg-opacity-20 border-white border-2 rounded-full focus:outline-none inter font-semibold"
+              style={{ color: "#29292B" }}
             >
-              <Link to="/dashboard"> Sign In </Link>
-            </a>
+              Sign In
+            </button>
           </form>
 
           <div className="text-center flex items-center justify-end mt-12">
-            <p className="text-2xl font-extrabold text-gray-800 ">Verified</p>
+            <p className="text-2xl font-extrabold roboto-flex" style={{ color: "#29292B" }}>Verified</p>
             <img
               src="/verified.png"
               alt="Verified Icon"
