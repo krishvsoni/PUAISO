@@ -13,7 +13,7 @@ const SignUp = () => {
 
   return (
     <>
-      <div className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-purple-200 to-blue-100 justify-center items-center px-4">
+      <div className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
         {/* Left Part */}
         <div className="left-part w-full md:w-[50%] p-4 md:p-0 ">
           <div className="absolute top-9 left-9 flex ">

@@ -51,7 +51,7 @@ const Events = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-pink-50 to-blue-100 min-h-screen lg:p-5">
+    <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5">
       {isVisible && (
         <button
           onClick={scrollToTop}
