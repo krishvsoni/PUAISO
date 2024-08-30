@@ -93,8 +93,8 @@ const transporter = nodemailer.createTransport({
   port: 465,
   secure: true,
   auth: {
-    user: "vikivahane@gmail.com", 
-    pass: "esuyeiwlctlgicts", 
+     user: process.env.EMAIL,
+    pass: process.env.EMAIL_PASSWORD,
   },
   tls: {
     rejectUnauthorized: false,
