@@ -90,17 +90,17 @@ const DashHeader = ({
       {isMenuOpen && (
         <div className="absolute right-3 top-[67px] backdrop-blur-[300px]  flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
-            <Link to="/event" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#event" className="outfit" style={{ color: "#29292B" }}>
               Event
             </Link>
             <Link
-              to="/workshop"
+              to="/workshops#workshop"
               className="outfit"
               style={{ color: "#29292B" }}
             >
               Workshop
             </Link>
-            <Link to="/seminar" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/seminars#seminar" className="outfit" style={{ color: "#29292B" }}>
               Seminar
             </Link>
           </nav>

@@ -33,7 +33,7 @@ const Profile = ({ closePopup }) => {
             <h3 className="text-[#3E3F4E] outfit">Program</h3>
             <input
               type="text"
-              className="border border-gray-300 rounded-[15px] p-2 text-[#D9D9D9] inter shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
+              className="border border-gray-300 rounded-[15px] p-2  inter shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
               placeholder="Enter Program"
               defaultValue="XYZ"
             />
@@ -42,7 +42,7 @@ const Profile = ({ closePopup }) => {
             <h3 className="text-[#3E3F4E] outfit">Course</h3>
             <input
               type="text"
-              className="border border-gray-300 rounded-[15px] p-2 text-[#D9D9D9] inter shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
+              className="border border-gray-300 rounded-[15px] p-2  inter shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
               placeholder="Enter Course"
               defaultValue="----"
             />
@@ -51,7 +51,7 @@ const Profile = ({ closePopup }) => {
             <h3 className="text-[#3E3F4E] outfit">Semester</h3>
             <input
               type="text"
-              className="border border-gray-300 rounded-[15px] p-2 text-[#D9D9D9] inter shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
+              className="border border-gray-300 rounded-[15px] p-2 inter shadow-lg w-full xl:w-[250px] sm:w-full mt-2"
               placeholder="Enter Semester"
               defaultValue="----"
             />
