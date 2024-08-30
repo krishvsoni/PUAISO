@@ -50,14 +50,18 @@ const Home = () => {
       </p>
       <Header />
 
-      <main className="mx-auto px-4 z-10 mt-5">
-        <section className="w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center">
+      <main className="mx-auto md:px-4 z-10 mt-5">
+        <section className="w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center lg:px-0 px-4">
           <div className="space-y-6 md:w-1/2">
             <p className="text-3xl md:text-[42px] lg:leading-[105px] lg:text-[95px] lg:tracking-[1%] font-bold text-[#3E3F4E] outfit">
               WELCOME TO AI COMMUNITY
             </p>
             <p className="text-[#858585] outfit text-sm md:text-base lg:text-lg leading-relaxed tracking-wide md:pr-16">
-              We envision a world where AI and Web3 converge to create a decentralized and intelligent ecosystem. This synergy will enable unprecedented advancements in automation, decision-making, and digital interactions, empowering individuals and organizations alike.
+              We envision a world where AI and Web3 converge to create a
+              decentralized and intelligent ecosystem. This synergy will enable
+              unprecedented advancements in automation, decision-making, and
+              digital interactions, empowering individuals and organizations
+              alike.
             </p>
             <Link to="signup">
               <button className="relative flex items-center bg-black text-white py-2 px-6 rounded-full mt-5 w-full md:w-[328px] h-[69px]">
@@ -79,24 +83,34 @@ const Home = () => {
           </div>
         </section>
 
-        <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:mr-72">
+        <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:mr-72 lg:px-0 px-4">
           <div className="bg-white p-3 lg:p-4 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10">
             <div className="flex space-x-4">
-                <div>
-                  <img src="/hovision.png" alt="vision" className="w-32 h-32"/>
-                </div>
-                <div>
-                  <p className="outfit text-[15px] lg:text-[22.4px]">Vision</p>
-                  <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">We envision a future where artificial <br/>intelligence serves as a powerful tool to <br/>
-                   enhance human potential, foster creativity, <br/>
-                   and drive meaningful innovation. Our <br/>
-                   community is committed to making AI <br/>
-                  accessible, ethical, and impactful, <br/>
-                  empowering individuals and organizations <br/>
-                  to harness its full potential for
-                   the betterment of society.</p>
-                  <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">We envision a future where artificial intelligence <br />serves as a powerful tool to enhance human potential, foster creativity, and drive meaningful innovation.<br/>  Our community is committed to making AI accessible,<br /> ethical, and impactful, empowering individuals and organizations to harness its full potential for<br />  the betterment of society.</p>
-                </div>
+              <div>
+                <img src="/hovision.png" alt="vision" className="w-32 h-32" />
+              </div>
+              <div>
+                <p className="outfit text-[15px] lg:text-[22.4px]">Vision</p>
+                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">
+                  We envision a future where artificial <br />
+                  intelligence serves as a powerful tool to <br />
+                  enhance human potential, foster creativity, <br />
+                  and drive meaningful innovation. Our <br />
+                  community is committed to making AI <br />
+                  accessible, ethical, and impactful, <br />
+                  empowering individuals and organizations <br />
+                  to harness its full potential for the betterment of society.
+                </p>
+                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">
+                  We envision a future where artificial intelligence <br />
+                  serves as a powerful tool to enhance human potential, foster
+                  creativity, and drive meaningful innovation.
+                  <br /> Our community is committed to making AI accessible,
+                  <br /> ethical, and impactful, empowering individuals and
+                  organizations to harness its full potential for
+                  <br /> the betterment of society.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -105,22 +119,26 @@ const Home = () => {
               <p className="text-lg font-bold text-[#000005] outfit leading-relaxed">
                 AI Technology
               </p>
-              <p className="text-[#85868B] text-sm outfit leading-relaxed font-bold">What you should know</p>
+              <p className="text-[#85868B] text-sm outfit leading-relaxed font-bold">
+                What you should know
+              </p>
             </div>
 
             <div className="bg-[#000000] opacity-60 w-1 h-full md:h-32 lg:h-16"></div>
 
             <div className="flex-1 p-2">
               <p className="text-[#000005] opacity-60 text-[10px] md:text-xs outfit font-semibold">
-                Join a vibrant community of innovators, access state-of-the-art <br className="hidden lg:block"/>
-                facilities, and connect with industry leaders. Our comprehensive <br className="hidden lg:block"/>
+                Join a vibrant community of innovators, access state-of-the-art{" "}
+                <br className="hidden lg:block" />
+                facilities, and connect with industry leaders. Our comprehensive{" "}
+                <br className="hidden lg:block" />
                 programs prepare you for exciting opportunities.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="mt-20 flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto px-4 py-3">
+        <section className="mt-20 flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto lg:px-4 py-3 lg:px-0 px-4">
           <div className="md:w-1/2 text-left flex flex-col mx-auto justify-center py-4">
             <div className="lg:ml-20 z-10">
               <h1 className="text-[#3E3F4E] outfit text-4xl md:text-5xl lg:text-[100px] font-bold leading-tight">
@@ -132,20 +150,53 @@ const Home = () => {
               </h1>
 
               <p className="text-[#858585] leading-relaxed tracking-wide outfit mt-1 text-xs md:text-sm lg:text-lg">
-                Today marks the inaugural day of our AI Society Community, a pioneering initiative founded to unite AI and Web3 enthusiasts from around the globe. Our journey began with a shared vision to foster collaboration, innovation, and growth in these cutting-edge fields. As we embark on this exciting adventure, we invite you to join us in shaping the future of technology and making impactful strides together.
+                Today marks the inaugural day of our AI Society Community, a
+                pioneering initiative founded to unite AI and Web3 enthusiasts
+                from around the globe. Our journey began with a shared vision to
+                foster collaboration, innovation, and growth in these
+                cutting-edge fields. As we embark on this exciting adventure, we
+                invite you to join us in shaping the future of technology and
+                making impactful strides together.
               </p>
 
               <div className="bg-white p-3 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10 mt-10 lg:mr-72">
-              <div className="flex space-x-4">
-                <div>
-                  <img src="/hovision.png" alt="vision" className="w-36 h-36"/>
+                <div className="flex space-x-4">
+                  <div>
+                    <img
+                      src="/hovision.png"
+                      alt="vision"
+                      className="w-36 h-36"
+                    />
+                  </div>
+                  <div>
+                    <p className="outfit text-[15px] md:text-[22.4px]">
+                      Mission
+                    </p>
+                    <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">
+                      Our mission is to build a collaborative AI <br />
+                      community that nurtures learning, innovation, and ethical
+                      practices. foster
+                      <br /> We aim to provide resources, knowledge
+                      <br /> sharing,and create opportunities for
+                      <br /> individuals to develop AI solutions that <br />{" "}
+                      address real-world challenges. <br />
+                      Through education, collaboration, and advocacy, we strive
+                      to make AI
+                      <br /> an inclusive and beneficial force for all.
+                    </p>
+                    <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">
+                      Our mission is to build a collaborative AI <br />{" "}
+                      community that nurtures learning, innovation,
+                      <br /> and ethical practices. We aim to provide resources,{" "}
+                      <br /> foster knowledge sharing, and create opportunities{" "}
+                      <br /> for individuals to develop AI solutions that
+                      address <br /> real-world challenges. Through education,{" "}
+                      <br />
+                      collaboration, and advocacy, we strive to make AI an
+                      inclusive and beneficial force for all.{" "}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="outfit text-[15px] md:text-[22.4px]">Mission</p>
-                 <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">Our mission is to build a collaborative AI <br/>community that nurtures learning, innovation, and ethical practices. foster<br/>  We aim to provide resources, knowledge<br/> sharing,and create opportunities for<br />  individuals to develop AI solutions that <br/> address real-world challenges. <br />Through education, collaboration, and advocacy, we strive to make AI<br /> an inclusive and beneficial force for all.</p>
-                  <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">Our mission is to build a collaborative AI <br/> community that nurtures learning, innovation,<br/> and ethical practices. We aim to provide resources, <br/> foster knowledge sharing, and create opportunities <br/> for individuals to develop AI solutions that address <br/> real-world challenges. Through education, <br/>collaboration, and advocacy, we strive to make  AI an inclusive and beneficial force for all. </p>
-                </div>
-            </div>
               </div>
             </div>
           </div>

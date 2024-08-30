@@ -21,7 +21,7 @@ const Otp = () => {
 
   return (
     <>
-      <div className="flex flex-col justify-center h-screen bg-gradient-to-b from-purple-100 to-blue-100">
+      <div className="flex flex-col justify-center h-screen bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen">
         <div className="absolute top-9 left-9 flex ">
           <div className="flex w-fit gap-2 items-center text-gray-800 ">
             <img
