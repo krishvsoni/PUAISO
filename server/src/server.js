@@ -9,7 +9,7 @@ import crypto from 'crypto';
 import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
 import eventRoutes from './event/eventRoutes.js';
-
+import profileRoute from './profile.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -128,6 +128,7 @@ async function sendOTP(email, otp) {
 }
 
 app.use('/api', eventRoutes); 
+app.use('/api/profile', profileRoute);
 app.post('/api/auth/send-otp', async (req, res) => {
   const { email } = req.body;
 
