@@ -8,6 +8,7 @@ import nodemailer from 'nodemailer';
 import crypto from 'crypto'; 
 import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
+import { announcements } from './AnnouncementFiles/AnounceJson.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -241,6 +242,19 @@ app.post('/api/auth/login', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
+
+ {/*Announcements*/ }
+ app.get('/api/announcements', (req, res) => {
+  res.json(announcements);
+});
+
+app.post('/api/announcements', (req, res) => {
+  const { eventTitle, eventDescription, eventDate } = req.body;
+  const newAnnouncement = { eventTitle, eventDescription, eventDate };
+  announcements.push(newAnnouncement);
+  res.status(201).json(newAnnouncement);
+});
+
 
 app.get('/', (req, res) => {
   res.send('Welcome To PUAISO API');
