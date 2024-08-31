@@ -51,11 +51,11 @@ const Events = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-pink-50 to-blue-100 min-h-screen p-5">
+    <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5">
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
+          className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 z-50"
         >
           <img
             src="/gototop.png" // Update the path according to where your image is stored
@@ -96,12 +96,12 @@ const Events = () => {
       {isAnnouncementsOpen && (
         <Announcements closePopup={toggleAnnouncementsPopup} />
       )}
-      <main className="container mx-auto mt-12 ">
+      <main className="container mx-auto mt-12 lg:p-0 p-2">
         {/*---------------------------------------------------------------- Events Section------------------------------------------------------ */}
         {/*------------------------------------------------------------------------------------------------------------------------------------- */}
 
         <section className="lg:mt-[120px] z-10" id="event">
-          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-gray-800 mb-[-50px] lg:ml-[60px] ml-[25px] z-10 leading-[100px] flex lg:justify-start">
+          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-50px] lg:ml-[60px] ml-[25px] z-10 leading-[100px] flex lg:justify-start">
             EVENTS
           </h1>
 
@@ -118,15 +118,15 @@ const Events = () => {
             className="absolute right-5 top-[600px] transform -translate-y-1/2 w-12 h-12 z-10"
           /> */}
           <div className="w-fit bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg ">
-            <div className="flex lg:mt-[-40px] mt-2 text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end ">
+            <div className="flex lg:mt-[-40px] mt-2 text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
               <div className="mt-3">
-                <button className="text-black px-4 py-2 rounded-full bg-transparent">
+                <button className=" px-4 py-2 rounded-full bg-transparent">
                   Ongoing
                 </button>
-                <button className="text-black px-4 py-2 rounded-full bg-transparent">
+                <button className=" px-4 py-2 rounded-full bg-transparent">
                   Past
                 </button>
-                <button className="text-black px-4 py-2 rounded-full bg-transparent">
+                <button className=" px-4 py-2 rounded-full bg-transparent">
                   Upcoming
                 </button>
               </div>
@@ -141,7 +141,7 @@ const Events = () => {
         {/*-------------------------------------------------------------- Workshop Section ---------------------------------------------------- */}
         {/*----------------------------------------------------------------------------------------------------------------------------------- */}
         <section className="mt-[120px]" id="workshop">
-          <h1 className="relative text-[40px] lg:text-[90px] font-bold text-gray-800 mb-[-35px] ml-[25px] lg:mb-[-57px] lg:ml-[60px] z-10 flex">
+          <h1 className="relative text-[40px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-35px] ml-[25px] lg:mb-[-57px] lg:ml-[60px] z-10 flex">
             WORKSHOP
           </h1>
           {/* Left Arrow */}
@@ -157,14 +157,14 @@ const Events = () => {
             className="absolute right-5 top-[1450px] transform -translate-y-1/2 w-12 h-12 z-10"
           /> */}
           <div className=" bg-gradient-to-r from-pink-200 to-blue-200 p-12 rounded-[40px] shadow-xl ">
-            <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end">
-              <button className="text-black px-4 py-2 rounded-full bg-transparent">
+            <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
+              <button className="px-4 py-2 rounded-full bg-transparent">
                 Ongoing
               </button>
-              <button className="text-black px-4 py-2 rounded-full bg-transparent">
+              <button className="px-4 py-2 rounded-full bg-transparent">
                 Past
               </button>
-              <button className="text-black px-4 py-2 rounded-full bg-transparent">
+              <button className="px-4 py-2 rounded-full bg-transparent">
                 Upcoming
               </button>
             </div>
@@ -177,7 +177,7 @@ const Events = () => {
         {/*------------------------------------------------------------ Seminars Section-----------------------------------------------*/}
         {/*----------------------------------------------------------------------------------------------------------------------------*/}
         <section className="mt-[120px]" id="workshop">
-          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-gray-800 mb-[-30px] lg:mb-[-57px] ml-[25px] lg:ml-[60px] z-10">
+          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-30px] lg:mb-[-57px] ml-[25px] lg:ml-[60px] z-10">
             SEMINARS
           </h1>
           {/* Left Arrow */}
@@ -193,14 +193,14 @@ const Events = () => {
             className="absolute right-5 top-[1450px] transform -translate-y-1/2 w-12 h-12 z-10"
           /> */}
           <div className=" bg-gradient-to-r from-pink-200 to-blue-200 p-12 rounded-[40px] shadow-xl ">
-            <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end">
-              <button className="text-black px-4 py-2 rounded-full bg-transparent">
+            <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
+              <button className="px-4 py-2 rounded-full bg-transparent">
                 Ongoing
               </button>
-              <button className="text-black px-4 py-2 rounded-full bg-transparent">
+              <button className="px-4 py-2 rounded-full bg-transparent">
                 Past
               </button>
-              <button className="text-black px-4 py-2 rounded-full bg-transparent">
+              <button className="px-4 py-2 rounded-full bg-transparent">
                 Upcoming
               </button>
             </div>

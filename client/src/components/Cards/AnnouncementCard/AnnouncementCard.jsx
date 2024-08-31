@@ -15,9 +15,9 @@ const AnnouncementCard = () => {
     <>
       {announcementdata.map((value, index) => (
         <div className="flex flex-col justify-center h-full" key={index}>
-          <h2 className="text-lg font-bold text-black mb-4">{value.title}</h2>
-          <p className="text-black text-md mb-4">{value.desc}</p>
-          <div className="border-t border-black mt-4"></div>
+          <h2 className="text-lg font-bold inter text-[#3E3F4E] mb-4">{value.title}</h2>
+          <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">{value.desc}</p>
+          <div className="border-t border-black border-opacity-60 mt-4"></div>
         </div>
       ))}
     </>

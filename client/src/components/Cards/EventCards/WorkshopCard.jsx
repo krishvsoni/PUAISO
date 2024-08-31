@@ -4,21 +4,21 @@ const WorkshopCard = () => {
   const WorkShops = [
     {
       title: "Workshop 1",
-      Date: "23rd March 2024",
+      date: "23rd March 2024",
       time: "6.00pm IST",
       desc: " We envision a world where AI and Web3 converge to create adecentralized and intelligent ecosystem. We envision a world where AI and Web3.",
       imgsrc: "/Eevent.png",
     },
     {
       title: "Workshop 2",
-      Date: "23rd March 2024",
+      date: "23rd March 2024",
       time: "6.00pm IST",
       desc: " We envision a world where AI and Web3 converge to create adecentralized and intelligent ecosystem. We envision a world where AI and Web3.",
       imgsrc: "/Eevent.png",
     },
     {
       title: "Workshop 3",
-      Date: "23rd March 2024",
+      date: "23rd March 2024",
       time: "6.00pm IST",
       desc: " We envision a world where AI and Web3 converge to create adecentralized and intelligent ecosystem. We envision a world where AI and Web3.",
       imgsrc: "/Eevent.png",
@@ -33,10 +33,10 @@ const WorkshopCard = () => {
         >
           {/* Event Title and Date */}
           <div className="flex justify-between items-start">
-            <h3 className="text-[24px] lg:text-[28px] font-semibold">
+            <h3 className="text-[24px] lg:text-[28px] outfit">
               {value.title}
             </h3>
-            <p className="text-gray-500 text-right mt-2 ml-2">
+            <p className="text-[#8D8A8A] montserrat font-medium text-right mt-2 ml-2">
               {value.date}
               <br />
               {value.time}
@@ -44,7 +44,7 @@ const WorkshopCard = () => {
           </div>
 
           {/* Event Description */}
-          <p className="mt-4 text-gray-700 text-sm lg:text-base">
+          <p className="mt-4 text-[#8D8A8A] montserrat font-medium text-sm lg:text-base">
             {value.desc}
           </p>
 

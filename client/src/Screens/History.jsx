@@ -48,11 +48,11 @@ const History = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-purple-200 to-blue-100 min-h-screen p-5">
+    <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5 p-0">
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
+          className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 z-50"
         >
           <img
             src="/gototop.png" // Update the path according to where your image is stored
@@ -73,7 +73,7 @@ const History = () => {
         Announcements={Announcements}
       />
 
-      <h1 className="bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-bold opacity-50 absolute top-[184px] lg:top-[59px] left-[45px] lg:left-[80px]">
+      <h1 className="bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold roboto-flex opacity-50 absolute top-[184px] lg:top-[85px] left-[45px] lg:left-[80px]">
         HISTORY
       </h1>
       {/* Render the Profile pop-up if isProfileOpen is true */}
@@ -86,10 +86,10 @@ const History = () => {
       {isAnnouncementsOpen && (
         <Announcements closePopup={toggleAnnouncementsPopup} />
       )}
-      <main className="container mx-auto px-2 lg:px-6 z-10">
+      <main className="container mx-auto px-2 lg:px-6 z-10 lg:p-0 p-5">
         {/* History Section */}
         <section className="mt-[120px] z-10">
-          <h1 className="relative text-[55px] lg:text-[90px] font-bold text-gray-800 lg:mb-[1px] mb-[-27px] ml-[25px] lg:ml-[90px] z-10">
+          <h1 className="relative text-[55px] lg:text-[90px] font-bold text-[#3E3F4E] outfit lg:mb-[1px] mb-[-27px] ml-[25px] lg:ml-[90px] z-10">
             HISTORY
           </h1>
 

@@ -6,7 +6,6 @@ import Footer from "../components/Footer";
 const Home = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-  // Show or hide the button based on scroll position
   const toggleVisibility = () => {
     if (window.pageYOffset > 300) {
       setIsVisible(true);
@@ -14,13 +13,14 @@ const Home = () => {
       setIsVisible(false);
     }
   };
-  // Scroll to top of the page
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth", // Smooth scrolling
+      behavior: "smooth",
     });
   };
+
   useEffect(() => {
     window.addEventListener("scroll", toggleVisibility);
     return () => {
@@ -29,34 +29,34 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-purple-200 to-blue-100 min-h-screen lg:p-5">
-      {/* Go to Top Button */}
+    // <div className="bg-gradient-to-r from-purple-200 to-blue-100 min-h-screen p-5">
+    <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen p-5">
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
+          className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 z-50"
         >
           <img src="/gototop.png" alt="Go to Top" className="h-6 w-6" />
         </button>
       )}
-      <h1 className="text-white text-[5rem] lg:text-[12rem] font-bold opacity-50 mt-[-2rem] absolute top-[950px] lg:top-[500px] left-[60px] lg:left-[250px] flex flex-col items-center justify-center z-0">
+      <p className="text-white text-[60px] md:text-7xl lg:text-[256px] mt-[-2rem] absolute top-[700px] md:top-[570px] left-[20px] md:left-[180px] lg:left-[250px] lg:top-[705px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         FUTURE
-      </h1>
-      <h2 className="text-white text-[5rem] lg:text-[12rem] font-bold opacity-50 mt-[-2rem] absolute top-[1050px] lg:top-[700px] left-[100px] lg:left-[710px] flex flex-col items-center justify-center z-0">
+      </p>
+      <p className="text-white text-[60px] md:text-7xl lg:text-[256px] mt-[-2rem] absolute top-[1080px] md:top-[800px] left-[180px] md:left-[350px] lg:left-[550px] lg:top-[950px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         TECH
-      </h2>
-      <h1 className="text-white text-[4rem] lg:text-[12rem] font-bold opacity-50 mt-[-2rem] absolute top-[1950px] lg:top-[1480px] left-[60px] lg:left-[270px] flex flex-col items-center justify-center z-0">
+      </p>
+      <p className="text-white text-[60px] md:text-7xl lg:text-[256px] mt-[-2rem] absolute top-[2015px] md:top-[1450px] left-[70px] md:left-[50px] lg:left-[100px] lg:top-[1800px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         NUMBERS
-      </h1>
+      </p>
       <Header />
 
-      <main className="mx-auto px-6 z-10 mt-5">
-        <section className="w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center">
+      <main className="mx-auto md:px-4 z-10 mt-5">
+        <section className="w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center lg:px-0 px-4">
           <div className="space-y-6 md:w-1/2">
-            <h1 className="text-3xl lg:text-6xl font-bold text-gray-800">
-              WELCOME TO <br /> AI COMMUNITY
-            </h1>
-            <p className="text-gray-600">
+            <p className="text-3xl md:text-[42px] lg:leading-[105px] lg:text-[95px] lg:tracking-[1%] font-bold text-[#3E3F4E] outfit">
+              WELCOME TO AI COMMUNITY
+            </p>
+            <p className="text-[#858585] outfit text-sm md:text-base lg:text-lg leading-relaxed tracking-wide md:pr-16">
               We envision a world where AI and Web3 converge to create a
               decentralized and intelligent ecosystem. This synergy will enable
               unprecedented advancements in automation, decision-making, and
@@ -64,17 +64,17 @@ const Home = () => {
               alike.
             </p>
             <Link to="signup">
-              <button className="flex items-center bg-black text-white py-1 px-4 rounded-full mt-5">
-                <p className="mx-4 text-[15px] lg:text-[17px] ">
+              <button className="relative flex items-center bg-black text-white py-2 px-6 rounded-full mt-5 w-full md:w-[328px] h-[69px]">
+                <p className="ml-8 text-sm md:text-lg lg:text-[21px] outfit mx-auto">
                   Join the Community
                 </p>
-                <span className="ml-3">
-                  <img src="/hoarr.png" alt="" className="w-11 h-11" />
+                <span className="absolute right-1 flex items-center justify-center w-[58px] h-[58px] rounded-full bg-white">
+                  <img src="/hoarr.png" alt="" className="w-6 h-6" />
                 </span>
               </button>
             </Link>
           </div>
-          <div className="w-80 md:w-[500px] mt-12 md:mt-0 flex-justify-start z-10">
+          <div className="w-60 md:w-[400px] lg:w-[580px] mt-12 md:mt-20 flex z-10">
             <img
               src="/hobrain.png"
               alt="AI Brain"
@@ -83,57 +83,65 @@ const Home = () => {
           </div>
         </section>
 
-        <section className="mt-1 grid grid-cols-1 md:grid-cols-2 ">
-          <div className="bg-white p-3 lg:p-3 xl:p-4 rounded-lg shadow-lg w-full lg:w-[412px] xl:w-[500px] mx-auto flex items-center z-10">
-            <div className="flex space-x-4 lg:space-x-6 xl:space-x-8">
-              <img
-                src="/hovision.png"
-                alt="Vision"
-                className="w-24 lg:w-32 xl:w-40 h-auto object-cover"
-              />
-              <div className="z-10">
-                <h2 className=" text-lg lg:text-xl xl:text-2xl font-bold">
-                  Vision
-                </h2>
-                <p className=" text-sm lg:text-base xl:text-lg text-gray-600">
-                  We envision a world where AI and Web3 converge to create a
-                  decentralized and intelligent ecosystem.
+        <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:mr-72 lg:px-0 px-4">
+          <div className="bg-white p-3 lg:p-4 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10">
+            <div className="flex space-x-4">
+              <div>
+                <img src="/hovision.png" alt="vision" className="w-32 h-32" />
+              </div>
+              <div>
+                <p className="outfit text-[15px] lg:text-[22.4px]">Vision</p>
+                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">
+                  We envision a future where artificial <br />
+                  intelligence serves as a powerful tool to <br />
+                  enhance human potential, foster creativity, <br />
+                  and drive meaningful innovation. Our <br />
+                  community is committed to making AI <br />
+                  accessible, ethical, and impactful, <br />
+                  empowering individuals and organizations <br />
+                  to harness its full potential for the betterment of society.
+                </p>
+                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">
+                  We envision a future where artificial intelligence <br />
+                  serves as a powerful tool to enhance human potential, foster
+                  creativity, and drive meaningful innovation.
+                  <br /> Our community is committed to making AI accessible,
+                  <br /> ethical, and impactful, empowering individuals and
+                  organizations to harness its full potential for
+                  <br /> the betterment of society.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center h-[40px] w-[350px] mx-auto gap-0 z-10">
-            <div className="w-[30%] h-full flex flex-col justify-center p-2">
-              <h3 className="text-[10px] font-bold text-gray-800">
+          <div className="flex items-center h-auto w-full mx-auto z-10 space-x-2 lg:ml-16 lg:mb-10">
+            <div className="flex flex-col justify-center space-y-1">
+              <p className="text-lg font-bold text-[#000005] outfit leading-relaxed">
                 AI Technology
-              </h3>
-              <p className="text-gray-600 text-[8px]">What you should know</p>
+              </p>
+              <p className="text-[#85868B] text-sm outfit leading-relaxed font-bold">
+                What you should know
+              </p>
             </div>
 
-            {/* Separator Bar */}
-            <div className="bg-gray-600 w-[2px] h-[80%]"></div>
+            <div className="bg-[#000000] opacity-60 w-1 h-full md:h-32 lg:h-16"></div>
 
-            <div className="w-[70%] h-full flex items-center p-2">
-              <p className="text-gray-600 text-[7px]">
-                Join a vibrant community of innovators, access state-of-the-art
-                facilities, and connect with industry leaders. Our comprehensive
+            <div className="flex-1 p-2">
+              <p className="text-[#000005] opacity-60 text-[10px] md:text-xs outfit font-semibold">
+                Join a vibrant community of innovators, access state-of-the-art{" "}
+                <br className="hidden lg:block" />
+                facilities, and connect with industry leaders. Our comprehensive{" "}
+                <br className="hidden lg:block" />
                 programs prepare you for exciting opportunities.
               </p>
             </div>
           </div>
         </section>
 
-        {/* --------------------------------------------- JAW DROPPER ----------------------------------------------------- */}
-        {/* ---------------------------------------------------------------------------------------------------------------- */}
-
-        <section className="mt-[100px] flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto px-4 py-3 ">
-          <div className="md:w-1/2 text-left flex flex-col  mx-auto justify-center  py-4">
+        <section className="mt-20 flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto lg:px-4 py-3 lg:px-0 px-4">
+          <div className="md:w-1/2 text-left flex flex-col mx-auto justify-center py-4">
             <div className="lg:ml-20 z-10">
-              <h1
-                className="text-gray-800 text-[45px] lg:text-[85px] font-bold"
-                style={{ lineHeight: "1" }}
-              >
+              <h1 className="text-[#3E3F4E] outfit text-4xl md:text-5xl lg:text-[100px] font-bold leading-tight">
                 JAW
                 <br />
                 DROP
@@ -141,32 +149,51 @@ const Home = () => {
                 PER
               </h1>
 
-              <p className="text-gray-600 mt-4 text-[14px] w-fit">
+              <p className="text-[#858585] leading-relaxed tracking-wide outfit mt-1 text-xs md:text-sm lg:text-lg">
                 Today marks the inaugural day of our AI Society Community, a
                 pioneering initiative founded to unite AI and Web3 enthusiasts
-                from around the globe. Our journey begins with a shared vision
-                to foster collaboration, innovation, and growth in these
+                from around the globe. Our journey began with a shared vision to
+                foster collaboration, innovation, and growth in these
                 cutting-edge fields. As we embark on this exciting adventure, we
                 invite you to join us in shaping the future of technology and
                 making impactful strides together.
               </p>
-              <br />
 
-              <div className="bg-white p-3 rounded-lg shadow-lg min-h-fit lg:w-fit">
+              <div className="bg-white p-3 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10 mt-10 lg:mr-72">
                 <div className="flex space-x-4">
-                  <img
-                    src="/hovision.png"
-                    alt="Mission"
-                    className="w-24 h-auto object-cover"
-                  />
-                  <div className="z-10">
-                    <h2 className="text-lg font-bold">Mission</h2>
-                    <p className="text-[12px] text-gray-600 w-fit lg:w-[350px] leading-4">
-                      We envision a world where AI and Web3 converge to create a
-                      decentralized and intelligent ecosystem. This synergy will
-                      enable unprecedented advancements in automation,
-                      decision-making, and digital interactions, empowering
-                      individuals and organizations alike.
+                  <div>
+                    <img
+                      src="/hovision.png"
+                      alt="vision"
+                      className="w-36 h-36"
+                    />
+                  </div>
+                  <div>
+                    <p className="outfit text-[15px] md:text-[22.4px]">
+                      Mission
+                    </p>
+                    <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">
+                      Our mission is to build a collaborative AI <br />
+                      community that nurtures learning, innovation, and ethical
+                      practices. foster
+                      <br /> We aim to provide resources, knowledge
+                      <br /> sharing,and create opportunities for
+                      <br /> individuals to develop AI solutions that <br />{" "}
+                      address real-world challenges. <br />
+                      Through education, collaboration, and advocacy, we strive
+                      to make AI
+                      <br /> an inclusive and beneficial force for all.
+                    </p>
+                    <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">
+                      Our mission is to build a collaborative AI <br />{" "}
+                      community that nurtures learning, innovation,
+                      <br /> and ethical practices. We aim to provide resources,{" "}
+                      <br /> foster knowledge sharing, and create opportunities{" "}
+                      <br /> for individuals to develop AI solutions that
+                      address <br /> real-world challenges. Through education,{" "}
+                      <br />
+                      collaboration, and advocacy, we strive to make AI an
+                      inclusive and beneficial force for all.{" "}
                     </p>
                   </div>
                 </div>
@@ -174,21 +201,21 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="md:w-1/2 mt-10 md:mt-0 relative flex justify-center ">
-            <div className="relative w-[80%]">
+          <div className="md:w-1/2 mt-10 md:mt-0 relative flex justify-center">
+            <div className="relative w-full max-w-xs md:max-w-sm lg:max-w-md">
               <img
-                src="/hojdp.png" // replace with actual image path
+                src="/hojdp.png"
                 alt="Person"
                 className="rounded-lg shadow-xl"
               />
-              <div className="absolute lg:top-[27%] lg:left-[-12%] space-y-4 text-right top-[27%] left-[-25%]">
-                <div className="backdrop-blur-2xl p-3 rounded-[30px] text-white text-center shadow-2xl w-[150px] ml-auto">
+              <div className="absolute top-1/4 left-[-10%] md:left-[-15%] lg:left-[-12%] space-y-4 text-right">
+                <div className="backdrop-blur-2xl p-3 rounded-2xl text-white text-center shadow-2xl w-32 ml-auto">
                   12+ Events
                 </div>
-                <div className="backdrop-blur-2xl p-3 rounded-[30px] text-white text-center shadow-2xl w-[175px] ml-auto">
+                <div className="backdrop-blur-2xl p-3 rounded-2xl text-white text-center shadow-2xl w-40 ml-auto">
                   20+ Projects
                 </div>
-                <div className="backdrop-blur-2xl p-3 rounded-[30px] text-white text-center shadow-2xl w-[200px] ml-auto">
+                <div className="backdrop-blur-2xl p-3 rounded-2xl text-white text-center shadow-2xl w-44 ml-auto">
                   200+ Members
                 </div>
               </div>
@@ -196,10 +223,7 @@ const Home = () => {
           </div>
         </section>
 
-        {/* -------------------------------------------- Footer ---------------------------------- */}
-        {/* -------------------------------------------------------------------------------------- */}
-        <section className="lg:mt-[220px] mt-[90px] mb-1">
-          {/* Footer Design */}
+        <section className="mt-24 mb-1 lg:mt-64">
           <Footer />
         </section>
       </main>

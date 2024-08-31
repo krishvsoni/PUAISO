@@ -38,11 +38,11 @@ const HistoryCard = () => {
           />
           <div className="w-full lg:w-2/3 p-6 lg:p-12">
             {/* Date and Location in Top Right */}
-            <div className="absolute top-[210px] right-[20px] lg:top-[50px] lg:right-[80px] flex flex-col items-end justify-center">
-              <span className="text-gray-400 text-sm lg:text-base">
+            <div className="absolute top-[250px] right-[20px] lg:top-[50px] lg:right-[80px] flex flex-col items-end justify-center">
+              <span className="text-[#8D8A8A] montserrat font-semibold text-sm lg:text-base">
                 {value.Date}
               </span>
-              <span className="text-gray-400 text-sm lg:text-base">
+              <span className="text-[#8D8A8A] montserrat font-semibold text-sm lg:text-base">
                 {value.location}
               </span>
             </div>
@@ -51,10 +51,10 @@ const HistoryCard = () => {
             <div className=" lg:mt-[60px]">
               {" "}
               {/* Margin added to avoid overlap with date */}
-              <h2 className="text-[24px] lg:text-[40px] font-bold text-gray-800 mb-2 text-left">
+              <h2 className="text-[24px] lg:text-[40px] text-black outfit mb-2 text-left">
                 {value.title}
               </h2>
-              <p className="text-gray-600 mb-4 text-left lg:text-lg">
+              <p className="text-[#8D8A8A] montserrat font-medium mb-4 text-left lg:text-lg">
                 {value.desc}
               </p>
             </div>

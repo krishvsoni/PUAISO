@@ -28,10 +28,10 @@ const NotificationCard = () => {
             className="w-20 h-20 rounded-full mr-4"
           />
           <div className="flex-grow">
-            <h3 className="text-black font-semibold">{value.title}</h3>
+            <h3 className="text-[3E3F4E] outfit">{value.title}</h3>
             <input
               type="text"
-              className="border border-gray-300 rounded-[15px] p-3 text-gray-800 shadow-lg w-full mt-2 lg:w-[520px]"
+              className="border border-gray-300 rounded-[15px] p-3 text-[#D9D9D9] inter shadow-lg w-full mt-2 lg:w-[520px]"
               defaultValue={value.desc}
               readOnly
             />

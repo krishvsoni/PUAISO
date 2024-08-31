@@ -1,11 +1,14 @@
 import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
-import connectDB from './db/index.js';
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import nodemailer from 'nodemailer';
+import crypto from 'crypto'; 
+import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -15,10 +18,14 @@ app.use(express.json());
 
 connectDB();
 
-const idSchema = new mongoose.Schema({
-  generatedID: String,
+
+const tempUserSchema = new mongoose.Schema({
+  email: { type: String, required: true, unique: true },
+  emailOTP: { type: String, required: true },
+  otpExpires: { type: Date },  
 });
-const IDModel = mongoose.model('IDModel', idSchema);
+
+const TempUser = mongoose.model('TempUser', tempUserSchema);
 
 const userSchema = new mongoose.Schema({
   uniqueID: { type: String, required: true, unique: true },
@@ -27,7 +34,6 @@ const userSchema = new mongoose.Schema({
   enrollment: { type: String, required: true, unique: true },
   email: { type: String, required: true, unique: true },
   whatsappNumber: { type: String, required: true },
-  emailOTP: { type: String, required: true },
   institute: { type: String, required: true },
   department: { type: String, required: true },
   password: { type: String, required: true }, 
@@ -48,21 +54,11 @@ userSchema.pre('save', async function (next) {
 const User = mongoose.model('User', userSchema);
 
 
-const eventSchema = new mongoose.Schema({
-  eventId: { type: String, required: true, unique: true },
-  eventTitle: { type: String, required: true },
-  eventDescription: { type: String, required: true },
-  eventDate: { type: Date, required: true },
-  eventStatus: { type: String, required: true }, // e.g., "Upcoming", "Ongoing", "Completed"
-  eventCoverImage: { type: String, required: true }, // URL to the cover image
-  eventTime: { type: String, required: true }, // e.g., "10:00 AM - 2:00 PM"
-  isRegisterButtonVisible: { type: Boolean, required: true }, // Indicates if the register button is shown
-  eventType: { type: String }, // Optional, e.g., "Workshop", "Seminar"
-  eventVenue: { type: String, required: true },
+const idSchema = new mongoose.Schema({
+  generatedID: String,
 });
 
-const Event = mongoose.model('Event', eventSchema);
-
+const IDModel = mongoose.model('IDModel', idSchema);
 
 function mapInstituteCode(institute) {
   return instituteCodes[institute] || 'xxxx';
@@ -90,16 +86,114 @@ async function generateUniqueID(institute, department) {
   return generatedID;
 }
 
-app.post('/api/auth/register', async (req, res) => {
-  const { firstName, lastName, enrollment, email, whatsappNumber, emailOTP, institute, department, password } = req.body;
 
-  if (!firstName || !lastName || !enrollment || !email || !whatsappNumber || !emailOTP || !institute || !department || !password) {
+const transporter = nodemailer.createTransport({
+  service: 'Gmail',
+  host: 'smtp.gmail.com',
+  port: 465,
+  secure: true,
+  auth: {
+     user: process.env.EMAIL,
+    pass: process.env.EMAIL_PASSWORD,
+  },
+  tls: {
+    rejectUnauthorized: false,
+  },
+});
+
+function generateOTP() {
+  return crypto.randomBytes(3).toString('hex'); // Generate a 6-digit OTP
+}
+
+async function sendOTP(email, otp) {
+  const mailOptions = {
+    from: process.env.EMAIL,
+    to: email,
+    subject: 'Your OTP Code',
+    text: `Your OTP code is ${otp}`,
+  };
+
+  await transporter.sendMail(mailOptions);
+}
+
+
+app.post('/api/auth/send-otp', async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ error: 'Email is required' });
+  }
+
+  try {
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return res.status(400).json({ error: 'Email is already registered. Please login instead.' });
+    }
+
+    const otp = generateOTP();
+    const otpExpires = Date.now() + 10 * 60 * 1000; // OTP expires in 10 minutes
+
+    const tempUser = new TempUser({
+      email,
+      emailOTP: otp,
+      otpExpires,
+    });
+
+    await sendOTP(email, otp);
+    await tempUser.save();
+
+    res.status(201).json({ message: 'OTP sent to your email. Please verify to continue.' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+
+app.post('/api/auth/verify-otp', async (req, res) => {
+  const { email, otp } = req.body;
+
+  if (!email || !otp) {
+    return res.status(400).json({ error: 'Email and OTP are required' });
+  }
+
+  try {
+    const tempUser = await TempUser.findOne({ email, emailOTP: otp });
+
+    if (!tempUser) {
+      return res.status(400).json({ error: 'Invalid OTP or Email' });
+    }
+
+    if (tempUser.otpExpires < Date.now()) {
+      return res.status(400).json({ error: 'OTP has expired' });
+    }
+
+    await TempUser.deleteOne({ email });
+
+    res.status(200).json({ message: 'OTP verified successfully. You can now complete your registration.' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+
+app.post('/api/auth/register', async (req, res) => {
+  const { firstName, lastName, enrollment, email, whatsappNumber, institute, department, password } = req.body;
+
+  if (!firstName || !lastName || !enrollment || !email || !whatsappNumber || !institute || !department || !password) {
     return res.status(400).json({ error: 'All fields are required' });
   }
 
   try {
-    const uniqueID = await generateUniqueID(institute, department);
+    const tempUser = await TempUser.findOne({ email });
 
+    if (!tempUser) {
+      return res.status(400).json({ error: 'Email not verified. Please verify your email with the OTP sent.' });
+    }
+
+    const uniqueID = await generateUniqueID(institute, department);
     const newUser = new User({
       uniqueID,
       firstName,
@@ -107,19 +201,19 @@ app.post('/api/auth/register', async (req, res) => {
       enrollment,
       email,
       whatsappNumber,
-      emailOTP,
       institute,
       department,
       password, 
     });
 
     await newUser.save();
-    res.status(201).json({ message: 'User registered successfully', user: newUser });
+    res.status(201).json({ message: 'User registered successfully. You can now log in.' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Server error' });
   }
 });
+
 
 app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body;
@@ -151,7 +245,7 @@ app.post('/api/auth/login', async (req, res) => {
 
 
 app.get('/', (req, res) => {
-  res.send('Welcome To The PUAISO API');
+  res.send('Welcome To PUAISO API');
 });
 
 app.listen(PORT, () => {
