@@ -94,13 +94,13 @@ const DashHeader = ({
               Event
             </Link>
             <Link
-              to="/workshops#workshop"
+              to="/events#workshop"
               className="outfit"
               style={{ color: "#29292B" }}
             >
               Workshop
             </Link>
-            <Link to="/seminars#seminar" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#seminar" className="outfit" style={{ color: "#29292B" }}>
               Seminar
             </Link>
           </nav>

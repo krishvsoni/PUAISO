@@ -23,9 +23,16 @@ const SeminarCard = () => {
       desc: " We envision a world where AI and Web3 converge to create adecentralized and intelligent ecosystem. We envision a world where AI and Web3.",
       imgsrc: "/Eevent.png",
     },
+    {
+      title: "Seminar 4",
+      date: "23rd March 2024",
+      time: "6.00pm IST",
+      desc: " We envision a world where AI and Web3 converge to create adecentralized and intelligent ecosystem. We envision a world where AI and Web3.",
+      imgsrc: "/Eevent.png",
+    },
   ];
   return (
-    <div className="flex flex-wrap justify-center gap-6 p-4">
+    <div className="flex lg:flex-nowrap space-x-6 lg:px-0 px-4">
       {SeminarInfo.map((value, index) => (
         <div
           key={index}

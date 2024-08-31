@@ -68,10 +68,10 @@ const Events = () => {
       <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[95px] lg:left-[50px] left-[35px] roboto-flex tracking-tighter z-[0]">
         EVENTS
       </h1>
-      <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute top-[106rem] lg:top-[900px] lg:left-[40px] roboto-flex tracking-tighter z-[0]">
+      <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute top-[43rem] lg:top-[880px] lg:left-[40px] left-[22px] roboto-flex tracking-tighter z-[0]">
         WORKSHOP
       </h1>
-      <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[1750px] top-[212rem] lg:left-[50px] left-[32px] roboto-flex tracking-tighter z-[0]">
+      <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[1690px] top-[80rem] lg:left-[50px] left-[22px] roboto-flex tracking-tighter z-[0]">
         SEMINARS
       </h1>
 
@@ -101,47 +101,59 @@ const Events = () => {
         {/*------------------------------------------------------------------------------------------------------------------------------------- */}
 
         <section className="lg:mt-[120px] z-10" id="event">
-          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-50px] lg:ml-[60px] ml-[25px] z-10 leading-[100px] flex lg:justify-start">
+          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-50px] lg:ml-[60px] ml-[25px] z-30 leading-[100px] flex lg:justify-start">
             EVENTS
           </h1>
 
-          {/* --------------------- Left Arrow-------------------------- */}
-          {/* <img
-            src="/elefarr.png"
-            alt="Left Arrow"
-            className="absolute left-5 top-[600px] transform -translate-y-1/2 w-12 h-12 z-10"
-          /> */}
-          {/* -------------------- right Arrow ------------------------ */}
-          {/* <img
-            src="/erigarr.png"
-            alt="Right Arrow"
-            className="absolute right-5 top-[600px] transform -translate-y-1/2 w-12 h-12 z-10"
-          /> */}
-          <div className="w-fit bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg ">
+          <div className="relative w-full bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg" style={{
+              scrollbarWidth: "thin" /* For Firefox */,
+              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+            }}>
+            {/* Sticky Button Container */}
             <div className="flex lg:mt-[-40px] mt-2 text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
               <div className="mt-3">
-                <button className=" px-4 py-2 rounded-full bg-transparent">
+                <button className="px-4 py-2 rounded-full bg-transparent">
                   Ongoing
                 </button>
-                <button className=" px-4 py-2 rounded-full bg-transparent">
+                <button className="px-4 py-2 rounded-full bg-transparent">
                   Past
                 </button>
-                <button className=" px-4 py-2 rounded-full bg-transparent">
+                <button className="px-4 py-2 rounded-full bg-transparent">
                   Upcoming
                 </button>
               </div>
             </div>
-            {/* ------------------------------------------Event Card --------------------------------------------*/}
-            <div className="flex justify-center space-x-4 lg:mt-8 ">
-              <EventsCard />
+            <style jsx>{`
+              .relative::-webkit-scrollbar {
+                width: 12px;
+              }
+
+              .relative::-webkit-scrollbar-track {
+                background-color: transparent;
+              }
+
+              .relative::-webkit-scrollbar-thumb {
+                background-color: #4b7bec;
+                border-radius: 10px;
+              }
+
+              .relative::-webkit-scrollbar-thumb:hover {
+                background-color: #3867d6;
+              }
+            `}</style>
+            {/* Event Cards with Horizontal Scroll */}
+            <div className="overflow-x-auto w-full">
+              <div className="flex space-x-4 lg:mt-8 lg:flex-nowrap lg:mb-0 mb-4">
+                <EventsCard />
+              </div>
             </div>
           </div>
         </section>
 
         {/*-------------------------------------------------------------- Workshop Section ---------------------------------------------------- */}
         {/*----------------------------------------------------------------------------------------------------------------------------------- */}
-        <section className="mt-[120px]" id="workshop">
-          <h1 className="relative text-[40px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-35px] ml-[25px] lg:mb-[-57px] lg:ml-[60px] z-10 flex">
+        <section className="lg:mt-[120px] mt-10 z-10" id="workshop">
+          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-43px] ml-[25px] lg:mb-[-57px] lg:ml-[60px] z-30 flex">
             WORKSHOP
           </h1>
           {/* Left Arrow */}
@@ -156,8 +168,12 @@ const Events = () => {
             alt="Right Arrow"
             className="absolute right-5 top-[1450px] transform -translate-y-1/2 w-12 h-12 z-10"
           /> */}
-          <div className=" bg-gradient-to-r from-pink-200 to-blue-200 p-12 rounded-[40px] shadow-xl ">
-            <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
+          <div className="relative w-full bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg lg:mt-0 mt-4 lg:pt-16 pt-4" style={{
+              scrollbarWidth: "thin" /* For Firefox */,
+              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+            }}>
+            {/* Sticky Button Container */}  
+            <div className="  flex lg:mt-[-40px] lg:mb-0 mb-[-30px] text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
               <button className="px-4 py-2 rounded-full bg-transparent">
                 Ongoing
               </button>
@@ -169,15 +185,36 @@ const Events = () => {
               </button>
             </div>
             {/* ------------------------------------------Event Card --------------------------------------------*/}
-            <div className="flex justify-center space-x-4 mt-8">
+            <style jsx>{`
+              .relative::-webkit-scrollbar {
+                width: 12px;
+              }
+
+              .relative::-webkit-scrollbar-track {
+                background-color: transparent;
+              }
+
+              .relative::-webkit-scrollbar-thumb {
+                background-color: #4b7bec;
+                border-radius: 10px;
+              }
+
+              .relative::-webkit-scrollbar-thumb:hover {
+                background-color: #3867d6;
+              }
+            `}</style>
+            {/* Event Cards with Horizontal Scroll */}
+            <div className="overflow-x-auto w-full">
+            <div className="flex lg:flex-nowrap space-x-4 mt-8 lg:mb-0 mb-4">
               <WorkshopCard />
+            </div>
             </div>
           </div>
         </section>
         {/*------------------------------------------------------------ Seminars Section-----------------------------------------------*/}
         {/*----------------------------------------------------------------------------------------------------------------------------*/}
-        <section className="mt-[120px]" id="workshop">
-          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-30px] lg:mb-[-57px] ml-[25px] lg:ml-[60px] z-10">
+        <section className="lg:mt-[120px] mt-5 z-10" id="seminar">
+          <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-45px] lg:mb-[-57px] ml-[25px] lg:ml-[60px] z-30 leading-[100px] flex lg:justify-start">
             SEMINARS
           </h1>
           {/* Left Arrow */}
@@ -192,7 +229,11 @@ const Events = () => {
             alt="Right Arrow"
             className="absolute right-5 top-[1450px] transform -translate-y-1/2 w-12 h-12 z-10"
           /> */}
-          <div className=" bg-gradient-to-r from-pink-200 to-blue-200 p-12 rounded-[40px] shadow-xl ">
+          <div className="relative w-full bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg lg:pt-16 pt-4" style={{
+              scrollbarWidth: "thin" /* For Firefox */,
+              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+            }}>
+            {/* Sticky Button Container */}
             <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
               <button className="px-4 py-2 rounded-full bg-transparent">
                 Ongoing
@@ -205,8 +246,29 @@ const Events = () => {
               </button>
             </div>
             {/* ------------------------------------------Event Card --------------------------------------------*/}
-            <div className="flex justify-center space-x-4 mt-8">
+            <style jsx>{`
+              .relative::-webkit-scrollbar {
+                width: 12px;
+              }
+
+              .relative::-webkit-scrollbar-track {
+                background-color: transparent;
+              }
+
+              .relative::-webkit-scrollbar-thumb {
+                background-color: #4b7bec;
+                border-radius: 10px;
+              }
+
+              .relative::-webkit-scrollbar-thumb:hover {
+                background-color: #3867d6;
+              }
+            `}</style>
+            {/* Event Cards with Horizontal Scroll */}
+            <div className="overflow-x-auto w-full">
+            <div className="flex lg:flex-nowrap space-x-4 mt-8 lg:mb-0 mb-4">
               <SeminarCard />
+            </div>
             </div>
           </div>
         </section>
