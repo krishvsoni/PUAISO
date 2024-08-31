@@ -23,13 +23,20 @@ const WorkshopCard = () => {
       desc: " We envision a world where AI and Web3 converge to create adecentralized and intelligent ecosystem. We envision a world where AI and Web3.",
       imgsrc: "/Eevent.png",
     },
+    {
+      title: "Workshop 4",
+      date: "23rd March 2024",
+      time: "6.00pm IST",
+      desc: " We envision a world where AI and Web3 converge to create adecentralized and intelligent ecosystem. We envision a world where AI and Web3.",
+      imgsrc: "/Eevent.png",
+    },
   ];
   return (
-    <div className="flex flex-wrap justify-center gap-6 p-4">
+    <div className="flex lg:flex-nowrap space-x-6 lg:px-0 px-4">
       {WorkShops.map((value, index) => (
         <div
           key={index}
-          className="bg-white rounded-[30px] shadow-lg p-6 relative min-w-[350px] w-full sm:w-[48%] lg:w-[30%] flex-grow " // transition-transform transform hover:scale-105
+          className="bg-white rounded-[30px] shadow-lg p-6 min-w-[350px]"
         >
           {/* Event Title and Date */}
           <div className="flex justify-between items-start">
