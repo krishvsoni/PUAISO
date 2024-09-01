@@ -8,7 +8,8 @@ import nodemailer from 'nodemailer';
 import crypto from 'crypto'; 
 import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
-
+import getUserIP from '../authHistory/getUserIP.js';
+import { getCurrentIST } from '../authHistory/getCurrentIST.js';
 import eventRoutes from './event/eventRoutes.js';
 import profileRoute from './profile.js';
 import { announcements } from './AnnouncementFiles/AnounceJson.js';
@@ -16,7 +17,13 @@ import { announcements } from './AnnouncementFiles/AnounceJson.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:5173'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
+}));
+
 app.use(bodyParser.json());
 app.use(express.json());
 
@@ -26,10 +33,11 @@ connectDB();
 const tempUserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   emailOTP: { type: String, required: true },
-  otpExpires: { type: Date },  
+  otpExpires: { type: Date },
+  location: { type: String },  
 });
-
 const TempUser = mongoose.model('TempUser', tempUserSchema);
+
 
 const userSchema = new mongoose.Schema({
   uniqueID: { type: String, required: true, unique: true },
@@ -48,6 +56,8 @@ const userSchema = new mongoose.Schema({
       eventDate: Date,
     },
   ],
+  loginAt: { type: Date },  
+  location: { type: String },  
 });
 
 userSchema.pre('save', async function (next) {
@@ -67,12 +77,12 @@ const User = mongoose.model('User', userSchema);
 export { User };
 
 
-
 const idSchema = new mongoose.Schema({
   generatedID: String,
 });
 
 const IDModel = mongoose.model('IDModel', idSchema);
+app.use(getUserIP);
 
 function mapInstituteCode(institute) {
   return instituteCodes[institute] || 'xxxx';
@@ -116,7 +126,7 @@ const transporter = nodemailer.createTransport({
 });
 
 function generateOTP() {
-  return crypto.randomBytes(3).toString('hex'); // Generate a 6-digit OTP
+  return crypto.randomBytes(3).toString('hex'); 
 }
 
 async function sendOTP(email, otp) {
@@ -132,6 +142,7 @@ async function sendOTP(email, otp) {
 
 app.use('/api', eventRoutes); 
 app.use('/api/profile', profileRoute);
+
 app.post('/api/auth/send-otp', async (req, res) => {
   const { email } = req.body;
 
@@ -147,12 +158,13 @@ app.post('/api/auth/send-otp', async (req, res) => {
     }
 
     const otp = generateOTP();
-    const otpExpires = Date.now() + 10 * 60 * 1000; 
+    const otpExpires = Date.now() + 10 * 60 * 1000;
 
     const tempUser = new TempUser({
       email,
       emailOTP: otp,
       otpExpires,
+      location: req.location,  
     });
 
     await sendOTP(email, otp);
@@ -193,6 +205,75 @@ app.post('/api/auth/verify-otp', async (req, res) => {
   }
 });
 
+app.post('/api/auth/forgot-password', async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ error: 'Email is required' });
+  }
+
+  try {
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    const resetTokenExpires = Date.now() + 60 * 60 * 1000;
+
+    user.resetToken = resetToken;
+    user.resetTokenExpires = resetTokenExpires;
+    await user.save();
+
+    const resetUrl = `http://localhost:5173/reset-password?token=${resetToken}`;
+    const mailOptions = {
+      from: process.env.EMAIL,
+      to: email,
+      subject: 'Password Reset Request',
+      text: `Reset your password using this link: ${resetUrl}`,
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    res.status(200).json({ message: 'Password reset link sent to your email.' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+
+app.post('/api/auth/reset-password', async (req, res) => {
+  const { token, newPassword } = req.body;
+
+  if (!token || !newPassword) {
+    return res.status(400).json({ error: 'Token and new password are required' });
+  }
+
+  try {
+    const user = await User.findOne({
+      resetToken: token,
+      resetTokenExpires: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      return res.status(400).json({ error: 'Invalid or expired token' });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(newPassword, salt);
+    user.resetToken = undefined;
+    user.resetTokenExpires = undefined;
+    await user.save();
+
+    res.status(200).json({ message: 'Password reset successful' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 
 app.post('/api/auth/register', async (req, res) => {
   const { firstName, lastName, enrollment, email, whatsappNumber, institute, department, password } = req.body;
@@ -218,7 +299,8 @@ app.post('/api/auth/register', async (req, res) => {
       whatsappNumber,
       institute,
       department,
-      password, 
+      password,
+      location: tempUser.location,  
     });
 
     await newUser.save();
@@ -228,7 +310,6 @@ app.post('/api/auth/register', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
-
 
 app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body;
@@ -248,6 +329,10 @@ app.post('/api/auth/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
+    user.loginAt = getCurrentIST();  
+    user.location = req.location;    
+    await user.save();
+
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
     res.json({ message: 'Login successful', token });
@@ -256,7 +341,6 @@ app.post('/api/auth/login', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
-
 
  {/*Announcements*/ }
  app.get('/api/announcements', (req, res) => {

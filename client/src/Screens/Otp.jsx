@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import { Link } from "react-router-dom";
 
 const Otp = () => {
@@ -8,7 +8,6 @@ const Otp = () => {
     if (isNaN(element.value)) return false;
 
     setOtp([...otp.map((d, idx) => (idx === index ? element.value : d))]);
-    // Focus next input
     if (element.nextSibling) {
       element.nextSibling.focus();
     }
