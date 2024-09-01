@@ -7,6 +7,7 @@ import Home from './Screens/Home';
 import Dashboard from './Screens/Dashboard';
 import History from './Screens/History';
 import Events from './Screens/Events';
+import ForgotPassword from './components/ForgotPassword';
 
 function App() {
 
@@ -22,6 +23,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} /> 
             <Route path="/history" element={<History />} /> 
             <Route path="/events" element={<Events />} /> 
+            <Route path="/forgot-password" element={<ForgotPassword />} /> 
           </Routes>
         </div>
       </Router>

@@ -124,4 +124,35 @@ router.post('/events/register/:eventIds', async (req, res) => {
   }
 });
 
+// Get all announcements (reused event data as announcements)
+router.get('/announcements', async (req, res) => {
+  try {
+    const announcements = await Event.find({}, 'eventTitle eventDescription eventDate');
+    res.status(200).json(announcements);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching announcements', error });
+  }
+});
+
+// Create a new announcement (adds to events)
+router.post('/announcements', async (req, res) => {
+  const { eventTitle, eventDescription, eventDate } = req.body;
+
+  try {
+    const eventId = generateEventId();
+
+    const newAnnouncement = new Event({
+      eventId,
+      eventTitle,
+      eventDescription,
+      eventDate,
+    });
+
+    await newAnnouncement.save();
+    res.status(201).json(newAnnouncement);
+  } catch (error) {
+    res.status(400).json({ message: 'Error creating announcement', error });
+  }
+});
+
 export default router;

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 
 const AnnouncementCard = () => {
-  const [announcementData, setAnnouncementData] = useState([]); // Initial state as an array
+  const [announcementData, setAnnouncementData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -10,7 +10,7 @@ const AnnouncementCard = () => {
     axios.get("http://localhost:3000/api/announcements")
       .then((response) => {
         if (Array.isArray(response.data)) {
-          setAnnouncementData(response.data); // Ensure data is an array
+          setAnnouncementData(response.data);
         } else {
           console.error("Unexpected response data format", response.data);
           setError("Unexpected response data format");
@@ -25,17 +25,20 @@ const AnnouncementCard = () => {
   }, []);
 
   if (loading) {
-    return <p>Loading...</p>; // Optional: show a loading indicator
+    return <p>Loading...</p>;
   }
 
   if (error) {
-    return <p>{error}</p>; // Optional: show an error message
+    return <p>{error}</p>;
   }
 
   return (
-    <>
+    <div className="announcement-container">
       {announcementData.map((value, index) => (
-        <div className="flex flex-col justify-center h-full" key={index}>
+        <div
+          className="announcement-card flex flex-col justify-center"
+          key={index}
+        >
           <h2 className="text-lg font-bold inter text-[#3E3F4E] mb-4">
             {value.eventTitle}
           </h2>
@@ -48,7 +51,7 @@ const AnnouncementCard = () => {
           <div className="border-t border-black border-opacity-60 mt-4"></div>
         </div>
       ))}
-    </>
+    </div>
   );
 };
 
