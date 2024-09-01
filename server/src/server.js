@@ -11,7 +11,6 @@ import { deptCodes, instituteCodes } from './memberShipID.js';
 
 import eventRoutes from './event/eventRoutes.js';
 import profileRoute from './profile.js';
-import { announcements } from './AnnouncementFiles/AnounceJson.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
