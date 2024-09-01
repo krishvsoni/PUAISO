@@ -4,20 +4,16 @@ const NotificationCard = () => {
   const notificationdata = [
     {
       imgsrc: "/notifyphoto.png",
-      title: "Title 1",
-      desc: "info will be displayed here",
+      title: "Upcoming Events & Workshops",
+      desc: "Check out the latest upcoming events and workshops!",
     },
     {
       imgsrc: "/notifyphoto.png",
-      title: "Title 2",
-      desc: "info will be displayed here",
-    },
-    {
-      imgsrc: "/notifyphoto.png",
-      title: "Title 3",
-      desc: "info will be displayed here",
+      title: "Premium Membership",
+      desc: "Premium Membership coming soon. Stay tuned for exclusive benefits!",
     },
   ];
+
   return (
     <>
       {notificationdata.map((value, index) => (
@@ -28,7 +24,7 @@ const NotificationCard = () => {
             className="w-20 h-20 rounded-full mr-4"
           />
           <div className="flex-grow">
-            <h3 className="text-[3E3F4E] outfit">{value.title}</h3>
+            <h3 className="text-[#3E3F4E] outfit">{value.title}</h3>
             <input
               type="text"
               className="border border-gray-300 rounded-[15px] p-3 text-[#D9D9D9] inter shadow-lg w-full mt-2 lg:w-[520px]"

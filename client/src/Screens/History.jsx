@@ -94,7 +94,31 @@ const History = () => {
           </h1>
 
           {/* Big rectangle */}
-          <div className="relative bg-gradient-to-r from-purple-400 to-blue-200 p-6 rounded-[40px] shadow-xl z-4">
+          <div
+            className="relative bg-gradient-to-r from-purple-400 to-blue-200 p-6 rounded-[40px] shadow-xl z-4 max-h-[600px] overflow-y-auto"
+            style={{
+              scrollbarWidth: "thin" /* For Firefox */,
+              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+            }}
+          >
+            <style jsx>{`
+              .relative::-webkit-scrollbar {
+                width: 12px;
+              }
+
+              .relative::-webkit-scrollbar-track {
+                background-color: transparent;
+              }
+
+              .relative::-webkit-scrollbar-thumb {
+                background-color: #4b7bec;
+                border-radius: 10px;
+              }
+
+              .relative::-webkit-scrollbar-thumb:hover {
+                background-color: #3867d6;
+              }
+            `}</style>
             <div className="space-y-4 lg:space-y-8">
               <HistoryCard />
             </div>
