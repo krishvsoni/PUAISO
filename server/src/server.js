@@ -8,6 +8,9 @@ import nodemailer from 'nodemailer';
 import crypto from 'crypto'; 
 import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
+
+import eventRoutes from './event/eventRoutes.js';
+import profileRoute from './profile.js';
 import { announcements } from './AnnouncementFiles/AnounceJson.js';
 
 const app = express();
@@ -38,6 +41,13 @@ const userSchema = new mongoose.Schema({
   institute: { type: String, required: true },
   department: { type: String, required: true },
   password: { type: String, required: true }, 
+  registeredEvents: [
+    {
+      eventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },
+      eventTitle: String,
+      eventDate: Date,
+    },
+  ],
 });
 
 userSchema.pre('save', async function (next) {
@@ -53,6 +63,9 @@ userSchema.pre('save', async function (next) {
 });
 
 const User = mongoose.model('User', userSchema);
+
+export { User };
+
 
 
 const idSchema = new mongoose.Schema({
@@ -117,7 +130,8 @@ async function sendOTP(email, otp) {
   await transporter.sendMail(mailOptions);
 }
 
-
+app.use('/api', eventRoutes); 
+app.use('/api/profile', profileRoute);
 app.post('/api/auth/send-otp', async (req, res) => {
   const { email } = req.body;
 
@@ -133,7 +147,7 @@ app.post('/api/auth/send-otp', async (req, res) => {
     }
 
     const otp = generateOTP();
-    const otpExpires = Date.now() + 10 * 60 * 1000; // OTP expires in 10 minutes
+    const otpExpires = Date.now() + 10 * 60 * 1000; 
 
     const tempUser = new TempUser({
       email,
@@ -243,6 +257,7 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
+
  {/*Announcements*/ }
  app.get('/api/announcements', (req, res) => {
   res.json(announcements);
@@ -254,6 +269,7 @@ app.post('/api/announcements', (req, res) => {
   announcements.push(newAnnouncement);
   res.status(201).json(newAnnouncement);
 });
+
 
 
 app.get('/', (req, res) => {
