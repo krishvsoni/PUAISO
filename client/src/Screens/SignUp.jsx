@@ -1,15 +1,39 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import Select from 'react-select';
+import { deptCodes, instituteCodes } from '../../../server/src/memberShipID.js'
 
 const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [enrollment, setEnrollment] = useState("");
+  const [institute, setInstitute] = useState("");
+  const [department, setDepartment] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Email:", email);
     console.log("Password:", password);
+    console.log("First Name:", firstName);
+    console.log("Last Name:", lastName);
+    console.log("Phone Number:", phoneNumber);
+    console.log("Enrollment:", enrollment);
+    console.log("Institute:", institute);
+    console.log("Department:", department);
   };
+
+  const instituteOptions = Object.entries(instituteCodes).map(([key, value]) => ({
+    value,
+    label: key,
+  }));
+
+  const departmentOptions = Object.entries(deptCodes).map(([key, value]) => ({
+    value,
+    label: key,
+  }));
 
   return (
     <>
@@ -45,42 +69,179 @@ const SignUp = () => {
                 Please Enter your Account Details
               </p>
               <div className="space-y-4">
-                <div>
-                  <label
-                    className="block mb-2 text-sm inter"
-                    style={{ color: "#3E3F4E" }}
-                    htmlFor="email"
-                  >
-                    Email
-                  </label>
-                  <input
-                    className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                    // style={{ color: "#D9D9D9" }}
-                    type="email"
-                    id="email"
-                    placeholder="Username@gmail.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
+                <div className="flex flex-wrap -mx-2">
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="firstName"
+                    >
+                      First Name
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="firstName"
+                      placeholder="First Name"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                    />
+                  </div>
 
-                <div>
-                  <label
-                    className="block mb-2 text-sm inter"
-                    style={{ color: "#3E3F4E" }}
-                    htmlFor="password"
-                  >
-                    Password
-                  </label>
-                  <input
-                    className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                    // style={{ color: "#D9D9D9" }}
-                    type="password"
-                    id="password"
-                    placeholder="********"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="lastName"
+                    >
+                      Last Name
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="lastName"
+                      placeholder="Last Name"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="phoneNumber"
+                    >
+                      Phone Number
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="phoneNumber"
+                      placeholder="Phone Number"
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="enrollment"
+                    >
+                      Enrollment
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="enrollment"
+                      placeholder="Enrollment"
+                      value={enrollment}
+                      onChange={(e) => setEnrollment(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="institute"
+                    >
+                      Institute
+                    </label>
+                    {/* <select
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      id="institute"
+                      value={institute}
+                      onChange={(e) => setInstitute(e.target.value)}
+                    >
+                      <option value="">Select Institute</option>
+                      {Object.entries(instituteCodes).map(([key, value]) => (
+                        <option key={key} value={value}>
+                          {key}
+                        </option>
+                      ))}
+                    </select> */}
+                    <Select
+                      className="w-full"
+                      id="institute"
+                      value={instituteOptions.find(option => option.value === institute)}
+                      onChange={(selectedOption) => setInstitute(selectedOption.value)}
+                      options={instituteOptions}
+                      placeholder="Select Institute"
+                      isSearchable
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="department"
+                    >
+                      Department
+                    </label>
+                    {/* <select
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      id="department"
+                      value={department}
+                      onChange={(e) => setDepartment(e.target.value)}
+                    >
+                      <option value="">Select Department</option>
+                     {Object.entries(deptCodes).map(([key, value]) => (
+                        <option key={key} value={value}>
+                          {key}
+                        </option>
+                      ))}
+                    </select> */}
+                    <Select
+                      className="w-full"
+                      classNamePrefix="react-select"
+                      id="department"
+                      value={departmentOptions.find(option => option.value === department)}
+                      onChange={(selectedOption) => setDepartment(selectedOption.value)}
+                      options={departmentOptions}
+                      placeholder="Select Department"
+                      isSearchable
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="email"
+                    >
+                      Email
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="email"
+                      id="email"
+                      placeholder="Username@gmail.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="password"
+                    >
+                      Password
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="password"
+                      id="password"
+                      placeholder="********"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                  </div>
                 </div>
 
                 <div className="text-right">
