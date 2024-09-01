@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const DATABASE_URL = process.env.DATABASE_URL || 'mongodb+srv://thepuaisocietyg:admin@platform.tq0o6.mongodb.net/PUAISO';
+const DATABASE_URL = process.env.DATABASE_URL;
 
 export default async function connectDB() {
   try {
@@ -17,5 +17,6 @@ export default async function connectDB() {
     process.exit(1);
   }
 }
+
 
 

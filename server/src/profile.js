@@ -1,6 +1,7 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
-import { User } from './server.js'; 
+import { User } from './server.js';
+import { getCurrentIST } from '../authHistory/getCurrentIST.js'; 
 
 const router = express.Router();
 
@@ -19,6 +20,7 @@ const authenticate = async (req, res, next) => {
     res.status(401).json({ message: 'Invalid token' });
   }
 };
+
 
 router.get('/', authenticate, async (req, res) => {
   try {
@@ -41,6 +43,61 @@ router.get('/', authenticate, async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({ message: 'Error fetching user profile', error: error.message });
+  }
+});
+
+router.put('/', authenticate, async (req, res) => {
+  const {
+    firstName,
+    lastName,
+    enrollment,
+    email,
+    whatsappNumber,
+    institute,
+    department,
+  } = req.body;
+
+  try {
+    const user = await User.findById(req.userId);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    user.firstName = firstName || user.firstName;
+    user.lastName = lastName || user.lastName;
+    user.enrollment = enrollment || user.enrollment;
+    user.email = email || user.email;
+    user.whatsappNumber = whatsappNumber || user.whatsappNumber;
+    user.institute = institute || user.institute;
+    user.department = department || user.department;
+
+    await user.save();
+
+    res.status(200).json({ message: 'User profile updated successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Error updating user profile', error: error.message });
+  }
+});
+
+router.get('/login-history', authenticate, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    const loginHistory = Array.isArray(user.loginHistory) ? user.loginHistory : [];
+
+    const formattedHistory = loginHistory.map((login) => ({
+      time: login.time || getCurrentIST(), 
+      ip: login.ip || 'IP not recorded',
+    }));
+
+    res.status(200).json({ loginHistory: formattedHistory });
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching login history', error: error.message });
   }
 });
 
