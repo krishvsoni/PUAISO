@@ -1,73 +1,28 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import axios from "axios";
+import  { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Otp = () => {
   const [otp, setOtp] = useState(new Array(4).fill(""));
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const email = location.state?.email;
 
   const handleChange = (element, index) => {
-    if (isNaN(element.value)) return;
+    if (isNaN(element.value)) return false;
 
-    const newOtp = [...otp];
-    newOtp[index] = element.value;
-    setOtp(newOtp);
-
-    if (element.value && index < otp.length - 1) {
-      element.nextSibling?.focus();
-    } else if (!element.value && index > 0) {
-      element.previousSibling?.focus();
+    setOtp([...otp.map((d, idx) => (idx === index ? element.value : d))]);
+    if (element.nextSibling) {
+      element.nextSibling.focus();
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const enteredOtp = otp.join("");
-
-    try {
-      const response = await axios.post("/api/auth/verify-otp", {
-        email,
-        otp: enteredOtp,
-      });
-
-      if (response.data.success) {
-        navigate("/dashboard"); 
-      } else {
-        setError(response.data.error || "Invalid OTP. Please try again.");
-      }
-    } catch (error) {
-      setError("An error occurred while verifying the OTP. Please try again.");
-    }
-  };
-
-  const handleResendOtp = async () => {
-    try {
-      const response = await axios.post("/api/auth/send-otp", {
-        email,
-      });
-
-      if (response.data.message) {
-        setSuccess(true);
-        setError(null);
-        alert(response.data.message); 
-      } else {
-        setError("Failed to resend OTP. Please try again.");
-      }
-    } catch (error) {
-      setError("An error occurred while resending the OTP. Please try again.");
-    }
+    console.log("Entered OTP is:", otp.join(""));
   };
 
   return (
     <>
       <div className="flex flex-col justify-center h-screen bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen">
-        <div className="absolute top-9 left-9 flex">
-          <div className="flex w-fit gap-2 items-center text-gray-800">
+        <div className="absolute top-9 left-9 flex ">
+          <div className="flex w-fit gap-2 items-center text-gray-800 ">
             <img
               src="/logo.png"
               alt="PUAISO Logo"
@@ -102,32 +57,27 @@ const Otp = () => {
             className="mt-8 flex flex-col items-center space-y-3"
           >
             <div className="flex space-x-4">
-              {otp.map((data, index) => (
-                <input
-                  className="w-14 h-14 md:w-18 md:h-18 text-2xl text-center border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  type="text"
-                  name="otp"
-                  maxLength="1"
-                  key={index}
-                  value={data}
-                  onChange={(e) => handleChange(e.target, index)}
-                  onFocus={(e) => e.target.select()}
-                />
-              ))}
+              {otp.map((data, index) => {
+                return (
+                  <input
+                    className="w-14 h-14 md:w-18 md:h-18 text-2xl text-center border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    type="text"
+                    name="otp"
+                    maxLength="1"
+                    key={index}
+                    value={data}
+                    onChange={(e) => handleChange(e.target, index)}
+                    onFocus={(e) => e.target.select()}
+                  />
+                );
+              })}
             </div>
-
-            {error && (
-              <p className="mt-4 text-sm text-red-600">{error}</p>
-            )}
-            {success && (
-              <p className="mt-4 text-sm text-green-600">OTP resent successfully.</p>
-            )}
 
             <div
               className="flex justify-end w-full px-8 text-sm inter opacity-45"
               style={{ color: "#29292B" }}
             >
-              <a href="#" onClick={handleResendOtp} className="hover:text-blue-800 underline">
+              <a href="#" className="hover:text-blue-800 underline">
                 Resend
               </a>
             </div>
@@ -148,9 +98,7 @@ const Otp = () => {
           </form>
 
           <div className="text-center flex items-center justify-end mt-12">
-            <p className="text-2xl font-extrabold roboto-flex" style={{ color: "#29292B" }}>
-              Verified
-            </p>
+            <p className="text-2xl font-extrabold roboto-flex" style={{ color: "#29292B" }}>Verified</p>
             <img
               src="/verified.png"
               alt="Verified Icon"

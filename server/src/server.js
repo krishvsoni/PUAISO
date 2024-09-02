@@ -8,35 +8,35 @@ import nodemailer from 'nodemailer';
 import crypto from 'crypto'; 
 import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
-import rateLimit from 'express-rate-limit';
+import getUserIP from '../authHistory/getUserIP.js';
+import { getCurrentIST } from '../authHistory/getCurrentIST.js';
+import eventRoutes from './event/eventRoutes.js';
+import profileRoute from './profile.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Rate limiting
-const limiter = rateLimit({
-  windowMs: 10 * 60 * 1000, // 10 minutes
-  max: 5, // Limit each IP to 5 requests per windowMs
-  message: 'Too many requests from this IP, please try again later.',
-});
-
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173', 
-  credentials: true
+  origin: ['http://localhost:5173'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
 }));
+
 app.use(bodyParser.json());
 app.use(express.json());
-app.use(limiter);
 
 connectDB();
+
 
 const tempUserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   emailOTP: { type: String, required: true },
-  otpExpires: { type: Date },  
+  otpExpires: { type: Date },
+  location: { type: String },  
 });
-
 const TempUser = mongoose.model('TempUser', tempUserSchema);
+
 
 const userSchema = new mongoose.Schema({
   uniqueID: { type: String, required: true, unique: true },
@@ -73,11 +73,15 @@ userSchema.pre('save', async function (next) {
 
 const User = mongoose.model('User', userSchema);
 
+export { User };
+
+
 const idSchema = new mongoose.Schema({
   generatedID: String,
 });
 
 const IDModel = mongoose.model('IDModel', idSchema);
+app.use(getUserIP);
 
 function mapInstituteCode(institute) {
   return instituteCodes[institute] || 'xxxx';
@@ -105,15 +109,15 @@ async function generateUniqueID(institute, department) {
   return generatedID;
 }
 
-// Email transport setup
+
 const transporter = nodemailer.createTransport({
   service: 'Gmail',
   host: 'smtp.gmail.com',
   port: 465,
   secure: true,
   auth: {
-    user: process.env.EMAIL, 
-    pass: process.env.EMAIL_PASSWORD, 
+     user: process.env.EMAIL,
+    pass: process.env.EMAIL_PASSWORD,
   },
   tls: {
     rejectUnauthorized: false,
@@ -121,25 +125,22 @@ const transporter = nodemailer.createTransport({
 });
 
 function generateOTP() {
-  return Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+  return crypto.randomBytes(3).toString('hex'); 
 }
 
 async function sendOTP(email, otp) {
   const mailOptions = {
-    from: process.env.EMAIL_USER,
+    from: process.env.EMAIL,
     to: email,
     subject: 'Your OTP Code',
     text: `Your OTP code is ${otp}`,
   };
 
-  try {
-    await transporter.sendMail(mailOptions);
-    return true;
-  } catch (error) {
-    console.error("Failed to send OTP: ", error);
-    return false;
-  }
+  await transporter.sendMail(mailOptions);
 }
+
+app.use('/api', eventRoutes); 
+app.use('/api/profile', profileRoute);
 
 app.post('/api/auth/send-otp', async (req, res) => {
   const { email } = req.body;
@@ -156,59 +157,122 @@ app.post('/api/auth/send-otp', async (req, res) => {
     }
 
     const otp = generateOTP();
-    const otpExpires = Date.now() + 10 * 60 * 1000; // OTP expires in 10 minutes
+    const otpExpires = Date.now() + 10 * 60 * 1000;
 
     const tempUser = new TempUser({
       email,
       emailOTP: otp,
       otpExpires,
+      location: req.location,  
     });
 
-    const otpSent = await sendOTP(email, otp);
-
-    if (!otpSent) {
-      await TempUser.deleteOne({ email });
-      return res.status(500).json({ error: 'Failed to send OTP. Please try again.' });
-    }
-
+    await sendOTP(email, otp);
     await tempUser.save();
 
     res.status(201).json({ message: 'OTP sent to your email. Please verify to continue.' });
   } catch (error) {
     console.error(error);
-    if (error.code === 11000) {
-      return res.status(409).json({ error: 'This email is already associated with an OTP request.' });
-    }
     res.status(500).json({ error: 'Server error' });
   }
 });
+
 
 app.post('/api/auth/verify-otp', async (req, res) => {
   const { email, otp } = req.body;
 
   if (!email || !otp) {
-    return res.status(400).json({ success: false, error: 'Email and OTP are required' });
+    return res.status(400).json({ error: 'Email and OTP are required' });
   }
 
   try {
     const tempUser = await TempUser.findOne({ email, emailOTP: otp });
 
     if (!tempUser) {
-      return res.status(400).json({ success: false, error: 'Invalid OTP or Email' });
+      return res.status(400).json({ error: 'Invalid OTP or Email' });
     }
 
     if (tempUser.otpExpires < Date.now()) {
-      return res.status(400).json({ success: false, error: 'OTP has expired' });
+      return res.status(400).json({ error: 'OTP has expired' });
     }
 
     await TempUser.deleteOne({ email });
 
-    res.status(200).json({ success: true, message: 'OTP verified successfully. You can now complete your registration.' });
+    res.status(200).json({ message: 'OTP verified successfully. You can now complete your registration.' });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: 'Server error' });
+    res.status(500).json({ error: 'Server error' });
   }
 });
+
+app.post('/api/auth/forgot-password', async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({ error: 'Email is required' });
+  }
+
+  try {
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    const resetTokenExpires = Date.now() + 60 * 60 * 1000;
+
+    user.resetToken = resetToken;
+    user.resetTokenExpires = resetTokenExpires;
+    await user.save();
+
+    const resetUrl = `http://localhost:5173/reset-password?token=${resetToken}`;
+    const mailOptions = {
+      from: process.env.EMAIL,
+      to: email,
+      subject: 'Password Reset Request',
+      text: `Reset your password using this link: ${resetUrl}`,
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    res.status(200).json({ message: 'Password reset link sent to your email.' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+
+app.post('/api/auth/reset-password', async (req, res) => {
+  const { token, newPassword } = req.body;
+
+  if (!token || !newPassword) {
+    return res.status(400).json({ error: 'Token and new password are required' });
+  }
+
+  try {
+    const user = await User.findOne({
+      resetToken: token,
+      resetTokenExpires: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      return res.status(400).json({ error: 'Invalid or expired token' });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(newPassword, salt);
+    user.resetToken = undefined;
+    user.resetTokenExpires = undefined;
+    await user.save();
+
+    res.status(200).json({ message: 'Password reset successful' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 
 app.post('/api/auth/register', async (req, res) => {
   const { firstName, lastName, enrollment, email, whatsappNumber, institute, department, password } = req.body;
@@ -239,8 +303,6 @@ app.post('/api/auth/register', async (req, res) => {
     });
 
     await newUser.save();
-    await TempUser.deleteOne({ email });
-
     res.status(201).json({ message: 'User registered successfully. You can now log in.' });
   } catch (error) {
     console.error(error);
@@ -294,7 +356,9 @@ app.post('/api/announcements', (req, res) => {
 
 
 app.get('/', (req, res) => {
-  res.send('Welcome To Api');
+  res.send('Welcome To PUAISO API');
 });
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
