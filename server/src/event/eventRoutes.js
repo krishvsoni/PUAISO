@@ -1,6 +1,7 @@
 import express from 'express';
 import { Event } from './schema.js';
 import { User } from '../server.js';
+import { sendEventRegistrationEmail } from './mailer.js';
 
 const router = express.Router();
 
@@ -111,6 +112,9 @@ router.post('/events/register/:eventIds', async (req, res) => {
         eventDate: event.eventDate,
         eventTime: event.eventTime,
       });
+
+      sendEventRegistrationEmail(user, event);
+
     });
 
     await user.save();
@@ -124,7 +128,7 @@ router.post('/events/register/:eventIds', async (req, res) => {
   }
 });
 
-// Get all announcements (reused event data as announcements)
+// reused event data here
 router.get('/announcements', async (req, res) => {
   try {
     const announcements = await Event.find({}, 'eventTitle eventDescription eventDate');
@@ -134,7 +138,7 @@ router.get('/announcements', async (req, res) => {
   }
 });
 
-// Create a new announcement (adds to events)
+// new annouce create add to event
 router.post('/announcements', async (req, res) => {
   const { eventTitle, eventDescription, eventDate } = req.body;
 
@@ -154,5 +158,22 @@ router.post('/announcements', async (req, res) => {
     res.status(400).json({ message: 'Error creating announcement', error });
   }
 });
+
+router.get('/user/notifications/:userId', async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    const user = await User.findById(userId).populate('registeredEvents.eventId');
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    res.status(200).json(user.registeredEvents);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching registered events', error });
+  }
+});
+
 
 export default router;

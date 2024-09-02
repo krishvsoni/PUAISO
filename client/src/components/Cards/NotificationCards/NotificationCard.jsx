@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 
-const NotificationCard = () => {
-  const notificationdata = [
+const NotificationCard = ({ userId }) => {
+  const [notificationData, setNotificationData] = useState([
     {
       imgsrc: "/notifyphoto.png",
       title: "Upcoming Events & Workshops",
@@ -12,11 +13,33 @@ const NotificationCard = () => {
       title: "Premium Membership",
       desc: "Premium Membership coming soon. Stay tuned for exclusive benefits!",
     },
-  ];
+  ]);
+
+  // Fetch registered events
+  useEffect(() => {
+    const fetchRegisteredEvents = async () => {
+      try {
+        const response = await axios.get(`/api/user/notifications/${userId}`);
+        const registeredEvents = response.data;
+
+        const eventNotifications = registeredEvents.map((event) => ({
+          imgsrc: "/notifyphoto.png",
+          title: `You registered for ${event.eventTitle}`,
+          desc: `Event Date: ${new Date(event.eventDate).toLocaleDateString()} at ${event.eventTime}`,
+        }));
+
+        setNotificationData((prevData) => [...prevData, ...eventNotifications]);
+      } catch (error) {
+        console.error("Error fetching notifications", error);
+      }
+    };
+
+    fetchRegisteredEvents();
+  }, [userId]);
 
   return (
     <>
-      {notificationdata.map((value, index) => (
+      {notificationData.map((value, index) => (
         <div className="flex" key={index}>
           <img
             src={value.imgsrc}
