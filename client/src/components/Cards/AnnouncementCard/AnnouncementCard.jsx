@@ -33,24 +33,61 @@ const AnnouncementCard = () => {
   }
 
   return (
-    <div className="announcement-container">
-      {announcementData.map((value, index) => (
-        <div
-          className="announcement-card flex flex-col justify-center"
-          key={index}
-        >
-          <h2 className="text-lg font-bold inter text-[#3E3F4E] mb-4">
-            {value.eventTitle}
-          </h2>
-          <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
-            {value.eventDescription}
-          </p>
-          <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
-            Date: {new Date(value.eventDate).toLocaleDateString()}
-          </p>
-          <div className="border-t border-black border-opacity-60 mt-4"></div>
+    <div style={{ maxHeight: '600px', overflowY: 'scroll', backgroundColor: 'transparent' }}>
+      <div className="announcement-container">
+        {announcementData.slice(0, 3).map((value, index) => (
+          <div
+            className="announcement-card flex flex-col justify-center"
+            key={index}
+            style={{
+              marginBottom: '20px',
+              backgroundColor: 'transparent',
+              padding: '10px',
+              border: '1px solid rgba(0, 0, 0, 0.1)',
+              borderRadius: '8px',
+            }}
+          >
+            <h2 className="text-lg font-bold inter text-[#3E3F4E] mb-4">
+              {value.eventTitle}
+            </h2>
+            <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+              {value.eventDescription}
+            </p>
+            <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+              Date: {new Date(value.eventDate).toLocaleDateString()}
+            </p>
+            <div className="border-t border-black border-opacity-60 mt-4"></div>
+          </div>
+        ))}
+      </div>
+      {announcementData.length > 3 && (
+        <div className="scrollable-section">
+          {announcementData.slice(3).map((value, index) => (
+            <div
+              className="announcement-card flex flex-col justify-center"
+              key={index}
+              style={{
+                marginBottom: '20px',
+                backgroundColor: 'transparent',
+                padding: '10px',
+                border: '1px solid rgba(0, 0, 0, 0.1)',
+                borderRadius: '8px',
+              }}
+            >
+              <h2 className="text-lg font-bold inter text-[#3E3F4E] mb-4">
+                {value.eventTitle}
+              </h2>
+              <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+                {value.eventDescription}
+              </p>
+              <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+                Date: {new Date(value.eventDate).toLocaleDateString()}
+              </p>
+              <div className="border-t border-black border-opacity-60 mt-4"></div>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
     </div>
   );
 };
