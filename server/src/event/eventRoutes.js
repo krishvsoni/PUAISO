@@ -1,6 +1,7 @@
 import express from 'express';
 import { Event } from './schema.js';
 import { User } from '../server.js';
+import { sendEventRegistrationEmail } from './mailer.js';
 
 const router = express.Router();
 
@@ -111,6 +112,9 @@ router.post('/events/register/:eventIds', async (req, res) => {
         eventDate: event.eventDate,
         eventTime: event.eventTime,
       });
+
+      sendEventRegistrationEmail(user, event);
+
     });
 
     await user.save();
@@ -124,7 +128,7 @@ router.post('/events/register/:eventIds', async (req, res) => {
   }
 });
 
-// Get all announcements (reused event data as announcements)
+// reused event data here
 router.get('/announcements', async (req, res) => {
   try {
     const announcements = await Event.find({}, 'eventTitle eventDescription eventDate');
@@ -134,7 +138,7 @@ router.get('/announcements', async (req, res) => {
   }
 });
 
-// Create a new announcement (adds to events)
+// new annouce create add to event
 router.post('/announcements', async (req, res) => {
   const { eventTitle, eventDescription, eventDate } = req.body;
 
