@@ -21,14 +21,15 @@ const SignUp = () => {
     e.preventDefault();
 
     try {
-        const response = await post("/api/auth/send-otp", { email });
-        console.log(response.data);
-        
-        // Navigate to the OTP page with the email passed as state
-        navigate("/otp", { state: { email } });
-      } catch (error) {
-        console.error("Error sending OTP:", error);
-      }
+      const response = await post("/api/auth/send-otp", { email });
+      console.log(response.data);
+      
+      // Navigate to the OTP page with the email passed as state
+      navigate("/otp", { state: { email } });
+    } catch (error) {
+      console.error("Error sending OTP:", error);
+      setErrorMessage("Failed to send OTP. Please try again.");
+    }
   };
 
   const instituteOptions = Object.entries(instituteCodes).map(([key, value]) => ({
@@ -216,23 +217,21 @@ const SignUp = () => {
                 </div>
 
                 <div>
-                  <Link to='/otp'>
-              <button
-                onClick={handleSubmit}
-                className="w-full px-4 py-2 text-white inter font-semibold bg-black rounded-full focus:outline-none hover:bg-gray-800"
-              >
-                Send OTP
-              </button>
-                  </Link>
-            </div>
+                  <button
+                    type="submit"
+                    className="w-full px-4 py-2 text-white inter font-semibold bg-black rounded-full focus:outline-none hover:bg-gray-800"
+                  >
+                    Send OTP
+                  </button>
+                </div>
 
-            <div className="text-center w-full">
-              <Link to="/login">
-                <button className="w-full px-4 py-2 bg-white bg-opacity-20 border-white border-2 rounded-full focus:outline-none inter font-semibold" style={{ color: "#29292B" }}>
-                  Sign In
-                </button>
-              </Link>
-            </div>
+                <div className="text-center w-full">
+                  <Link to="/login">
+                    <button className="w-full px-4 py-2 bg-white bg-opacity-20 border-white border-2 rounded-full focus:outline-none inter font-semibold" style={{ color: "#29292B" }}>
+                      Sign In
+                    </button>
+                  </Link>
+                </div>
 
                 <p className="text-center text-gray-600">
                   Already have an account?{" "}

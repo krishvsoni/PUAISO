@@ -1,27 +1,22 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 
 const DashHeader = ({
   toggleAnnouncementsPopup,
   toggleNotificationPopup,
   toggleProfilePopup,
-  isProfileOpen,
-  isNotificationOpen,
-  isAnnouncementsOpen,
-  Profile,
-  Notification,
-  Announcements,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAnnouncementBadge, setShowAnnouncementBadge] = useState(true);
 
-  const handleToggle = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
   const handleAnnouncementClick = () => {
     toggleAnnouncementsPopup();
     setShowAnnouncementBadge(false);
+  };
+
+  const handleMenuToggle = () => {
+    setIsMenuOpen(prevState => !prevState);
   };
 
   return (
@@ -82,6 +77,14 @@ const DashHeader = ({
             />
           </a>
         </div>
+        {/* Add a menu toggle button */}
+        <button onClick={handleMenuToggle} className="lg:hidden p-2">
+          <img
+            src="/menu.png"
+            alt="menu"
+            className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+          />
+        </button>
       </div>
       {isMenuOpen && (
         <div className="absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
@@ -104,6 +107,12 @@ const DashHeader = ({
       )}
     </header>
   );
+};
+
+DashHeader.propTypes = {
+  toggleAnnouncementsPopup: PropTypes.func.isRequired,
+  toggleNotificationPopup: PropTypes.func.isRequired,
+  toggleProfilePopup: PropTypes.func.isRequired,
 };
 
 export default DashHeader;

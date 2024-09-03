@@ -354,14 +354,29 @@ app.post('/api/auth/login', async (req, res) => {
 
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
-    res.json({ message: 'Login successful', token });
+    res.cookie('token', token, { httpOnly: true, maxAge: 3600000 }); // 1 hour
+    res.cookie('uniqueID', user.uniqueID, { httpOnly: true, maxAge: 3600000 }); // 1 hour
+
+    res.json({ 
+      message: 'Login successful', 
+      token,
+      uniqueID: user.uniqueID 
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Server error' });
   }
 });
 
- {/Announcements/ }
+
+app.post('/api/auth/logout', (req, res) => {
+  res.clearCookie('token'); 
+
+  res.status(200).json({ message: 'Logged out successfully' });
+});
+
+
+
  app.get('/api/announcements', (req, res) => {
   res.json(announcements);
 });

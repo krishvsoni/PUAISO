@@ -12,41 +12,45 @@ const api = axios.create({
 const getToken = () => localStorage.getItem('token');
 
 export const get = (endpoint, config = {}) => {
+  const token = getToken();
   return api.get(endpoint, {
     ...config,
     headers: {
       ...config.headers,
-      Authorization: `Bearer ${getToken()}`,
+      Authorization: token ? `Bearer ${token}` : '',
     },
   });
 };
 
 export const post = (endpoint, data, config = {}) => {
+  const token = getToken();
   return api.post(endpoint, data, {
     ...config,
     headers: {
       ...config.headers,
-      Authorization: `Bearer ${getToken()}`,
+      Authorization: token ? `Bearer ${token}` : '',
     },
   });
 };
 
 export const put = (endpoint, data, config = {}) => {
+  const token = getToken();
   return api.put(endpoint, data, {
     ...config,
     headers: {
       ...config.headers,
-      Authorization: `Bearer ${getToken()}`,
+      Authorization: token ? `Bearer ${token}` : '',
     },
   });
 };
 
 export const del = (endpoint, config = {}) => {
+  const token = getToken();
   return api.delete(endpoint, {
     ...config,
     headers: {
       ...config.headers,
-      Authorization: `Bearer ${getToken()}`,
+      Authorization: token ? `Bearer ${token}` : '',
     },
   });
 };
