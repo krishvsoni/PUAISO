@@ -8,13 +8,19 @@ import nodemailer from 'nodemailer';
 import crypto from 'crypto'; 
 import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
-import getUserIP from '../authHistory/getUserIP.js';
 import { getCurrentIST } from '../authHistory/getCurrentIST.js';
 import eventRoutes from './event/eventRoutes.js';
 import profileRoute from './profile.js';
+import rateLimit from 'express-rate-limit';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+const limiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 minutes
+  max: 5, // Limit each IP to 5 requests per windowMs
+  message: 'Too many requests from this IP, please try again later.',
+});
 
 app.use(cors({
   origin: ['http://localhost:5173'],
@@ -32,8 +38,7 @@ connectDB();
 const tempUserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   emailOTP: { type: String, required: true },
-  otpExpires: { type: Date },
-  location: { type: String },  
+  otpExpires: { type: Date } 
 });
 const TempUser = mongoose.model('TempUser', tempUserSchema);
 
@@ -54,9 +59,7 @@ const userSchema = new mongoose.Schema({
       eventTitle: String,
       eventDate: Date,
     },
-  ],
-  loginAt: { type: Date },  
-  location: { type: String },  
+  ], 
 });
 
 userSchema.pre('save', async function (next) {
@@ -81,7 +84,6 @@ const idSchema = new mongoose.Schema({
 });
 
 const IDModel = mongoose.model('IDModel', idSchema);
-app.use(getUserIP);
 
 function mapInstituteCode(institute) {
   return instituteCodes[institute] || 'xxxx';
@@ -125,7 +127,7 @@ const transporter = nodemailer.createTransport({
 });
 
 function generateOTP() {
-  return crypto.randomBytes(3).toString('hex'); 
+  return Math.floor(Math.random() * 10000).toString().padStart(4, '0');
 }
 
 async function sendOTP(email, otp) {
@@ -136,7 +138,13 @@ async function sendOTP(email, otp) {
     text: `Your OTP code is ${otp}`,
   };
 
-  await transporter.sendMail(mailOptions);
+  try {
+    await transporter.sendMail(mailOptions);
+    return true;
+  } catch (error) {
+    console.error("Failed to send OTP: ", error);
+    return false;
+  }
 }
 
 app.use('/api', eventRoutes); 
@@ -163,15 +171,24 @@ app.post('/api/auth/send-otp', async (req, res) => {
       email,
       emailOTP: otp,
       otpExpires,
-      location: req.location,  
+      
     });
 
-    await sendOTP(email, otp);
+    const otpSent = await sendOTP(email, otp);
+
+    if (!otpSent) {
+      await TempUser.deleteOne({ email });
+      return res.status(500).json({ error: 'Failed to send OTP. Please try again.' });
+    }
+
     await tempUser.save();
 
     res.status(201).json({ message: 'OTP sent to your email. Please verify to continue.' });
   } catch (error) {
     console.error(error);
+    if (error.code === 11000) {
+      return res.status(409).json({ error: 'This email is already associated with an OTP request.' });
+    }
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -179,6 +196,9 @@ app.post('/api/auth/send-otp', async (req, res) => {
 
 app.post('/api/auth/verify-otp', async (req, res) => {
   const { email, otp } = req.body;
+
+  console.log("Received email:", email); // Log received email
+  console.log("Received OTP:", otp); // Log received OTP
 
   if (!email || !otp) {
     return res.status(400).json({ error: 'Email and OTP are required' });
@@ -188,7 +208,7 @@ app.post('/api/auth/verify-otp', async (req, res) => {
     const tempUser = await TempUser.findOne({ email, emailOTP: otp });
 
     if (!tempUser) {
-      return res.status(400).json({ error: 'Invalid OTP or Email' });
+      return res.status(400).json({ error: 'Invalid OTP' });
     }
 
     if (tempUser.otpExpires < Date.now()) {
@@ -197,7 +217,7 @@ app.post('/api/auth/verify-otp', async (req, res) => {
 
     await TempUser.deleteOne({ email });
 
-    res.status(200).json({ message: 'OTP verified successfully. You can now complete your registration.' });
+    res.status(200).json({ message: 'OTP verified successfully. You can now complete your registration.', success: true });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Server error' });
@@ -341,7 +361,7 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
- {/*Announcements*/ }
+ {/Announcements/ }
  app.get('/api/announcements', (req, res) => {
   res.json(announcements);
 });
