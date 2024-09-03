@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { post } from "../utils/API";
+import { post } from "../utils/API"; 
 import Select from 'react-select';
 import { deptCodes, instituteCodes } from '../../../server/src/memberShipID.js';
 
@@ -8,7 +8,7 @@ const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const navigate = useNavigate();
+  const navigate = useNavigate(); 
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -21,19 +21,14 @@ const SignUp = () => {
     e.preventDefault();
 
     try {
-      const response = await post("/api/auth/send-otp", { email });
-
-      if (response.success) {
-        console.log("OTP sent successfully!");
-        localStorage.setItem("email", email);
-        navigate("/otp");
-      } else {
-        setErrorMessage(response.message || "Failed to send OTP.");
+        const response = await post("/api/auth/send-otp", { email });
+        console.log(response.data);
+        
+        // Navigate to the OTP page with the email passed as state
+        navigate("/otp", { state: { email } });
+      } catch (error) {
+        console.error("Error sending OTP:", error);
       }
-    } catch (error) {
-      console.error("Error sending OTP:", error);
-      setErrorMessage("An error occurred. Please try again.");
-    }
   };
 
   const instituteOptions = Object.entries(instituteCodes).map(([key, value]) => ({
@@ -59,183 +54,194 @@ const SignUp = () => {
             </Link>
           </div>
         </div>
-      </div>
+        <div className="flex items-center justify-center lg:mt-[0px] mt-[90px]">
+          <div className="w-full max-w-fit p-8 space-y-4 rounded-md">
+            <h2 className="text-5xl md:text-8xl font-bold text-center outfit" style={{ color: "#3E3F4E" }}>
+              SIGN UP
+            </h2>
+            <p className="text-center inter" style={{ color: "#29292B" }}>
+              Please Enter your Account Details
+            </p>
+            {errorMessage && (
+              <p className="text-red-500 text-center">{errorMessage}</p>
+            )}
+            <form onSubmit={handleSubmit}>
+              <div className="space-y-4">
+                <div>
+                  <label
+                    className="block mb-2 text-sm inter"
+                    style={{ color: "#3E3F4E" }}
+                    htmlFor="email"
+                  >
+                    Email
+                  </label>
+                  <input
+                    className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    type="email"
+                    id="email"
+                    placeholder="Username@gmail.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
 
-      <div className="right-part w-full md:w-[50%] lg:p-4 p-4 md:p-0 flex flex-col items-center justify-center">
-        <div
-          className="min-h-fit min-w-full p-4 bg-cover bg-center bg-no-repeat rounded-3xl"
-          style={{
-            backgroundImage: "url('/rightbg.png')",
-            backgroundSize: window.innerWidth < 768
-              ? "100% 100%"
-              : "calc(100% - 98px) 100%",
-            backgroundPosition: "left center",
-          }}
-        >
-          <div className="max-w-4xl mx-auto text-center">
-            <h1
-              className="text-3xl md:text-5xl font-bold outfit text-start"
-              style={{ color: "#3E3F4E" }}
-            >
-              AI Society <br /> Explore Future.
-            </h1>
-            <div className="w-full md:w-[600px]">
-              <p
-                className="mt-4 text-lg md:text-[17px] text-start outfit"
-                style={{ color: "#858585" }}
+                <div className="flex flex-wrap -mx-2">
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="firstName"
+                    >
+                      First Name
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="firstName"
+                      placeholder="First Name"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="lastName"
+                    >
+                      Last Name
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="lastName"
+                      placeholder="Last Name"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="phoneNumber"
+                    >
+                      Phone Number
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="phoneNumber"
+                      placeholder="Phone Number"
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="enrollment"
+                    >
+                      Enrollment
+                    </label>
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type="text"
+                      id="enrollment"
+                      placeholder="Enrollment"
+                      value={enrollment}
+                      onChange={(e) => setEnrollment(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="institute"
+                    >
+                      Institute
+                    </label>
+                    <Select
+                      className="w-full"
+                      id="institute"
+                      value={instituteOptions.find(option => option.value === institute)}
+                      onChange={(selectedOption) => setInstitute(selectedOption.value)}
+                      options={instituteOptions}
+                      placeholder="Select Institute"
+                      isSearchable
+                    />
+                  </div>
+
+                  <div className="w-full md:w-1/2 px-2">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="department"
+                    >
+                      Department
+                    </label>
+                    <Select
+                      className="w-full"
+                      id="department"
+                      value={departmentOptions.find(option => option.value === department)}
+                      onChange={(selectedOption) => setDepartment(selectedOption.value)}
+                      options={departmentOptions}
+                      placeholder="Select Department"
+                      isSearchable
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    className="block mb-2 text-sm inter"
+                    style={{ color: "#3E3F4E" }}
+                    htmlFor="password"
+                  >
+                    Password
+                  </label>
+                  <input
+                    className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <Link to='/otp'>
+              <button
+                onClick={handleSubmit}
+                className="w-full px-4 py-2 text-white inter font-semibold bg-black rounded-full focus:outline-none hover:bg-gray-800"
               >
-                We envision a world where AI and Web3 converge to create a
-                decentralized and intelligent ecosystem. This synergy will
-                enable unprecedented advancements in automation,
-                decision-making, and digital interactions, empowering
-                individuals and organizations alike.
-              </p>
+                Send OTP
+              </button>
+                  </Link>
             </div>
-            <div className="mt-8">
-              <img
-                src="/aiimage2.png"
-                alt="AI Future"
-                className="w-full max-w-md mx-auto md:max-w-sm" />
+
+            <div className="text-center w-full">
+              <Link to="/login">
+                <button className="w-full px-4 py-2 bg-white bg-opacity-20 border-white border-2 rounded-full focus:outline-none inter font-semibold" style={{ color: "#29292B" }}>
+                  Sign In
+                </button>
+              </Link>
             </div>
-          </div>
-        </div>
-      </div>
 
-      <div className="flex items-center justify-center lg:mt-[0px] mt-[90px]">
-        <div className="w-full max-w-fit p-8 space-y-4 rounded-md">
-          <h2 className="text-5xl md:text-8xl font-bold text-center outfit" style={{ color: "#3E3F4E" }}>
-            SIGN UP
-          </h2>
-          <p className="text-center inter" style={{ color: "#29292B" }}>
-            Please Enter your Account Details
-          </p>
-          {errorMessage && (
-            <p className="text-red-500 text-center">{errorMessage}</p>
-          )}
-          <div className="space-y-4">
-            <div className="flex flex-wrap -mx-2">
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="firstName">
-                  First Name
-                </label>
-                <input
-                  className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  type="text"
-                  id="firstName"
-                  placeholder="First Name"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                />
+                <p className="text-center text-gray-600">
+                  Already have an account?{" "}
+                  <Link to="/login" className="text-blue-500 hover:underline">
+                    Log in
+                  </Link>
+                </p>
               </div>
-
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="lastName">
-                  Last Name
-                </label>
-                <input
-                  className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  type="text"
-                  id="lastName"
-                  placeholder="Last Name"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                />
-              </div>
-
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="phoneNumber">
-                  Phone Number
-                </label>
-                <input
-                  className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  type="text"
-                  id="phoneNumber"
-                  placeholder="Phone Number"
-                  value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
-                />
-              </div>
-
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="enrollment">
-                  Enrollment
-                </label>
-                <input
-                  className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  type="text"
-                  id="enrollment"
-                  placeholder="Enrollment"
-                  value={enrollment}
-                  onChange={(e) => setEnrollment(e.target.value)}
-                />
-              </div>
-
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="institute">
-                  Institute
-                </label>
-                <Select
-                  className="w-full"
-                  id="institute"
-                  value={instituteOptions.find(option => option.value === institute)}
-                  onChange={(selectedOption) => setInstitute(selectedOption.value)}
-                  options={instituteOptions}
-                  placeholder="Select Institute"
-                  isSearchable
-                />
-              </div>
-
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="department">
-                  Department
-                </label>
-                <Select
-                  className="w-full"
-                  classNamePrefix="react-select"
-                  id="department"
-                  value={departmentOptions.find(option => option.value === department)}
-                  onChange={(selectedOption) => setDepartment(selectedOption.value)}
-                  options={departmentOptions}
-                  placeholder="Select Department"
-                  isSearchable
-                />
-              </div>
-
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="email">
-                  Email
-                </label>
-                <input
-                  className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  type="email"
-                  id="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-
-              <div className="w-full md:w-1/2 px-2">
-                <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="password">
-                  Password
-                </label>
-                <input
-                  className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  type="password"
-                  id="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-            </div>
-            <button
-              type="submit"
-              className="w-full px-4 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              onClick={handleSubmit}
-            >
-              Sign Up
-            </button>
+            </form>
           </div>
         </div>
       </div>

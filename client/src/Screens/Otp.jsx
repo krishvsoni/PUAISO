@@ -1,21 +1,71 @@
+import { post } from "../utils/API";
 import  { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Otp = () => {
   const [otp, setOtp] = useState(new Array(4).fill(""));
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const email = location.state?.email;
 
   const handleChange = (element, index) => {
-    if (isNaN(element.value)) return false;
+    if (isNaN(element.value)) return;
 
-    setOtp([...otp.map((d, idx) => (idx === index ? element.value : d))]);
-    if (element.nextSibling) {
-      element.nextSibling.focus();
+    const newOtp = [...otp];
+    newOtp[index] = element.value;
+    setOtp(newOtp);
+
+    if (element.value && index < otp.length - 1) {
+      element.nextSibling?.focus();
+    } else if (!element.value && index > 0) {
+      element.previousSibling?.focus();
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Entered OTP is:", otp.join(""));
+    const enteredOtp = otp.join("");
+
+    try {
+      const response = await post("/api/auth/verify-otp", {  
+        email,
+        otp: enteredOtp,
+      });
+      console.log(response);
+      console.log(response.data);
+      
+      if (response.status === 200) {
+        navigate("/dashboard"); 
+      } else {
+        setError(response.data.error);
+      }
+    } catch (error) {
+      console.log(error);
+      setError("An error occurred while verifying the OTP. Please try again.");
+    }
+  };
+
+  const handleResendOtp = async () => {
+    try {
+      const response = await post("/api/auth/send-otp", {
+        email,
+      });
+
+      if (response.data.message) {
+        setSuccess(true);
+        setError(null);
+        alert(response.data.message); 
+      } else {
+        setError("Failed to resend OTP. Please try again.");
+      }
+    } catch (error) {
+      console.log(error);
+      setError("An error occurred while resending the OTP. Please try again.");
+      
+    }
   };
 
   return (
@@ -73,25 +123,26 @@ const Otp = () => {
               })}
             </div>
 
+            {error && (
+              <p className="mt-4 text-sm text-red-600">{error}</p>
+            )}
+            {success && (
+              <p className="mt-4 text-sm text-green-600">OTP resent successfully.</p>
+            )}
+
             <div
               className="flex justify-end w-full px-8 text-sm inter opacity-45"
               style={{ color: "#29292B" }}
             >
-              <a href="#" className="hover:text-blue-800 underline">
+             <a href="#" onClick={handleResendOtp} className="hover:text-blue-800 underline">
                 Resend
               </a>
             </div>
 
             <button
-              type="submit"
-              className="w-64 md:w-72 py-3 text-white bg-black rounded-full focus:outline-none inter font-semibold hover:bg-gray-800"
-            >
-              Submit
-            </button>
-
-            <button
               className="w-full px-4 py-2 bg-white bg-opacity-20 border-white border-2 rounded-full focus:outline-none inter font-semibold"
               style={{ color: "#29292B" }}
+              onClick={handleSubmit}
             >
               Sign In
             </button>
