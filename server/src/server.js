@@ -193,12 +193,8 @@ app.post('/api/auth/send-otp', async (req, res) => {
   }
 });
 
-
 app.post('/api/auth/verify-otp', async (req, res) => {
-  const { email, otp } = req.body;
-
-  console.log("Received email:", email); // Log received email
-  console.log("Received OTP:", otp); // Log received OTP
+  const { email, otp, firstName, lastName, enrollment, whatsappNumber, institute, department, password } = req.body;
 
   if (!email || !otp) {
     return res.status(400).json({ error: 'Email and OTP are required' });
@@ -217,7 +213,22 @@ app.post('/api/auth/verify-otp', async (req, res) => {
 
     await TempUser.deleteOne({ email });
 
-    res.status(200).json({ message: 'OTP verified successfully. You can now complete your registration.', success: true });
+    const uniqueID = await generateUniqueID(institute, department);
+    const newUser = new User({
+      uniqueID,
+      firstName,
+      lastName,
+      enrollment,
+      email,
+      whatsappNumber,
+      institute,
+      department,
+      password,
+    });
+
+    await newUser.save();
+
+    res.status(200).json({ message: 'OTP verified and user registered successfully.', success: true });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Server error' });
@@ -323,7 +334,7 @@ app.post('/api/auth/register', async (req, res) => {
     });
 
     await newUser.save();
-    res.status(201).json({ message: 'User registered successfully. You can now log in.' });
+    res.status(201).json({ message: 'User registered successfully. You can now log in.', user: newUser });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Server error' });

@@ -25,7 +25,7 @@ const SignUp = () => {
       console.log(response.data);
       
       // Navigate to the OTP page with the email passed as state
-      navigate("/otp", { state: { email } });
+      navigate("/otp",  { state: { email, firstName, lastName, enrollment, whatsappNumber: phoneNumber, institute, department, password } });
     } catch (error) {
       console.error("Error sending OTP:", error);
       setErrorMessage("Failed to send OTP. Please try again.");
