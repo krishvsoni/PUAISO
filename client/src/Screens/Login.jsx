@@ -15,9 +15,15 @@ const Login = () => {
     setError("");
 
     try {
+      // Assuming the response contains token and uniqueID
       const response = await post("/api/auth/login", { email, password });
-      const { token } = response.data;
+      const { token, uniqueID } = response.data;
+
+      // Store token and uniqueID in localStorage
       localStorage.setItem("token", token);
+      localStorage.setItem("uniqueID", uniqueID);
+
+      // Redirect to the dashboard after login
       window.location.href = "/dashboard";
     } catch (err) {
       setError("Invalid email or password. Please try again.");

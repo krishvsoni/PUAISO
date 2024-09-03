@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
-import { Link } from "react-router-dom";
 // import axios from "axios";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
@@ -123,7 +122,7 @@ const Events = () => {
                 </button>
               </div>
             </div>
-            <style jsx>{`
+            <style>{`
               .relative::-webkit-scrollbar {
                 width: 12px;
               }
@@ -185,7 +184,7 @@ const Events = () => {
               </button>
             </div>
             {/* ------------------------------------------Event Card --------------------------------------------*/}
-            <style jsx>{`
+            <style>{`
               .relative::-webkit-scrollbar {
                 width: 12px;
               }
@@ -246,7 +245,7 @@ const Events = () => {
               </button>
             </div>
             {/* ------------------------------------------Event Card --------------------------------------------*/}
-            <style jsx>{`
+            <style>{`
               .relative::-webkit-scrollbar {
                 width: 12px;
               }
