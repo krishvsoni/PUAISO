@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import { get } from "../utils/API";
+import { get, post } from "../utils/API";
 
 const Profile = ({ closePopup }) => {
   const [userData, setUserData] = useState(null);
@@ -23,6 +23,17 @@ const Profile = ({ closePopup }) => {
     fetchUserData();
   }, []);
 
+  const handleLogout = async () => {
+    try {
+      await post("/api/auth/logout");
+      localStorage.removeItem("token"); // Remove token from localStorage
+      window.location.reload(); // Reload the page or redirect to login
+    } catch (err) {
+      console.error("Error logging out:", err.response || err.message || err);
+      setError(err.response?.data?.message || err.message || "Error logging out");
+    }
+  };
+
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">
       <div
@@ -43,7 +54,7 @@ const Profile = ({ closePopup }) => {
           <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4">
             Member
           </button>
-          <button className="mt-8 text-xl font-bold text-gray-800">
+          <button className="mt-8 text-xl font-bold text-gray-800" onClick={handleLogout}>
             LOGOUT?
           </button>
         </div>
