@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { get, post } from "../utils/API";
+import { deptCodes, instituteCodes } from "../../../server/src/memberShipID";
 
 const Profile = ({ closePopup }) => {
   const [userData, setUserData] = useState(null);
@@ -32,6 +33,10 @@ const Profile = ({ closePopup }) => {
       console.error("Error logging out:", err.response || err.message || err);
       setError(err.response?.data?.message || err.message || "Error logging out");
     }
+  };
+
+  const getKeyByValue = (object, value) => {
+    return Object.keys(object).find(key => object[key] === value);
   };
 
   return (
@@ -72,7 +77,8 @@ const Profile = ({ closePopup }) => {
                   type="text"
                   className="border border-gray-300 rounded-lg p-2 shadow-lg w-full mt-2"
                   placeholder="Enter Program"
-                  defaultValue={userData?.department || "N/A"}
+                  defaultValue={getKeyByValue(deptCodes, userData?.department) || "N/A"}
+                  readOnly
                 />
               </div>
               <div className="mb-4">
@@ -81,7 +87,8 @@ const Profile = ({ closePopup }) => {
                   type="text"
                   className="border border-gray-300 rounded-lg p-2 shadow-lg w-full mt-2"
                   placeholder="Enter Course"
-                  defaultValue={userData?.institute || "N/A"}
+                  defaultValue={getKeyByValue(instituteCodes, userData?.institute) || "N/A"}
+                  readOnly
                 />
               </div>
               <div className="mb-4">
@@ -91,6 +98,7 @@ const Profile = ({ closePopup }) => {
                   className="border border-gray-300 rounded-lg p-2 shadow-lg w-full mt-2"
                   placeholder="Enter Semester"
                   defaultValue={userData?.enrollment || "N/A"}
+                  readOnly
                 />
               </div>
               <button className="bg-gray-800 text-white font-semibold py-2 px-6 rounded-lg mt-8 w-full">
