@@ -9,7 +9,8 @@ const Otp = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const email = location.state?.email;
+  // const email = location.state?.email;
+  const { email, firstName, lastName, enrollment, whatsappNumber, institute, department, password } = location.state;
 
   const handleChange = (element, index) => {
     if (isNaN(element.value)) return;
@@ -33,6 +34,13 @@ const Otp = () => {
       const response = await post("/api/auth/verify-otp", {  
         email,
         otp: enteredOtp,
+        firstName,
+        lastName,
+        enrollment,
+        whatsappNumber,
+        institute,
+        department,
+        password,
       });
       console.log(response);
       console.log(response.data);
