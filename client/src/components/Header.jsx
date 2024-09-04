@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import { Link } from "react-router-dom";
 
 const Header = () => {
@@ -25,13 +25,13 @@ const Header = () => {
             </Link>
           </div>
           <nav className="lg:flex hidden space-x-8 text-[#000000] opacity-[45%]  outfit font-bold text-[18px]">
-            <Link to="/event" className="hover:text-black">
+            <Link to="/events#event" className="hover:text-black">
               Event
             </Link>
-            <Link to="/workshop" className="hover:text-black">
+            <Link to="/events#workshop" className="hover:text-black">
               Workshop
             </Link>
-            <Link to="/seminar" className="hover:text-black">
+            <Link to="/events#seminar" className="hover:text-black">
               Seminar
             </Link>
           </nav>

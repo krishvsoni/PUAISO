@@ -190,8 +190,12 @@ app.post('/api/auth/send-otp', async (req, res) => {
 app.post('/api/auth/verify-otp', async (req, res) => {
   const { email, otp, firstName, lastName, enrollment, whatsappNumber, institute, department, password } = req.body;
 
+  // Check all required fields
   if (!email || !otp) {
     return res.status(400).json({ error: 'Email and OTP are required' });
+  }
+  if (!firstName || !lastName || !enrollment || !whatsappNumber || !institute || !department || !password) {
+    return res.status(400).json({ error: 'All fields are required' });
   }
 
   try {
@@ -205,9 +209,12 @@ app.post('/api/auth/verify-otp', async (req, res) => {
       return res.status(400).json({ error: 'OTP has expired' });
     }
 
+    // Delete temporary user once verified
     await TempUser.deleteOne({ email });
 
+    // Generate a unique ID based on institute and department
     const uniqueID = await generateUniqueID(institute, department);
+
     const newUser = new User({
       uniqueID,
       firstName,
@@ -220,6 +227,7 @@ app.post('/api/auth/verify-otp', async (req, res) => {
       password,
     });
 
+    // Save the new user to the database
     await newUser.save();
 
     res.status(200).json({ message: 'OTP verified and user registered successfully.', success: true });
@@ -228,6 +236,7 @@ app.post('/api/auth/verify-otp', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
+
 
 app.post('/api/auth/forgot-password', async (req, res) => {
   const { email } = req.body;
