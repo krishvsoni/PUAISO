@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
-import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
 import HistoryCard from "../components/Cards/HistoryCards/HistoryCard";
@@ -101,7 +100,7 @@ const History = () => {
               scrollbarColor: "#4b7bec transparent" /* For Firefox */,
             }}
           >
-            <style jsx>{`
+            <style>{`
               .relative::-webkit-scrollbar {
                 width: 12px;
               }

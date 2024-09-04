@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { post } from "../utils/API"; 
-import Select from 'react-select';
+import { post } from "../utils/API";
 import { deptCodes, instituteCodes } from '../../../server/src/memberShipID.js';
 
 const SignUp = () => {
@@ -23,23 +22,32 @@ const SignUp = () => {
     try {
       const response = await post("/api/auth/send-otp", { email });
       console.log(response.data);
-      
-      navigate("/otp",  { state: { email, firstName, lastName, enrollment, whatsappNumber: phoneNumber, institute, department, password } });
+
+      navigate("/otp", { 
+        state: { 
+          email, 
+          firstName, 
+          lastName, 
+          enrollment, 
+          whatsappNumber: phoneNumber, 
+          institute, 
+          department, 
+          password 
+        } 
+      });
     } catch (error) {
       console.error("Error sending OTP:", error);
       setErrorMessage("Failed to send OTP. Please try again.");
     }
   };
 
-  const instituteOptions = Object.entries(instituteCodes).map(([key, value]) => ({
-    value,
-    label: key,
-  }));
+  const instituteOptions = Object.entries(instituteCodes).map(([key, value]) => (
+    <option key={value.id} value={value.code}>{key}</option>
+  ));
 
-  const departmentOptions = Object.entries(deptCodes).map(([key, value]) => ({
-    value,
-    label: key,
-  }));
+  const departmentOptions = Object.entries(deptCodes).map(([key, value]) => (
+    <option key={value.id} value={value.code}>{key}</option>
+  ));
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
@@ -68,11 +76,7 @@ const SignUp = () => {
             <form onSubmit={handleSubmit}>
               <div className="space-y-4">
                 <div>
-                  <label
-                    className="block mb-2 text-sm inter"
-                    style={{ color: "#3E3F4E" }}
-                    htmlFor="email"
-                  >
+                  <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="email">
                     Email
                   </label>
                   <input
@@ -87,11 +91,7 @@ const SignUp = () => {
 
                 <div className="flex flex-wrap -mx-2">
                   <div className="w-full md:w-1/2 px-2">
-                    <label
-                      className="block mb-2 text-sm inter"
-                      style={{ color: "#3E3F4E" }}
-                      htmlFor="firstName"
-                    >
+                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="firstName">
                       First Name
                     </label>
                     <input
@@ -105,11 +105,7 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label
-                      className="block mb-2 text-sm inter"
-                      style={{ color: "#3E3F4E" }}
-                      htmlFor="lastName"
-                    >
+                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="lastName">
                       Last Name
                     </label>
                     <input
@@ -123,11 +119,7 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label
-                      className="block mb-2 text-sm inter"
-                      style={{ color: "#3E3F4E" }}
-                      htmlFor="phoneNumber"
-                    >
+                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="phoneNumber">
                       Phone Number
                     </label>
                     <input
@@ -141,11 +133,7 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label
-                      className="block mb-2 text-sm inter"
-                      style={{ color: "#3E3F4E" }}
-                      htmlFor="enrollment"
-                    >
+                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="enrollment">
                       Enrollment
                     </label>
                     <input
@@ -159,50 +147,38 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label
-                      className="block mb-2 text-sm inter"
-                      style={{ color: "#3E3F4E" }}
-                      htmlFor="institute"
-                    >
+                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="institute">
                       Institute
                     </label>
-                    <Select
-                      className="w-full"
+                    <select
+                      className="w-full px-3 py-2 text-sm inter border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                       id="institute"
-                      value={instituteOptions.find(option => option.value === institute)}
-                      onChange={(selectedOption) => setInstitute(selectedOption.value)}
-                      options={instituteOptions}
-                      placeholder="Select Institute"
-                      isSearchable
-                    />
+                      value={institute}
+                      onChange={(e) => setInstitute(e.target.value)}
+                    >
+                      <option value="">Select Institute</option>
+                      {instituteOptions}
+                    </select>
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label
-                      className="block mb-2 text-sm inter"
-                      style={{ color: "#3E3F4E" }}
-                      htmlFor="department"
-                    >
+                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="department">
                       Department
                     </label>
-                    <Select
-                      className="w-full"
+                    <select
+                      className="w-full px-3 py-2 text-sm inter border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                       id="department"
-                      value={departmentOptions.find(option => option.value === department)}
-                      onChange={(selectedOption) => setDepartment(selectedOption.value)}
-                      options={departmentOptions}
-                      placeholder="Select Department"
-                      isSearchable
-                    />
+                      value={department}
+                      onChange={(e) => setDepartment(e.target.value)}
+                    >
+                      <option value="">Select Department</option>
+                      {departmentOptions}
+                    </select>
                   </div>
                 </div>
 
                 <div>
-                  <label
-                    className="block mb-2 text-sm inter"
-                    style={{ color: "#3E3F4E" }}
-                    htmlFor="password"
-                  >
+                  <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="password">
                     Password
                   </label>
                   <input
@@ -214,34 +190,19 @@ const SignUp = () => {
                     onChange={(e) => setPassword(e.target.value)}
                   />
                 </div>
-
-                <div>
-                  <button
-                    type="submit"
-                    className="w-full px-4 py-2 text-white inter font-semibold bg-black rounded-full focus:outline-none hover:bg-gray-800"
-                  >
-                    Send OTP
-                  </button>
-                </div>
-
-                <div className="text-center w-full">
-                  <Link to="/login">
-                    <button className="w-full px-4 py-2 bg-white bg-opacity-20 border-white border-2 rounded-full focus:outline-none inter font-semibold" style={{ color: "#29292B" }}>
-                      Sign In
-                    </button>
-                  </Link>
-                </div>
-
-                <p className="text-center text-gray-600">
-                  Already have an account?{" "}
-                  <Link to="/login" className="text-blue-500 hover:underline">
-                    Log in
-                  </Link>
-                </p>
               </div>
+              <button
+                type="submit"
+                className="w-full mt-4 px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                Sign Up
+              </button>
             </form>
           </div>
         </div>
+      </div>
+      <div className="hidden md:flex w-[50%] h-screen relative">
+        <img src="/signup-left.svg" alt="Illustration" className="absolute inset-0 object-cover w-full h-full" />
       </div>
     </div>
   );
