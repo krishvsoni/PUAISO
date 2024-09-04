@@ -167,21 +167,17 @@ app.post('/api/auth/send-otp', async (req, res) => {
     const otp = generateOTP();
     const otpExpires = Date.now() + 10 * 60 * 1000;
 
-    const tempUser = new TempUser({
-      email,
-      emailOTP: otp,
-      otpExpires,
-      
-    });
+    const tempUser = await TempUser.findOneAndUpdate(
+      { email },
+      { emailOTP: otp, otpExpires },
+      { new: true, upsert: true } 
+    );
 
     const otpSent = await sendOTP(email, otp);
 
     if (!otpSent) {
-      await TempUser.deleteOne({ email });
       return res.status(500).json({ error: 'Failed to send OTP. Please try again.' });
     }
-
-    await tempUser.save();
 
     res.status(201).json({ message: 'OTP sent to your email. Please verify to continue.' });
   } catch (error) {
