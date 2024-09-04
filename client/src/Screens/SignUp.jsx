@@ -24,7 +24,6 @@ const SignUp = () => {
       const response = await post("/api/auth/send-otp", { email });
       console.log(response.data);
       
-      // Navigate to the OTP page with the email passed as state
       navigate("/otp",  { state: { email, firstName, lastName, enrollment, whatsappNumber: phoneNumber, institute, department, password } });
     } catch (error) {
       console.error("Error sending OTP:", error);
