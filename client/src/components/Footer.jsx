@@ -1,5 +1,3 @@
-
-
 const Footer = () => {
   return (
     <footer className=" text-white">
@@ -86,7 +84,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .masked-text {
           background-size: cover;
           background-repeat: no-repeat;
