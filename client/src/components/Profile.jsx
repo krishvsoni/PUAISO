@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { get, post } from "../utils/API";
 import { deptCodes, instituteCodes } from "../../../server/src/memberShipID";
+import { useNavigate } from "react-router-dom";
 
 const Profile = ({ closePopup }) => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -27,8 +29,9 @@ const Profile = ({ closePopup }) => {
   const handleLogout = async () => {
     try {
       await post("/api/auth/logout");
-      localStorage.removeItem("token"); // Remove token from localStorage
-      window.location.reload(); // Reload the page or redirect to login
+      localStorage.removeItem("token");
+      localStorage.removeItem("uniqueID");
+      navigate('/login');
     } catch (err) {
       console.error("Error logging out:", err.response || err.message || err);
       setError(err.response?.data?.message || err.message || "Error logging out");
