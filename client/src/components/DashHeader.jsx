@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const DashHeader = ({
   toggleAnnouncementsPopup,
@@ -9,6 +9,17 @@ const DashHeader = ({
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAnnouncementBadge, setShowAnnouncementBadge] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      setIsAuthenticated(true);
+    } else {
+      navigate("/login");
+    }
+  }, [navigate]);
 
   const handleAnnouncementClick = () => {
     toggleAnnouncementsPopup();
@@ -46,57 +57,56 @@ const DashHeader = ({
           </Link>
         </nav>
       </div>
-      <div className="flex items-center space-x-6">
-        <div className="relative flex items-center">
-          <a href="#" onClick={handleAnnouncementClick}>
+
+      {isAuthenticated && (
+        <div className="flex items-center space-x-6">
+          <div className="relative flex items-center">
+            <a href="#" onClick={handleAnnouncementClick}>
+              <img
+                src="/announce.png"
+                alt="announcement"
+                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+              />
+              {showAnnouncementBadge && (
+                <span className="absolute top-0 right-0 w-3 h-3 bg-red-600 rounded-full"></span>
+              )}
+            </a>
+          </div>
+          <div className="relative flex items-center">
+            <a href="#" onClick={toggleNotificationPopup}>
+              <img
+                src="/notify.png"
+                alt="notification"
+                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+              />
+            </a>
+          </div>
+          <div className="relative flex items-center">
+            <a href="#" onClick={toggleProfilePopup}>
+              <img
+                src="/profile.png"
+                alt="profile"
+                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12 cursor-pointer"
+              />
+            </a>
+          </div>
+          <button onClick={handleMenuToggle} className="lg:hidden p-2">
             <img
-              src="/announce.png"
-              alt="announcement"
+              src="/menu.png"
+              alt="menu"
               className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
             />
-            {showAnnouncementBadge && (
-              <span className="absolute top-0 right-0 w-3 h-3 bg-red-600 rounded-full"></span>
-            )}
-          </a>
+          </button>
         </div>
-        <div className="relative flex items-center">
-          <a href="#" onClick={toggleNotificationPopup}>
-            <img
-              src="/notify.png"
-              alt="notification"
-              className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
-            />
-          </a>
-        </div>
-        <div className="relative flex items-center">
-          <a href="#" onClick={toggleProfilePopup}>
-            <img
-              src="/profile.png"
-              alt="profile"
-              className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12 cursor-pointer"
-            />
-          </a>
-        </div>
-        {/* Add a menu toggle button */}
-        <button onClick={handleMenuToggle} className="lg:hidden p-2">
-          <img
-            src="/menu.png"
-            alt="menu"
-            className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
-          />
-        </button>
-      </div>
+      )}
+      
       {isMenuOpen && (
         <div className="absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
             <Link to="/events#event" className="outfit" style={{ color: "#29292B" }}>
               Event
             </Link>
-            <Link
-              to="/events#workshop"
-              className="outfit"
-              style={{ color: "#29292B" }}
-            >
+            <Link to="/events#workshop" className="outfit" style={{ color: "#29292B" }}>
               Workshop
             </Link>
             <Link to="/events#seminar" className="outfit" style={{ color: "#29292B" }}>
