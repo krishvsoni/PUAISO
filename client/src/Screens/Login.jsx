@@ -35,7 +35,7 @@ const Login = () => {
   return (
     <div className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
       <div className="left-part w-full md:w-[50%] p-4 md:p-0 relative">
-        <div className="absolute top-9 left-9 flex items-center text-gray-800">
+        <div className="absolute lg:top-[-80px] top-9 left-9 space-x-2 flex items-center text-gray-800">
           <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
           <Link to="/">
             <p className="text-3xl roboto-flex font-extrabold" style={{ color: "#3E3F4E" }}>
@@ -122,7 +122,7 @@ const Login = () => {
             </h1>
             <div className="w-full md:w-[600px]">
               <p className="mt-4 text-lg md:text-[17px] text-start outfit" style={{ color: "#858585" }}>
-                We envision a world where AI and Web3 converge to create a decentralized and intelligent ecosystem. This synergy will enable unprecedented advancements in automation, decision-making, and digital interactions, empowering individuals and organizations alike.
+              Welcome to our AI Community, a hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI's future.
               </p>
             </div>
           </div>
