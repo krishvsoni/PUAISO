@@ -65,7 +65,7 @@ const Otp = () => {
       if (response.data.message) {
         setSuccess(true);
         setError(null);
-        alert(response.data.message); 
+        alert(response.data.message);
       } else {
         setError("Failed to resend OTP. Please try again.");
       }
@@ -142,7 +142,7 @@ const Otp = () => {
               className="flex justify-end w-full px-8 text-sm inter opacity-45"
               style={{ color: "#29292B" }}
             >
-             <a href="#" onClick={handleResendOtp} className="hover:text-blue-800 underline">
+             <a href="/otp" onClick={handleResendOtp} className="hover:text-blue-800 underline">
                 Resend
               </a>
             </div>
