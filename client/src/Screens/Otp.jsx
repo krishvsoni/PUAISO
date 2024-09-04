@@ -46,7 +46,7 @@ const Otp = () => {
       console.log(response.data);
       
       if (response.status === 200) {
-        navigate("/dashboard"); 
+        navigate("/login"); 
       } else {
         setError(response.data.error);
       }
