@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { post } from "../utils/API";
-import { deptCodes, instituteCodes } from '../../../server/src/memberShipID.js';
+import { deptCodes, instituteCodes } from '../utils/memberShipID';
 
 const SignUp = () => {
   const [email, setEmail] = useState("");

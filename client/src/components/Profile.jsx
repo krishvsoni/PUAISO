@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { get, post } from "../utils/API";
-import { deptCodes, instituteCodes } from "../../../server/src/memberShipID";
+import { deptCodes, instituteCodes } from "../utils/memberShipID";
 import { useNavigate } from "react-router-dom";
 
 const Profile = ({ closePopup }) => {
@@ -39,7 +39,7 @@ const Profile = ({ closePopup }) => {
   };
 
   const getKeyByValue = (object, value) => {
-    return Object.keys(object).find(key => object[key] === value);
+    return value;
   };
 
   return (
@@ -59,11 +59,11 @@ const Profile = ({ closePopup }) => {
           <h2 className="text-2xl font-bold text-gray-800">
             {userData ? `${userData.firstName} ${userData.lastName}` : "Loading..."}
           </h2>
-          <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4">
+          <button className=" text-gray font-6xl font-semibold py-2 px-6 rounded-full mt-4">
             Member
           </button>
-          <button className="mt-8 text-xl font-bold text-gray-800" onClick={handleLogout}>
-            LOGOUT?
+          <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4" onClick={handleLogout}>
+            LOGOUT
           </button>
         </div>
 
@@ -95,7 +95,7 @@ const Profile = ({ closePopup }) => {
                 />
               </div>
               <div className="mb-4">
-                <h3 className="text-gray-800 font-semibold">Semester</h3>
+                <h3 className="text-gray-800 font-semibold">Enrollment</h3>
                 <input
                   type="text"
                   className="border border-gray-300 rounded-lg p-2 shadow-lg w-full mt-2"
