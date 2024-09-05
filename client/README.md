@@ -1,8 +1,24 @@
-# React + Vite
+## Run PUAISO Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- run with npm
+```bash
+cd client
+npm install
+npm run dev
+```
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- run with docker
+
+```bash
+cd client
+docker build -t puaiso-client .
+docker run -p 5173:80 puaiso-client
+```
+
+### Port Fix
+
+```bash
+netstat -aon | findstr :5173
+taskkill /PID <PID> /F
+```
