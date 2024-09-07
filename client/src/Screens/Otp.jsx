@@ -105,7 +105,7 @@ const Otp = () => {
           {success && <p className="mt-4 text-sm text-green-600">OTP resent successfully.</p>}
 
           <div className="flex justify-end w-full px-8 text-sm inter opacity-45" style={{ color: "#29292B" }}>
-            <a href="/otp" onClick={handleResendOtp} className="hover:text-blue-800 underline">Resend</a>
+            <button href="/otp" zonClick={handleResendOtp} className="hover:text-blue-800 underline">Resend</button>
           </div>
 
           <button
