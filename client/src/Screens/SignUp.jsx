@@ -7,6 +7,7 @@ const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate(); 
 
   const [firstName, setFirstName] = useState("");
@@ -18,6 +19,7 @@ const SignUp = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
 
     try {
       const response = await post("/api/auth/send-otp", { email });
@@ -38,6 +40,8 @@ const SignUp = () => {
     } catch (error) {
       console.error("Error sending OTP:", error);
       setErrorMessage("Failed to send OTP. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -194,8 +198,9 @@ const SignUp = () => {
               <button
                 type="submit"
                 className="w-full mt-4 px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                disabled={isLoading}
               >
-                Sign Up
+                {isLoading ? "Sending OTP..." : "Sign Up"}
               </button>
             </form>
           </div>
