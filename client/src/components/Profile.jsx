@@ -104,9 +104,9 @@ const Profile = ({ closePopup }) => {
                   readOnly
                 />
               </div>
-              <button className="bg-gray-800 text-white font-semibold py-2 px-6 rounded-lg mt-8 w-full">
+              {/* <button className="bg-gray-800 text-white font-semibold py-2 px-6 rounded-lg mt-8 w-full">
                 Change Password
-              </button>
+              </button> */}
             </>
           )}
         </div>
