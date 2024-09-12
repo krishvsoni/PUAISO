@@ -59,7 +59,7 @@ const DashHeader = ({
       </div>
 
       {isAuthenticated && (
-        <div className="flex items-center space-x-6">
+        <div className="flex items-center md:space-x-6 space-x-2">
           <div className="relative flex items-center">
             <a href="#" onClick={handleAnnouncementClick}>
               <img
@@ -90,12 +90,19 @@ const DashHeader = ({
               />
             </a>
           </div>
-          <button onClick={handleMenuToggle} className="lg:hidden p-2">
-            <img
-              src="/menu.png"
-              alt="menu"
-              className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
-            />
+          <button onClick={handleMenuToggle} aria-label="Toggle navigation menu"
+              className="flex justify-center w-8 h-8 rounded-xl">
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="text-black"
+              >
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+              </svg>
           </button>
         </div>
       )}
