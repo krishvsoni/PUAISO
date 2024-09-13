@@ -159,16 +159,24 @@ router.post('/announcements', async (req, res) => {
   }
 });
 
-router.get('/user/notifications/:userId', async (req, res) => {
-  const { userId } = req.params;
+router.get('/user/notifications/:uniqueID', async (req, res) => {
+  const { uniqueID } = req.params;
 
   try {
-    const user = await User.findById(userId).populate('registeredEvents.eventId');
+    // Find the user by uniqueID, not by _id
+    const user = await User.findOne({ uniqueID }).populate('registeredEvents.eventId');
 
+    // If the user is not found
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
 
+    // Check if there are any registered events
+    if (!user.registeredEvents || user.registeredEvents.length === 0) {
+      return res.status(200).json({ message: 'No notifications yet', registeredEvents: [] });
+    }
+
+    // Return the user's registered events as notifications
     res.status(200).json(user.registeredEvents);
   } catch (error) {
     res.status(500).json({ message: 'Error fetching registered events', error });
