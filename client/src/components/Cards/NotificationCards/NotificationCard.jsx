@@ -1,63 +1,89 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-const NotificationCard = ({ userId }) => {
-  const [notificationData, setNotificationData] = useState([
-    {
-      imgsrc: "/notifyphoto.png",
-      title: "Upcoming Events & Workshops",
-      desc: "Check out the latest upcoming events and workshops!",
-    },
-    {
-      imgsrc: "/notifyphoto.png",
-      title: "Premium Membership",
-      desc: "Premium Membership coming soon. Stay tuned for exclusive benefits!",
-    },
-  ]);
+const NotificationCard = () => {
+  const [notificationData, setNotificationData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Fetch registered events
+  // Fetch the uniqueID from localStorage
+  const uniqueID = localStorage.getItem('uniqueID');
+
   useEffect(() => {
-    const fetchRegisteredEvents = async () => {
+    const fetchNotifications = async () => {
+      if (!uniqueID) {
+        console.error("UniqueID not found. Please log in.");
+        setError("UniqueID not found. Please log in.");
+        setLoading(false);
+        return;
+      }
+
       try {
-        const response = await axios.get(`/api/user/notifications/${userId}`);
-        const registeredEvents = response.data;
+        // Fetch notifications by uniqueID
+        const response = await axios.get(`/api/user/notifications/${uniqueID}`, {
+          headers: {
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache',
+            'Expires': '0'
+          }
+        });
 
-        const eventNotifications = registeredEvents.map((event) => ({
-          imgsrc: "/notifyphoto.png",
-          title: `You registered for ${event.eventTitle}`,
-          desc: `Event Date: ${new Date(event.eventDate).toLocaleDateString()} at ${event.eventTime}`,
-        }));
+        if (response.status === 200) {
+          const registeredEvents = response.data;
+          console.log("Fetched notifications:", registeredEvents); // Debugging
 
-        setNotificationData((prevData) => [...prevData, ...eventNotifications]);
+          // Format the data to fit the notification card
+          const eventNotifications = registeredEvents.map((event) => ({
+            imgsrc: "/notifyphoto.png",
+            title: `You registered for ${event.eventId.eventTitle}`,
+            desc: `Event Date: ${new Date(event.eventDate).toLocaleDateString()} at ${event.eventId.eventTime}`,
+          }));
+
+          setNotificationData(eventNotifications);
+        } else {
+          setError("Unexpected response status: " + response.status);
+        }
       } catch (error) {
-        console.error("Error fetching notifications", error);
+        console.error("Error fetching notifications", error.response || error.message || error);
+        setError("Error fetching notifications.");
+      } finally {
+        setLoading(false);
       }
     };
 
-    fetchRegisteredEvents();
-  }, [userId]);
+    fetchNotifications();
+  }, [uniqueID]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
 
   return (
-    <>
-      {notificationData.map((value, index) => (
-        <div className="flex" key={index}>
-          <img
-            src={value.imgsrc}
-            alt="Notification Avatar"
-            className="w-20 h-20 rounded-full mr-4"
-          />
-          <div className="flex-grow">
-            <h3 className="text-[#3E3F4E] outfit">{value.title}</h3>
-            <input
-              type="text"
-              className="border border-gray-300 rounded-[15px] p-3 text-[#D9D9D9] inter shadow-lg w-full mt-2 lg:w-[520px]"
-              defaultValue={value.desc}
-              readOnly
+    <div>
+      {error && <p className="text-red-500">{error}</p>}
+      {notificationData.length === 0 ? (
+        <p>No notifications yet.</p>
+      ) : (
+        notificationData.map((value, index) => (
+          <div className="flex" key={index}>
+            <img
+              src={value.imgsrc}
+              alt="Notification Avatar"
+              className="w-20 h-20 rounded-full mr-4"
             />
+            <div className="flex-grow">
+              <h3 className="text-[#3E3F4E] outfit">{value.title}</h3>
+              <input
+                type="text"
+                className="border border-gray-300 rounded-[15px] p-3 text-[#D9D9D9] inter shadow-lg w-full mt-2 lg:w-[520px]"
+                value={value.desc}
+                readOnly
+              />
+            </div>
           </div>
-        </div>
-      ))}
-    </>
+        ))
+      )}
+    </div>
   );
 };
 

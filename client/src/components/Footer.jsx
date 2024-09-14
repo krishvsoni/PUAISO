@@ -77,7 +77,7 @@ const Footer = () => {
         >
           <span
             className="text-[65px] lg:text-[245px] font-bold"
-            style={{ letterSpacing: "0.3em" }} // Adjust this value for more or less spacing
+            style={{ letterSpacing: "0.2em" }} // Adjust this value for more or less spacing
           >
             PUAISO
           </span>
@@ -95,7 +95,7 @@ const Footer = () => {
       `}</style>
 
       {/* Bottom Links */}
-      <div className="flex justify-between items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[12px] lg:px-10 lg:text-[17px]">
+      <div className="flex justify-between items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[10px] lg:px-10 lg:text-[17px]">
         <p>Copyright 2024 PUAISO</p>
         <div className="flex space-x-4">
           <a href="#" className="hover:underline">
