@@ -83,7 +83,7 @@ const Otp = () => {
       <div className="flex flex-col items-center justify-center space-y-8">
         <div className="text-center">
           <h1 className="text-5xl md:text-8xl font-bold outfit" style={{ color: "#3E3F4E" }}>VERIFICATION</h1>
-          <p className="outfit mt-2" style={{ color: "#29292B" }}>Please Enter 4-Digit OTP</p>
+          <p className="outfit mt-2" style={{ color: "#29292B" }}>Please Enter 4-Digit OTP sent to {email}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col items-center space-y-3">
@@ -105,7 +105,7 @@ const Otp = () => {
           {success && <p className="mt-4 text-sm text-green-600">OTP resent successfully.</p>}
 
           <div className="flex justify-end w-full px-8 text-sm inter opacity-45" style={{ color: "#29292B" }}>
-            <a href="/otp" onClick={handleResendOtp} className="hover:text-blue-800 underline">Resend</a>
+            <button href="/otp" zonClick={handleResendOtp} className="hover:text-blue-800 underline">Resend</button>
           </div>
 
           <button
