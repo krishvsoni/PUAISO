@@ -47,9 +47,9 @@ const Header = () => {
             </button>
           </Link>
           {/* Mobile view with Hamburger Menu */}
-          <div className="lg:hidden flex items-center space-x-2">
+          <div className="lg:hidden flex items-center space-x-1">
             <Link to="/login">
-              <button className="bg-[#29292B] text-white px-6 py-1 rounded-full outfit">
+              <button className="bg-[#29292B] text-white px-4 py-1 rounded-full outfit">
                 Login
               </button>
             </Link>
@@ -63,7 +63,7 @@ const Header = () => {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="text-black"
+                className="text-[#3E3F4E]"
               >
                 <line x1="4" y1="8" x2="20" y2="8" />
                 <line x1="4" y1="12" x2="20" y2="12" />

@@ -83,7 +83,7 @@ const Home = () => {
           <div className="bg-white p-3 lg:p-4 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10">
             <div className="flex space-x-4">
               <div>
-                <img src="/hovision.png" alt="vision" className="w-32 h-32" />
+                <img src="/hovision.png" alt="vision" className="lg:w-[300px] w-32 h-32 lg:h-[160px]" />
               </div>
               <div>
                 <p className="outfit text-[15px] lg:text-[22.4px]">Vision</p>
@@ -161,7 +161,7 @@ const Home = () => {
                     <img
                       src="/hovision.png"
                       alt="vision"
-                      className="w-36 h-36"
+                      className="lg:w-[300px] w-32 h-32 lg:h-[160px]"
                     />
                   </div>
                   <div>

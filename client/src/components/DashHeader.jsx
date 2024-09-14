@@ -65,7 +65,7 @@ const DashHeader = ({
               <img
                 src="/announce.png"
                 alt="announcement"
-                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
               />
               {showAnnouncementBadge && (
                 <span className="absolute top-0 right-0 w-3 h-3 bg-red-600 rounded-full"></span>
@@ -77,7 +77,7 @@ const DashHeader = ({
               <img
                 src="/notify.png"
                 alt="notification"
-                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
               />
             </a>
           </div>
@@ -86,18 +86,18 @@ const DashHeader = ({
               <img
                 src="/profile.png"
                 alt="profile"
-                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12 cursor-pointer"
+                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12 cursor-pointer"
               />
             </a>
           </div>
           <button onClick={handleMenuToggle} aria-label="Toggle navigation menu"
-              className="flex justify-center w-8 h-8 rounded-xl">
+              className="flex justify-center w-8 h-8 rounded-xl sm:hidden">
             <svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="text-black"
+                className="text-[#3E3F4E]"
               >
                 <line x1="4" y1="8" x2="20" y2="8" />
                 <line x1="4" y1="12" x2="20" y2="12" />
