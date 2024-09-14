@@ -83,7 +83,7 @@ const Otp = () => {
       <div className="flex flex-col items-center justify-center space-y-8">
         <div className="text-center">
           <h1 className="text-5xl md:text-8xl font-bold outfit" style={{ color: "#3E3F4E" }}>VERIFICATION</h1>
-          <p className="outfit mt-2" style={{ color: "#29292B" }}>Please Enter 4-Digit OTP</p>
+          <p className="outfit mt-2" style={{ color: "#29292B" }}>Please Enter 4-Digit OTP sent to {email}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col items-center space-y-3">

@@ -8,7 +8,7 @@ const SignUp = () => {
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -16,26 +16,56 @@ const SignUp = () => {
   const [enrollment, setEnrollment] = useState("");
   const [institute, setInstitute] = useState("");
   const [department, setDepartment] = useState("");
+  const [instituteSearch, setInstituteSearch] = useState("");
+  const [departmentSearch, setDepartmentSearch] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
 
+    // Email regex
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Name regex (only alphabets)
+    const nameRegex = /^[A-Za-z]+$/;
+    // Phone number regex (10 digits)
+    const phoneRegex = /^\d{10}$/;
+
+    if (!emailRegex.test(email)) {
+      setErrorMessage("Invalid email format.");
+      setIsLoading(false);
+      return;
+    }
+    if (!nameRegex.test(firstName) || !nameRegex.test(lastName)) {
+      setErrorMessage("First name and last name should contain only alphabets.");
+      setIsLoading(false);
+      return;
+    }
+    if (!phoneRegex.test(phoneNumber)) {
+      setErrorMessage("Phone number should be exactly 10 digits.");
+      setIsLoading(false);
+      return;
+    }
+    if (password.length !== 6) {
+      setErrorMessage("Password should be exactly 6 characters long.");
+      setIsLoading(false);
+      return;
+    }
+
     try {
       const response = await post("/api/auth/send-otp", { email });
       console.log(response.data);
 
-      navigate("/otp", { 
-        state: { 
-          email, 
-          firstName, 
-          lastName, 
-          enrollment, 
-          whatsappNumber: phoneNumber, 
-          institute, 
-          department, 
-          password 
-        } 
+      navigate("/otp", {
+        state: {
+          email,
+          firstName,
+          lastName,
+          enrollment,
+          whatsappNumber: phoneNumber,
+          institute,
+          department,
+          password
+        }
       });
     } catch (error) {
       console.error("Error sending OTP:", error);
@@ -45,13 +75,17 @@ const SignUp = () => {
     }
   };
 
-  const instituteOptions = Object.entries(instituteCodes).map(([key, value]) => (
-    <option key={value.id} value={value.code}>{key}</option>
-  ));
+  const instituteOptions = Object.entries(instituteCodes)
+    .filter(([key]) => key.toLowerCase().includes(instituteSearch.toLowerCase()))
+    .map(([key, value]) => (
+      <option key={value.id} value={value.code}>{key}</option>
+    ));
 
-  const departmentOptions = Object.entries(deptCodes).map(([key, value]) => (
-    <option key={value.id} value={value.code}>{key}</option>
-  ));
+  const departmentOptions = Object.entries(deptCodes)
+    .filter(([key]) => key.toLowerCase().includes(departmentSearch.toLowerCase()))
+    .map(([key, value]) => (
+      <option key={value.id} value={value.code}>{key}</option>
+    ));
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
