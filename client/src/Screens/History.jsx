@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
@@ -46,6 +46,45 @@ const History = () => {
     };
   }, []);
 
+  const HissectionRef = useRef(null);
+  const HiscarsectionRef = useRef(null);
+  const FOOsectionRef = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.1 } // Trigger when 10% of the section is visible
+    );
+    const HissectionElement = HissectionRef.current;
+    const HiscarsectionElement = HiscarsectionRef.current;
+    const FOOsectionElement = FOOsectionRef.current;
+    if (HissectionElement) {
+      observer.observe(HissectionElement);
+    }
+    if (HiscarsectionElement) {
+      observer.observe(HiscarsectionElement);
+    }
+    if (FOOsectionElement) {
+      observer.observe(FOOsectionElement);
+    }
+    return () => {
+      if (HissectionElement) {
+        observer.unobserve(HissectionElement);
+      }
+      if (HiscarsectionElement) {
+        observer.unobserve(HiscarsectionElement);
+      }
+      if (FOOsectionElement) {
+        observer.unobserve(FOOsectionElement);
+      }
+    };
+  }, []);
+
   return (
     <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5 p-0">
       {isVisible && (
@@ -72,9 +111,27 @@ const History = () => {
         Announcements={Announcements}
       />
 
-      <h1 className="bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold roboto-flex opacity-50 absolute top-[184px] lg:top-[85px] left-[45px] lg:left-[80px]">
+      <h1 ref={HissectionRef} className="popup bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold roboto-flex opacity-50 absolute top-[184px] lg:top-[85px] left-[45px] lg:left-[80px]">
         HISTORY
       </h1>
+
+      <style>
+        {`\
+  .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 0.25;
+  transform: scale(1); /* Scale to full size */
+}
+
+        `}
+      </style>
+
       {/* Render the Profile pop-up if isProfileOpen is true */}
       {isProfileOpen && <Profile closePopup={toggleProfilePopup} />}
       {/* Render the Notification pop-up if isNotificationOpen is true */}
@@ -87,7 +144,7 @@ const History = () => {
       )}
       <main className="container mx-auto px-2 lg:px-6 z-10 lg:p-0 p-5">
         {/* History Section */}
-        <section className="mt-[120px] z-10">
+        <section ref={HiscarsectionRef} className="popup mt-[120px] z-10">
           <h1 className="relative text-[55px] lg:text-[90px] font-bold text-[#3E3F4E] outfit lg:mb-[1px] mb-[-27px] ml-[25px] lg:ml-[90px] z-10">
             HISTORY
           </h1>
@@ -122,10 +179,42 @@ const History = () => {
               <HistoryCard />
             </div>
           </div>
+          <style>
+            {`
+              .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 1;
+  transform: scale(1); /* Scale to full size */
+}
+            `}
+          </style>
         </section>
-        <section className="mt-[150px]">
+        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
           {/* Footer Design */}
           <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(90px); /* Start below its final position */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* Fade in and slide up when in view */
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0); /* Move to its final position */
+}
+
+            `}
+          </style>
         </section>
       </main>
     </div>

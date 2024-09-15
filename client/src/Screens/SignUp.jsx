@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { post } from "../utils/API";
 import { deptCodes, instituteCodes } from '../utils/memberShipID';
@@ -87,20 +87,56 @@ const SignUp = () => {
       <option key={value.id} value={value.code}>{key}</option>
     ));
 
+    const PRSfadeInRef = useRef(null);
+    useEffect(() => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const targetClass = entry.target.classList;
+              if (targetClass.contains("left-div")) {
+                targetClass.add("slide-in-left");
+              } else if (targetClass.contains("right-div")) {
+                targetClass.add("slide-in-right");
+              }
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      const PRSfadeInElement = PRSfadeInRef.current;
+      if (PRSfadeInElement) {
+        const leftDiv = PRSfadeInElement.querySelector(".left-div");
+        const rightDiv = PRSfadeInElement.querySelector(".right-div");
+  
+        if (leftDiv) observer.observe(leftDiv);
+        if (rightDiv) observer.observe(rightDiv);
+      }
+      return () => {
+        if (PRSfadeInElement) {
+          const leftDiv = PRSfadeInElement.querySelector(".left-div");
+          const rightDiv = PRSfadeInElement.querySelector(".right-div");
+  
+          if (leftDiv) observer.unobserve(leftDiv);
+          if (rightDiv) observer.unobserve(rightDiv);
+        }
+      };
+    }, []);
+
   return (
-    <div className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
+    <div ref={PRSfadeInRef} className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
       <div className="left-part w-full md:w-[50%] p-4 md:p-0">
         <div className="absolute top-9 left-9 flex">
           <div className="flex w-fit gap-2 items-center text-gray-800">
             <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
             <Link to="/">
-              <p className="text-3xl roboto-flex font-extrabold" style={{ color: "#3E3F4E" }}>
+              <p className="text-3xl roboto-flex font-extrabold relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#3E3F4E" }}>
                 PUAISO
               </p>
             </Link>
           </div>
         </div>
-        <div className="flex items-center justify-center lg:mt-[0px] mt-[90px]">
+        <div className="flex items-center justify-center lg:mt-[0px] mt-[90px] left-div">
           <div className="w-full max-w-fit p-8 space-y-4 rounded-md">
             <h2 className="text-5xl md:text-8xl font-bold text-center outfit" style={{ color: "#3E3F4E" }}>
               SIGN UP
@@ -240,9 +276,39 @@ const SignUp = () => {
           </div>
         </div>
       </div>
-      <div className="md:flex lg:w-[50%] lg:h-screen h-[300px] w-[300px] relative">
+      <div className="md:flex lg:w-[50%] lg:h-screen h-[300px] w-[300px] relative right-div">
         <img src="/aiimage2.png" alt="Illustration" className="absolute inset-0 object-fit w-full h-full" />
       </div>
+      <style>
+            {`
+            /* Initial state for both divs */
+            .left-div, .right-div {
+              opacity: 0;
+              transform: translateX(0); /* Default no movement */
+              transition: opacity 1s ease-out, transform 1s ease-out;
+            }
+            
+            /* Left div slides in from left */
+            .left-div.slide-in-left {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .left-div {
+              transform: translateX(-90px); /* Start slightly off the left side */
+            }
+            
+            /* Right div slides in from right */
+            .right-div.slide-in-right {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .right-div {
+              transform: translateX(90px); /* Start slightly off the right side */
+            }
+          `}
+          </style>
     </div>
   );
 };

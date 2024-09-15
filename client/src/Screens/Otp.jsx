@@ -1,5 +1,5 @@
 import { post } from "../utils/API";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Otp = () => {
@@ -69,18 +69,41 @@ const Otp = () => {
     }
   };
 
+  const OtpsectionRef = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.1 } // Trigger when 10% of the section is visible
+    );
+    const OtpsectionElement = OtpsectionRef.current;
+    if (OtpsectionElement) {
+      observer.observe(OtpsectionElement);
+    }
+    return () => {
+      if (OtpsectionElement) {
+        observer.unobserve(OtpsectionElement);
+      }
+    };
+  }, []);
+
   return (
-    <div className="flex flex-col justify-center h-screen bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen">
+    <div className=" flex flex-col justify-center h-screen bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen">
       <div className="absolute top-9 left-9 flex ">
         <div className="flex w-fit gap-2 items-center text-gray-800">
           <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
           <Link to="/">
-            <p className="text-3xl roboto-flex font-extrabold" style={{ color: "#3E3F4E" }}>PUAISO</p>
+            <p className="text-3xl roboto-flex font-extrabold relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#3E3F4E" }}>PUAISO</p>
           </Link>
         </div>
       </div>
 
-      <div className="flex flex-col items-center justify-center space-y-8">
+      <div ref={OtpsectionRef} className="popup flex flex-col items-center justify-center space-y-8">
         <div className="text-center">
           <h1 className="text-5xl md:text-8xl font-bold outfit" style={{ color: "#3E3F4E" }}>VERIFICATION</h1>
           <p className="outfit mt-2" style={{ color: "#29292B" }}>Please Enter 4-Digit OTP sent to {email}</p>
@@ -121,6 +144,21 @@ const Otp = () => {
           <p className="text-2xl font-extrabold roboto-flex" style={{ color: "#29292B" }}>Verified</p>
           <img src="/verified.png" alt="Verified Icon" className="inline-block ml-2 w-10 h-10" />
         </div>
+        <style>
+            {`
+              .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 1;
+  transform: scale(1); /* Scale to full size */
+}
+            `}
+          </style>
       </div>
     </div>
   );
