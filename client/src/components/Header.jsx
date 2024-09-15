@@ -19,7 +19,7 @@ const Header = () => {
               className="h-10 lg:h-12 xl:h-14"
             />
             <Link to="/">
-              <p className="text-[#3E3F4E] text-[36px] font-extrabold roboto-flex lg:text-xl xl:text-2xl">
+              <p className="text-[#3E3F4E] text-[23px] font-extrabold roboto-flex lg:text-xl xl:text-2xl">
                 PUAISO
               </p>
             </Link>
@@ -78,13 +78,13 @@ const Header = () => {
       {isMenuOpen && (
         <div className="absolute right-3 top-[67px] backdrop-blur-[300px]  flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
-            <Link to="/event" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#event" className="outfit" style={{ color: "#29292B" }}>
               Event
             </Link>
-            <Link to="/workshop" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#workshop" className="outfit" style={{ color: "#29292B" }}>
               Workshop
             </Link>
-            <Link to="/seminar" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#seminar" className="outfit" style={{ color: "#29292B" }}>
               Seminar
             </Link>
           </nav>
