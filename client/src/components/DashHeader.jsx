@@ -40,7 +40,7 @@ const DashHeader = ({
             className="h-10 lg:h-12 xl:h-14"
           />
           <Link to="/dashboard">
-            <p className="text-[#3E3F4E] text-[36px] font-extrabold roboto-flex lg:text-xl xl:text-2xl">
+            <p className="text-[#3E3F4E] text-[23px] font-extrabold roboto-flex lg:text-xl xl:text-2xl">
               PUAISO
             </p>
           </Link>
