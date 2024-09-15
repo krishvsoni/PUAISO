@@ -57,11 +57,7 @@ const Home = () => {
               WELCOME TO AI COMMUNITY
             </p>
             <p className="text-[#858585] outfit text-sm md:text-base lg:text-lg leading-relaxed tracking-wide md:pr-16">
-              We envision a world where AI and Web3 converge to create a
-              decentralized and intelligent ecosystem. This synergy will enable
-              unprecedented advancements in automation, decision-making, and
-              digital interactions, empowering individuals and organizations
-              alike.
+            Welcome to our AI Community, a hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI's future.
             </p>
             <Link to="signup">
               <button className="relative flex items-center bg-black text-white py-2 px-6 rounded-full mt-5 w-full md:w-[328px] h-[69px]">
