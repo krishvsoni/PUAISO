@@ -240,8 +240,8 @@ const SignUp = () => {
           </div>
         </div>
       </div>
-      <div className="hidden md:flex w-[50%] h-screen relative">
-        <img src="/signup-left.svg" alt="Illustration" className="absolute inset-0 object-cover w-full h-full" />
+      <div className="md:flex lg:w-[50%] lg:h-screen h-[300px] w-[300px] relative">
+        <img src="/aiimage2.png" alt="Illustration" className="absolute inset-0 object-fit w-full h-full" />
       </div>
     </div>
   );
