@@ -124,8 +124,8 @@ const SignUp = () => {
     }, []);
 
   return (
-    <div ref={PRSfadeInRef} className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
-      <div className="left-part w-full md:w-[50%] p-4 md:p-0">
+    <div ref={PRSfadeInRef} className="flex flex-col lg:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
+      <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0">
         <div className="absolute top-9 left-9 flex">
           <div className="flex w-fit gap-2 items-center text-gray-800">
             <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
@@ -276,7 +276,7 @@ const SignUp = () => {
           </div>
         </div>
       </div>
-      <div className="md:flex lg:w-[50%] lg:h-screen h-[300px] w-[300px] relative right-div">
+      <div className="md:flex lg:w-[50%] md:w-[75%] lg:h-screen h-[300px] md:h-[500px] w-[300px] relative right-div">
         <img src="/aiimage2.png" alt="Illustration" className="absolute inset-0 object-fit w-full h-full" />
       </div>
       <style>

@@ -34,7 +34,7 @@ const HistoryCard = () => {
           <img
             src={value.imgsrc} // Replace with your actual image
             alt="Event 1"
-            className="w-full lg:w-1/3 object-cover p-1 lg:p-6"
+            className="w-full lg:w-1/3 md:h-[200px] lg:h-[300px] object-cover p-1 lg:p-6"
           />
           <div className="w-full lg:w-2/3 p-6 lg:p-12 relative inline-block transition-transform duration-300 ease-in-out hover:scale-105">
             {/* Date and Location in Top Right */}

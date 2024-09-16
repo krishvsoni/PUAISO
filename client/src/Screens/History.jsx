@@ -111,7 +111,7 @@ const History = () => {
         Announcements={Announcements}
       />
 
-      <h1 ref={HissectionRef} className="popup bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold roboto-flex opacity-50 absolute top-[184px] lg:top-[85px] left-[45px] lg:left-[80px]">
+      <h1 ref={HissectionRef} className="popup bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent text-[4rem] md:text-[8rem] lg:text-[12rem] font-extrabold roboto-flex opacity-50 absolute top-[184px] md:top-[110px] lg:top-[85px] left-[45px] lg:left-[80px]">
         HISTORY
       </h1>
 

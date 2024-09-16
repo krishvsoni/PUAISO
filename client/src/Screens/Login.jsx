@@ -69,8 +69,8 @@ const Login = () => {
     }, []);
 
   return (
-    <div ref={PRSfadeInRef} className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
-      <div className="left-part w-full md:w-[50%] p-4 md:p-0 relative">
+    <div ref={PRSfadeInRef} className="flex flex-col lg:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
+      <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative">
         <div className="absolute lg:top-[-80px] top-9 left-9 space-x-2 flex items-center text-gray-800">
           <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
           <Link to="/">
@@ -79,7 +79,7 @@ const Login = () => {
             </p>
           </Link>
         </div>
-        <div className="flex items-center justify-center lg:mt-[0px] mt-[90px]  left-div">
+        <div className="flex items-center justify-center lg:mt-[0px] md:mt-[100px] mt-[90px]  left-div">
           <div className="w-full lg:max-w-fit lg:p-8 px-[40px] space-y-4 rounded-md">
             <h2 className="text-5xl md:text-8xl font-bold text-center outfit" style={{ color: "#3E3F4E" }}>
               SIGN IN
@@ -143,12 +143,16 @@ const Login = () => {
           </div>
         </div>
       </div>
-      <div className="right-part w-full md:w-[50%] lg:p-4 p-4 md:p-0 flex flex-col items-center justify-center right-div">
+      <div className="right-part w-full lg:w-[50%] md:w-[75%] lg:p-4 p-4 md:p-0 flex flex-col items-center justify-center right-div md:pt-10 lg:pt-0">
         <div
           className="min-h-fit min-w-full p-4 bg-cover bg-center bg-no-repeat rounded-3xl"
           style={{
             backgroundImage: "url('/rightbg.png')",
-            backgroundSize: window.innerWidth < 768 ? "100% 100%" : "calc(100% - 98px) 100%",
+            backgroundSize:window.innerWidth < 768
+            ? "100% 100%" // For mobile screens (below 768px)
+            : window.innerWidth >= 768 && window.innerWidth < 1024
+            ? "calc(100% - 0px) 100%" // For tablet screens (768px - 1024px)
+            : "calc(100% - 90px) 100%", // For laptop/desktop screens (1024px and above),
             backgroundPosition: "left center",
           }}
         >

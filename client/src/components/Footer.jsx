@@ -76,7 +76,7 @@ const Footer = () => {
           }}
         >
           <span
-            className="text-[65px] lg:text-[245px] font-bold"
+            className="text-[65px] md:text-[150px] lg:text-[245px] font-bold"
             style={{ letterSpacing: "0.2em" }} // Adjust this value for more or less spacing
           >
             PUAISO

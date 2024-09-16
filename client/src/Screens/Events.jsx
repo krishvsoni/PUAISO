@@ -135,13 +135,13 @@ const Events = () => {
         </button>
       )}
 
-      <h1 ref={EvesectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[95px] lg:left-[50px] left-[35px] roboto-flex tracking-tighter z-[0]">
+      <h1 ref={EvesectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[95px] md:top-[70px] lg:left-[50px] left-[35px] roboto-flex tracking-tighter z-[0]">
         EVENTS
       </h1>
-      <h1 ref={WorsectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute top-[43rem] lg:top-[880px] lg:left-[40px] left-[22px] roboto-flex tracking-tighter z-[0]">
+      <h1 ref={WorsectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute top-[43rem] lg:top-[880px] md:top-[665px] lg:left-[40px] left-[22px] roboto-flex tracking-tighter z-[0]">
         WORKSHOP
       </h1>
-      <h1 ref={SemsectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[1690px] top-[80rem] lg:left-[50px] left-[22px] roboto-flex tracking-tighter z-[0]">
+      <h1 ref={SemsectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[1650px] top-[80rem] md:top-[1220px] lg:left-[50px] left-[22px] roboto-flex tracking-tighter z-[0]">
         SEMINARS
       </h1>
 
