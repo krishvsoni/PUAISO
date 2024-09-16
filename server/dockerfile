@@ -10,6 +10,8 @@ RUN npm rebuild bcrypt --build-from-source
 
 COPY . .
 
+ENV $(cat .env)
+
 EXPOSE 3000
 
 CMD ["npm", "start"]
