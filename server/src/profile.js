@@ -2,12 +2,12 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import { User } from './server.js';
 import { getCurrentIST } from '../authHistory/getCurrentIST.js'; 
-
+import { configDotenv } from 'dotenv';
 const router = express.Router();
-
 const authenticate = async (req, res, next) => {
-  const token = req.headers['authorization']?.split(' ')[1];
-
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+configDotenv();
   if (!token) {
     return res.status(401).json({ message: 'No token provided' });
   }
@@ -17,8 +17,8 @@ const authenticate = async (req, res, next) => {
     req.userId = decoded.userId;
     next();
   } catch (error) {
-    res.status(401).json({ message: 'Invalid token' });
-  }
+    res.status(401).json({ message: 'Invalid or expired token' });
+}
 };
 
 

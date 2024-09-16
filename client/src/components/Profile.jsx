@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { get, post } from "../utils/API";
-import { deptCodes, instituteCodes } from "../../../server/src/memberShipID";
+import { deptCodes, instituteCodes } from "../utils/memberShipID";
+import { useNavigate } from "react-router-dom";
 
 const Profile = ({ closePopup }) => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -27,8 +29,9 @@ const Profile = ({ closePopup }) => {
   const handleLogout = async () => {
     try {
       await post("/api/auth/logout");
-      localStorage.removeItem("token"); // Remove token from localStorage
-      window.location.reload(); // Reload the page or redirect to login
+      localStorage.removeItem("token");
+      localStorage.removeItem("uniqueID");
+      navigate('/login');
     } catch (err) {
       console.error("Error logging out:", err.response || err.message || err);
       setError(err.response?.data?.message || err.message || "Error logging out");
@@ -36,7 +39,7 @@ const Profile = ({ closePopup }) => {
   };
 
   const getKeyByValue = (object, value) => {
-    return Object.keys(object).find(key => object[key] === value);
+    return value;
   };
 
   return (
@@ -51,16 +54,16 @@ const Profile = ({ closePopup }) => {
           <img
             src="/profilephoto.png"
             alt="User Avatar"
-            className="w-32 h-32 rounded-full mb-4"
+            className="w-32 h-32 rounded-full mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110"
           />
-          <h2 className="text-2xl font-bold text-gray-800">
+          <h2 className="text-2xl font-bold text-gray-800 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             {userData ? `${userData.firstName} ${userData.lastName}` : "Loading..."}
           </h2>
-          <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4">
+          <button className=" text-gray font-6xl font-semibold py-2 px-6 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Member
           </button>
-          <button className="mt-8 text-xl font-bold text-gray-800" onClick={handleLogout}>
-            LOGOUT?
+          <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" onClick={handleLogout}>
+            LOGOUT
           </button>
         </div>
 
@@ -71,7 +74,7 @@ const Profile = ({ closePopup }) => {
             <p className="text-red-500">{error}</p>
           ) : (
             <>
-              <div className="mb-4">
+              <div className="mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <h3 className="text-gray-800 font-semibold">Program</h3>
                 <input
                   type="text"
@@ -81,7 +84,7 @@ const Profile = ({ closePopup }) => {
                   readOnly
                 />
               </div>
-              <div className="mb-4">
+              <div className="mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <h3 className="text-gray-800 font-semibold">Course</h3>
                 <input
                   type="text"
@@ -91,8 +94,8 @@ const Profile = ({ closePopup }) => {
                   readOnly
                 />
               </div>
-              <div className="mb-4">
-                <h3 className="text-gray-800 font-semibold">Semester</h3>
+              <div className="mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
+                <h3 className="text-gray-800 font-semibold">Enrollment</h3>
                 <input
                   type="text"
                   className="border border-gray-300 rounded-lg p-2 shadow-lg w-full mt-2"
@@ -101,9 +104,9 @@ const Profile = ({ closePopup }) => {
                   readOnly
                 />
               </div>
-              <button className="bg-gray-800 text-white font-semibold py-2 px-6 rounded-lg mt-8 w-full">
+              {/* <button className="bg-gray-800 text-white font-semibold py-2 px-6 rounded-lg mt-8 w-full">
                 Change Password
-              </button>
+              </button> */}
             </>
           )}
         </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
@@ -49,6 +49,77 @@ const Events = () => {
     };
   }, []);
 
+  const EvesectionRef = useRef(null);
+  const EvecarsectionRef = useRef(null);
+  const WorsectionRef = useRef(null);
+  const WorcarsectionRef = useRef(null);
+  const SemsectionRef = useRef(null);
+  const SemcarsectionRef = useRef(null);
+  const FOOsectionRef = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.1 } // Trigger when 10% of the section is visible
+    );
+    const EvesectionElement = EvesectionRef.current;
+    const EvecarsectionElement = EvecarsectionRef.current;
+    const WorsectionElement = WorsectionRef.current;
+    const WorcarsectionElement = WorcarsectionRef.current;
+    const SemsectionElement = SemsectionRef.current;
+    const SemcarsectionElement = SemcarsectionRef.current;
+    const FOOsectionElement = FOOsectionRef.current;
+    if (EvesectionElement) {
+      observer.observe(EvesectionElement);
+    }
+    if (EvecarsectionElement) {
+      observer.observe(EvecarsectionElement);
+    }
+    if (WorsectionElement) {
+      observer.observe(WorsectionElement);
+    }
+    if (WorcarsectionElement) {
+      observer.observe(WorcarsectionElement);
+    }
+    if (SemsectionElement) {
+      observer.observe(SemsectionElement);
+    }
+    if (SemcarsectionElement) {
+      observer.observe(SemcarsectionElement);
+    }
+    if (FOOsectionElement) {
+      observer.observe(FOOsectionElement);
+    }
+    return () => {
+      if (EvesectionElement) {
+        observer.unobserve(EvesectionElement);
+      }
+      if (EvecarsectionElement) {
+        observer.unobserve(EvecarsectionElement);
+      }
+      if (WorsectionElement) {
+        observer.unobserve(WorsectionElement);
+      }
+      if (WorcarsectionElement) {
+        observer.unobserve(WorcarsectionElement);
+      }
+      if (SemsectionElement) {
+        observer.unobserve(SemsectionElement);
+      }
+      if (SemcarsectionElement) {
+        observer.unobserve(SemcarsectionElement);
+      }
+      if (FOOsectionElement) {
+        observer.unobserve(FOOsectionElement);
+      }
+    };
+  }, []);
+
   return (
     <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5">
       {isVisible && (
@@ -64,15 +135,32 @@ const Events = () => {
         </button>
       )}
 
-      <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[95px] lg:left-[50px] left-[35px] roboto-flex tracking-tighter z-[0]">
+      <h1 ref={EvesectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[95px] md:top-[70px] lg:left-[50px] left-[35px] roboto-flex tracking-tighter z-[0]">
         EVENTS
       </h1>
-      <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute top-[43rem] lg:top-[880px] lg:left-[40px] left-[22px] roboto-flex tracking-tighter z-[0]">
+      <h1 ref={WorsectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute top-[43rem] lg:top-[880px] md:top-[665px] lg:left-[40px] left-[22px] roboto-flex tracking-tighter z-[0]">
         WORKSHOP
       </h1>
-      <h1 className="bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[1690px] top-[80rem] lg:left-[50px] left-[22px] roboto-flex tracking-tighter z-[0]">
+      <h1 ref={SemsectionRef} className="popup bg-gradient-to-r from-pink-200 to-purple-300 bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[1650px] top-[80rem] md:top-[1220px] lg:left-[50px] left-[22px] roboto-flex tracking-tighter z-[0]">
         SEMINARS
       </h1>
+
+      <style>
+        {`\
+  .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 0.50;
+  transform: scale(1); /* Scale to full size */
+}
+
+        `}
+      </style>
 
       <DashHeader
         toggleAnnouncementsPopup={toggleAnnouncementsPopup}
@@ -99,7 +187,7 @@ const Events = () => {
         {/*---------------------------------------------------------------- Events Section------------------------------------------------------ */}
         {/*------------------------------------------------------------------------------------------------------------------------------------- */}
 
-        <section className="lg:mt-[120px] z-10" id="event">
+        <section ref={EvecarsectionRef} className="popup lg:mt-[120px] z-10" id="event">
           <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-50px] lg:ml-[60px] ml-[25px] z-30 leading-[100px] flex lg:justify-start">
             EVENTS
           </h1>
@@ -139,6 +227,17 @@ const Events = () => {
               .relative::-webkit-scrollbar-thumb:hover {
                 background-color: #3867d6;
               }
+                .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 1;
+  transform: scale(1); /* Scale to full size */
+}
             `}</style>
             {/* Event Cards with Horizontal Scroll */}
             <div className="overflow-x-auto w-full">
@@ -151,7 +250,7 @@ const Events = () => {
 
         {/*-------------------------------------------------------------- Workshop Section ---------------------------------------------------- */}
         {/*----------------------------------------------------------------------------------------------------------------------------------- */}
-        <section className="lg:mt-[120px] mt-10 z-10" id="workshop">
+        <section ref={WorcarsectionRef} className="popup lg:mt-[120px] mt-10 z-10" id="workshop">
           <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-43px] ml-[25px] lg:mb-[-57px] lg:ml-[60px] z-30 flex">
             WORKSHOP
           </h1>
@@ -201,6 +300,17 @@ const Events = () => {
               .relative::-webkit-scrollbar-thumb:hover {
                 background-color: #3867d6;
               }
+              .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 1;
+  transform: scale(1); /* Scale to full size */
+}
             `}</style>
             {/* Event Cards with Horizontal Scroll */}
             <div className="overflow-x-auto w-full">
@@ -212,7 +322,7 @@ const Events = () => {
         </section>
         {/*------------------------------------------------------------ Seminars Section-----------------------------------------------*/}
         {/*----------------------------------------------------------------------------------------------------------------------------*/}
-        <section className="lg:mt-[120px] mt-5 z-10" id="seminar">
+        <section ref={SemcarsectionRef} className="popup lg:mt-[120px] mt-5 z-10" id="seminar">
           <h1 className="relative text-[45px] lg:text-[90px] font-bold text-[#3E3F4E] outfit mb-[-45px] lg:mb-[-57px] ml-[25px] lg:ml-[60px] z-30 leading-[100px] flex lg:justify-start">
             SEMINARS
           </h1>
@@ -262,6 +372,17 @@ const Events = () => {
               .relative::-webkit-scrollbar-thumb:hover {
                 background-color: #3867d6;
               }
+                .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 1;
+  transform: scale(1); /* Scale to full size */
+}
             `}</style>
             {/* Event Cards with Horizontal Scroll */}
             <div className="overflow-x-auto w-full">
@@ -271,8 +392,25 @@ const Events = () => {
             </div>
           </div>
         </section>
-        <section className="mt-[150px]">
+        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
           <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(90px); /* Start below its final position */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* Fade in and slide up when in view */
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0); /* Move to its final position */
+}
+
+            `}
+          </style>
         </section>
       </main>
     </div>

@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { post } from "../utils/API";
 
 const Login = () => {
@@ -8,18 +8,12 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate(); 
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError("");
-
-    if (!email || !password) {
-      setError("Please fill in both email and password.");
-      setLoading(false);
-      return;
-    }
 
     try {
       // Assuming the response contains token and uniqueID
@@ -31,7 +25,7 @@ const Login = () => {
       localStorage.setItem("uniqueID", uniqueID);
 
       // Redirect to the dashboard after login
-      navigate("/dashboard");
+      window.location.href = "/dashboard";
     } catch (err) {
       setError("Invalid email or password. Please try again.");
     } finally {
@@ -50,25 +44,61 @@ const Login = () => {
       const response = await post("/api/auth/forgot-password", { email });
       console.log(response.data);
       alert("Password reset link has been sent to your registered email.");
-      navigate('/forgot-password');
+      window.location.href = "/forgot-password";
     } catch (error) {
       console.error("Error sending password reset link:", error);
       alert("Failed to send password reset link. Please try again.");
     }
   };
 
+  const PRSfadeInRef = useRef(null);
+    useEffect(() => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const targetClass = entry.target.classList;
+              if (targetClass.contains("left-div")) {
+                targetClass.add("slide-in-left");
+              } else if (targetClass.contains("right-div")) {
+                targetClass.add("slide-in-right");
+              }
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      const PRSfadeInElement = PRSfadeInRef.current;
+      if (PRSfadeInElement) {
+        const leftDiv = PRSfadeInElement.querySelector(".left-div");
+        const rightDiv = PRSfadeInElement.querySelector(".right-div");
+  
+        if (leftDiv) observer.observe(leftDiv);
+        if (rightDiv) observer.observe(rightDiv);
+      }
+      return () => {
+        if (PRSfadeInElement) {
+          const leftDiv = PRSfadeInElement.querySelector(".left-div");
+          const rightDiv = PRSfadeInElement.querySelector(".right-div");
+  
+          if (leftDiv) observer.unobserve(leftDiv);
+          if (rightDiv) observer.unobserve(rightDiv);
+        }
+      };
+    }, []);
+
   return (
-    <div className="flex flex-col md:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
-      <div className="left-part w-full md:w-[50%] p-4 md:p-0 relative">
-        <div className="absolute top-9 left-9 flex items-center text-gray-800">
+    <div ref={PRSfadeInRef} className="flex flex-col lg:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
+      <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative">
+        <div className="absolute lg:top-[-80px] top-9 left-9 space-x-2 flex items-center text-gray-800">
           <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
           <Link to="/">
-            <p className="text-3xl roboto-flex font-extrabold" style={{ color: "#3E3F4E" }}>
+            <p className="text-3xl roboto-flex font-extrabold relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#3E3F4E" }}>
               PUAISO
             </p>
           </Link>
         </div>
-        <div className="flex items-center justify-center lg:mt-[0px] mt-[90px]">
+        <div className="flex items-center justify-center lg:mt-[0px] md:mt-[100px] mt-[90px]  left-div">
           <div className="w-full lg:max-w-fit lg:p-8 px-[40px] space-y-4 rounded-md">
             <h2 className="text-5xl md:text-8xl font-bold text-center outfit" style={{ color: "#3E3F4E" }}>
               SIGN IN
@@ -107,7 +137,7 @@ const Login = () => {
                 />
               </div>
               <div className="text-right">
-                <p onClick={handleForgetPass} className="text-sm hover:text-blue hover:cursor-pointer opacity-45 inter" style={{ color: "#29292B" }}>
+                <p onClick={handleForgetPass} className="text-sm hover:text-yellow-400 hover:cursor-pointer opacity-45 inter" style={{ color: "#29292B" }}>
                   Forget Password
                 </p>
               </div>
@@ -132,12 +162,16 @@ const Login = () => {
           </div>
         </div>
       </div>
-      <div className="right-part w-full md:w-[50%] lg:p-4 p-4 md:p-0 flex flex-col items-center justify-center">
+      <div className="right-part w-full lg:w-[50%] md:w-[75%] lg:p-4 p-4 md:p-0 flex flex-col items-center justify-center right-div md:pt-10 lg:pt-0">
         <div
           className="min-h-fit min-w-full p-4 bg-cover bg-center bg-no-repeat rounded-3xl"
           style={{
             backgroundImage: "url('/rightbg.png')",
-            backgroundSize: window.innerWidth < 768 ? "100% 100%" : "calc(100% - 98px) 100%",
+            backgroundSize:window.innerWidth < 768
+            ? "100% 100%" // For mobile screens (below 768px)
+            : window.innerWidth >= 768 && window.innerWidth < 1024
+            ? "calc(100% - 0px) 100%" // For tablet screens (768px - 1024px)
+            : "calc(100% - 90px) 100%", // For laptop/desktop screens (1024px and above),
             backgroundPosition: "left center",
           }}
         >
@@ -147,7 +181,7 @@ const Login = () => {
             </h1>
             <div className="w-full md:w-[600px]">
               <p className="mt-4 text-lg md:text-[17px] text-start outfit" style={{ color: "#858585" }}>
-                We envision a world where AI and Web3 converge to create a decentralized and intelligent ecosystem. This synergy will enable unprecedented advancements in automation, decision-making, and digital interactions, empowering individuals and organizations alike.
+              Welcome to our AI Community, a hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI's future.
               </p>
             </div>
           </div>
@@ -160,6 +194,36 @@ const Login = () => {
           </div>
         </div>
       </div>
+      <style>
+            {`
+            /* Initial state for both divs */
+            .left-div, .right-div {
+              opacity: 0;
+              transform: translateX(0); /* Default no movement */
+              transition: opacity 1s ease-out, transform 1s ease-out;
+            }
+            
+            /* Left div slides in from left */
+            .left-div.slide-in-left {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .left-div {
+              transform: translateX(-90px); /* Start slightly off the left side */
+            }
+            
+            /* Right div slides in from right */
+            .right-div.slide-in-right {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .right-div {
+              transform: translateX(90px); /* Start slightly off the right side */
+            }
+          `}
+          </style>
     </div>
   );
 };

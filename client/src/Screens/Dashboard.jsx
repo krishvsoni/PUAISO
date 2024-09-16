@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
@@ -47,6 +47,108 @@ const Dashboard = () => {
     };
   }, []);
 
+  const PRSfadeInRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const targetClass = entry.target.classList;
+            if (targetClass.contains("left-div")) {
+              targetClass.add("slide-in-left");
+            } else if (targetClass.contains("right-div")) {
+              targetClass.add("slide-in-right");
+            }
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const PRSfadeInElement = PRSfadeInRef.current;
+    if (PRSfadeInElement) {
+      const leftDiv = PRSfadeInElement.querySelector(".left-div");
+      const rightDiv = PRSfadeInElement.querySelector(".right-div");
+
+      if (leftDiv) observer.observe(leftDiv);
+      if (rightDiv) observer.observe(rightDiv);
+    }
+
+    return () => {
+      if (PRSfadeInElement) {
+        const leftDiv = PRSfadeInElement.querySelector(".left-div");
+        const rightDiv = PRSfadeInElement.querySelector(".right-div");
+
+        if (leftDiv) observer.unobserve(leftDiv);
+        if (rightDiv) observer.unobserve(rightDiv);
+      }
+    };
+  }, []);
+
+  const WASBsectionRef = useRef(null);
+  const JDPsectionRef = useRef(null);
+  const FOOsectionRef = useRef(null);
+  const FutsectionRef = useRef(null);
+  const TecsectionRef = useRef(null);
+  const NumsectionRef = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.1 } // Trigger when 10% of the section is visible
+    );
+    const WASBsectionElement = WASBsectionRef.current;
+    const JDPsectionElement = JDPsectionRef.current;
+    const FOOsectionElement = FOOsectionRef.current;
+    const FutsectionElement = FutsectionRef.current;
+    const TecsectionElement = TecsectionRef.current;
+    const NumsectionElement = NumsectionRef.current;
+    if (WASBsectionElement) {
+      observer.observe(WASBsectionElement);
+    }
+    if (JDPsectionElement) {
+      observer.observe(JDPsectionElement);
+    }
+    if (FOOsectionElement) {
+      observer.observe(FOOsectionElement);
+    }
+    if (FutsectionElement) {
+      observer.observe(FutsectionElement);
+    }
+    if (TecsectionElement) {
+      observer.observe(TecsectionElement);
+    }
+    if (NumsectionElement) {
+      observer.observe(NumsectionElement);
+    }
+    return () => {
+      if (WASBsectionElement) {
+        observer.unobserve(WASBsectionElement);
+      }
+      if (JDPsectionElement) {
+        observer.unobserve(JDPsectionElement);
+      }
+      if (FOOsectionElement) {
+        observer.unobserve(FOOsectionElement);
+      }
+      if (FutsectionElement) {
+        observer.unobserve(FutsectionElement);
+      }
+      if (TecsectionElement) {
+        observer.unobserve(TecsectionElement);
+      }
+      if (NumsectionElement) {
+        observer.unobserve(NumsectionElement);
+      }
+    };
+  }, []);
+
   return (
     <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5">
       {/* Go to Top Button */}
@@ -84,27 +186,61 @@ const Dashboard = () => {
         <Announcements closePopup={toggleAnnouncementsPopup} />
       )}
 
-      <p className="text-white text-[60px] md:text-7xl lg:text-[256px] mt-[-2rem] absolute top-[650px] md:top-[570px] left-[20px] md:left-[180px] lg:left-[250px] lg:top-[705px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={FutsectionRef} className="fade-in-left text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[650px] md:top-[530px] left-[20px] md:left-[100px] lg:left-[250px] lg:top-[705px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         FUTURE
       </p>
-      <p className="text-white text-[60px] md:text-7xl lg:text-[256px] mt-[-2rem] absolute top-[1030px] md:top-[800px] left-[180px] md:left-[350px] lg:left-[550px] lg:top-[950px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={TecsectionRef} className="fade-in-right text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1030px] md:top-[750px] left-[180px] md:left-[300px] lg:left-[550px] lg:top-[950px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         TECH
       </p>
-      <p className="text-white text-[60px] md:text-7xl lg:text-[256px] mt-[-2rem] absolute top-[1955px] md:top-[1450px] left-[70px] md:left-[50px] lg:left-[100px] lg:top-[1800px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={NumsectionRef} className="popup text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1955px] md:top-[1370px] left-[70px] md:left-[50px] lg:left-[100px] lg:top-[1800px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         NUMBERS
       </p>
+      <style>
+        {`
+        .fade-in-left {
+  opacity: 0;
+  transform: translateX(-90px); /* Start from the left */
+  transition: opacity 1s ease-out 1s, transform 1s ease-out 1s; /* Animation duration */
+}
+
+/* When the element is in view */
+.fade-in-left.show {
+  opacity: 0.25;
+  transform: translateX(0); /* Move to the final position */
+}
+  .fade-in-right {
+  opacity: 0;
+  transform: translateX(90px); /* Start from the right */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.fade-in-right.show {
+  opacity: 0.25;
+  transform: translateX(0); /* Move to the final position */
+}
+  .popup {
+  opacity: 0;
+  transform: scale(0.5); /* Start smaller */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* When the element is in view */
+.popup.show {
+  opacity: 0.25;
+  transform: scale(1); /* Scale to full size */
+}
+
+        `}
+      </style>
       <main className="mx-auto lg:px-4 px-7 z-10 mt-5">
-        <section className="w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center">
-          <div className="space-y-6 md:w-1/2">
+        <section ref={PRSfadeInRef} className="w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center">
+          <div className="space-y-6 md:w-1/2 left-div">
             <p className="text-3xl md:text-[42px] lg:leading-[105px] lg:text-[95px] lg:tracking-[1%] font-bold text-[#3E3F4E] outfit">
               WELCOME TO AI COMMUNITY
             </p>
             <p className="text-[#858585] outfit text-sm md:text-base lg:text-lg leading-relaxed tracking-wide md:pr-16">
-              We envision a world where AI and Web3 converge to create a
-              decentralized and intelligent ecosystem. This synergy will enable
-              unprecedented advancements in automation, decision-making, and
-              digital interactions, empowering individuals and organizations
-              alike.
+            Welcome to our AI Community, a hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI's future.
             </p>
             <Link to="/events">
               <button className="relative flex items-center bg-black text-white py-2 px-6 rounded-full mt-5 md:w-[328px] w-[300px] h-[69px]">
@@ -117,20 +253,50 @@ const Dashboard = () => {
               </button>
             </Link>
           </div>
-          <div className="w-60 md:w-[400px] lg:w-[580px] mt-12 md:mt-20 flex z-10">
+          <div className="w-60 md:w-[400px] lg:w-[580px] mt-12 md:mt-20 flex z-10 right-div">
             <img
               src="/hobrain.png"
               alt="AI Brain"
               className="w-full h-auto object-cover"
             />
           </div>
+          <style>
+            {`
+            /* Initial state for both divs */
+            .left-div, .right-div {
+              opacity: 0;
+              transform: translateX(0); /* Default no movement */
+              transition: opacity 1s ease-out 0.5s, transform 1s ease-out 0.5s;
+            }
+            
+            /* Left div slides in from left */
+            .left-div.slide-in-left {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .left-div {
+              transform: translateX(-90px); /* Start slightly off the left side */
+            }
+            
+            /* Right div slides in from right */
+            .right-div.slide-in-right {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .right-div {
+              transform: translateX(90px); /* Start slightly off the right side */
+            }
+          `}
+          </style>
         </section>
 
-        <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:mr-72">
+        <section ref={WASBsectionRef} className="fade-in-up mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:mr-72">
           <div className="bg-white p-3 lg:p-4 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10">
             <div className="flex space-x-4">
               <div>
-                <img src="/hovision.png" alt="vision" className="w-32 h-32" />
+                <img src="/hovision.png" alt="vision" className="lg:w-[300px] w-32 h-32 lg:h-[160px]" />
               </div>
               <div>
                 <p className="outfit text-[15px] lg:text-[22.4px]">Vision</p>
@@ -179,12 +345,29 @@ const Dashboard = () => {
               </p>
             </div>
           </div>
+          <style>
+            {`
+              /* Initial state for the section */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(90px); /* Start below its final position */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* Fade in and slide up when in view */
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0); /* Move to its final position */
+}
+
+            `}
+          </style>
         </section>
 
         {/* --------------------------------------------- JAW DROPPER ----------------------------------------------------- */}
         {/* ---------------------------------------------------------------------------------------------------------------- */}
 
-        <section className="mt-20 flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto lg:px-4 py-3">
+        <section ref={JDPsectionRef} className="fade-in-up mt-20 flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto lg:px-4 py-3 md:space-x-10 lg:space-x-0">
           <div className="md:w-1/2 text-left flex flex-col mx-auto justify-center py-4">
             <div className="lg:ml-20 z-10">
               <h1 className="text-[#3E3F4E] outfit text-4xl md:text-5xl lg:text-[100px] font-bold leading-tight">
@@ -211,7 +394,7 @@ const Dashboard = () => {
                     <img
                       src="/hovision.png"
                       alt="vision"
-                      className="w-36 h-36"
+                      className="lg:w-[260px] w-32 h-32 lg:h-[160px]"
                     />
                   </div>
                   <div>
@@ -267,12 +450,46 @@ const Dashboard = () => {
               </div>
             </div>
           </div>
+          <style>
+            {`
+              /* Initial state for the section */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(90px); /* Start below its final position */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* Fade in and slide up when in view */
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0); /* Move to its final position */
+}
+
+            `}
+          </style>
         </section>
 
         {/* -------------------------------------------- Footer ---------------------------------- */}
         {/* -------------------------------------------------------------------------------------- */}
-        <section className="mt-24 mb-1 lg:mt-64">
+        <section ref={FOOsectionRef} className="fade-in-up mt-24 mb-1 lg:mt-64">
           <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(90px); /* Start below its final position */
+  transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+}
+
+/* Fade in and slide up when in view */
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0); /* Move to its final position */
+}
+
+            `}
+          </style>
         </section>
       </main>
     </div>

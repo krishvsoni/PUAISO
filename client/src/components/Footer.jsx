@@ -1,5 +1,3 @@
-
-
 const Footer = () => {
   return (
     <footer className=" text-white">
@@ -7,27 +5,27 @@ const Footer = () => {
       <div className="container mx-auto p-3 rounded-[40px] md:p-20 lg:p-10 bg-[#000000] opacity-[82%]">
         <div className="flex flex-col md:flex-row justify-between">
           {/* Left Side */}
-          <div className="flex flex-col space-y-7 md:w-1/2 lg:pl-0 pl-20">
+          <div className="flex flex-col space-y-7 md:w-1/2 lg:pl-0 pl-10">
             <h1 className="font-extrabold text-[21px] tracking-[2%] roboto-flex">
               PUAISO
             </h1>
             <div className="flex space-x-[60px]">
               <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
-                <a href="#" className="block">
+                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
                   About Us
                 </a>
-                <a href="#" className="block">
+                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
                   Work with us
                 </a>
-                <a href="#" className="block">
+                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
                   Contact us
                 </a>
               </nav>
               <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
-                <a href="#" className="block">
+                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
                   Vision
                 </a>
-                <a href="#" className="block">
+                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
                   Mission
                 </a>
               </nav>
@@ -40,24 +38,24 @@ const Footer = () => {
               Social Media
             </h1>
             <div className="flex space-x-4 mt-4 ">
-              <a href="#" className="bg-gray-700 rounded-full">
+              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <img
                   src="/facebook.png"
                   alt="Facebook"
                   className="h-full w-full"
                 />
               </a>
-              <a href="#" className="bg-gray-700 rounded-full">
+              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <img src="/twitter.png" alt="X" className="h-full w-full" />
               </a>
-              <a href="#" className="bg-gray-700 rounded-full">
+              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <img
                   src="/linkedin.png"
                   alt="LinkedIn"
                   className="h-full w-full"
                 />
               </a>
-              <a href="#" className="bg-gray-700 rounded-full">
+              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <img
                   src="/insta.png"
                   alt="Instagram"
@@ -78,15 +76,15 @@ const Footer = () => {
           }}
         >
           <span
-            className="text-[65px] lg:text-[245px] font-bold"
-            style={{ letterSpacing: "0.3em" }} // Adjust this value for more or less spacing
+            className="text-[65px] md:text-[150px] lg:text-[245px] font-bold"
+            style={{ letterSpacing: "0.2em" }} // Adjust this value for more or less spacing
           >
             PUAISO
           </span>
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .masked-text {
           background-size: cover;
           background-repeat: no-repeat;
@@ -97,16 +95,16 @@ const Footer = () => {
       `}</style>
 
       {/* Bottom Links */}
-      <div className="flex justify-between items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[12px] lg:px-10 lg:text-[17px]">
-        <p>Copyright 2024 PUAISO</p>
+      <div className="flex justify-between items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[10px] lg:px-10 lg:text-[17px]">
+        <p className="relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">Copyright 2024 PUAISO</p>
         <div className="flex space-x-4">
-          <a href="#" className="hover:underline">
+          <a href="#" className="hover:underline relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Term Of Use
           </a>
-          <a href="#" className="hover:underline">
+          <a href="#" className="hover:underline relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Privacy Policy
           </a>
-          <a href="#" className="hover:underline">
+          <a href="#" className="hover:underline relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Licensing
           </a>
         </div>

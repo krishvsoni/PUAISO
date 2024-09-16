@@ -12,6 +12,7 @@ import { getCurrentIST } from '../authHistory/getCurrentIST.js';
 import eventRoutes from './event/eventRoutes.js';
 import profileRoute from './profile.js';
 import rateLimit from 'express-rate-limit';
+import helmet from 'helmet'; 
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -31,9 +32,9 @@ app.use(cors({
 
 app.use(bodyParser.json());
 app.use(express.json());
+app.use(helmet()); // Use Helmet for security
 
 connectDB();
-
 
 const tempUserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
@@ -41,7 +42,6 @@ const tempUserSchema = new mongoose.Schema({
   otpExpires: { type: Date } 
 });
 const TempUser = mongoose.model('TempUser', tempUserSchema);
-
 
 const userSchema = new mongoose.Schema({
   uniqueID: { type: String, required: true, unique: true },
@@ -78,7 +78,6 @@ const User = mongoose.model('User', userSchema);
 
 export { User };
 
-
 const idSchema = new mongoose.Schema({
   generatedID: String,
 });
@@ -110,7 +109,6 @@ async function generateUniqueID(institute, department) {
 
   return generatedID;
 }
-
 
 const transporter = nodemailer.createTransport({
   service: 'Gmail',
@@ -192,8 +190,12 @@ app.post('/api/auth/send-otp', async (req, res) => {
 app.post('/api/auth/verify-otp', async (req, res) => {
   const { email, otp, firstName, lastName, enrollment, whatsappNumber, institute, department, password } = req.body;
 
+  // Check all required fields
   if (!email || !otp) {
     return res.status(400).json({ error: 'Email and OTP are required' });
+  }
+  if (!firstName || !lastName || !enrollment || !whatsappNumber || !institute || !department || !password) {
+    return res.status(400).json({ error: 'All fields are required' });
   }
 
   try {
@@ -207,9 +209,12 @@ app.post('/api/auth/verify-otp', async (req, res) => {
       return res.status(400).json({ error: 'OTP has expired' });
     }
 
+    // Delete temporary user once verified
     await TempUser.deleteOne({ email });
 
+    // Generate a unique ID based on institute and department
     const uniqueID = await generateUniqueID(institute, department);
+
     const newUser = new User({
       uniqueID,
       firstName,
@@ -222,6 +227,7 @@ app.post('/api/auth/verify-otp', async (req, res) => {
       password,
     });
 
+    // Save the new user to the database
     await newUser.save();
 
     res.status(200).json({ message: 'OTP verified and user registered successfully.', success: true });
@@ -230,6 +236,7 @@ app.post('/api/auth/verify-otp', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
+
 
 app.post('/api/auth/forgot-password', async (req, res) => {
   const { email } = req.body;
@@ -269,7 +276,6 @@ app.post('/api/auth/forgot-password', async (req, res) => {
   }
 });
 
-
 app.post('/api/auth/reset-password', async (req, res) => {
   const { token, newPassword } = req.body;
 
@@ -300,7 +306,6 @@ app.post('/api/auth/reset-password', async (req, res) => {
   }
 });
 
-
 app.post('/api/auth/register', async (req, res) => {
   const { firstName, lastName, enrollment, email, whatsappNumber, institute, department, password } = req.body;
 
@@ -316,6 +321,7 @@ app.post('/api/auth/register', async (req, res) => {
     }
 
     const uniqueID = await generateUniqueID(institute, department);
+
     const newUser = new User({
       uniqueID,
       firstName,
@@ -326,10 +332,10 @@ app.post('/api/auth/register', async (req, res) => {
       institute,
       department,
       password,
-      location: tempUser.location,  
     });
 
     await newUser.save();
+
     res.status(201).json({ message: 'User registered successfully. You can now log in.', user: newUser });
   } catch (error) {
     console.error(error);
@@ -375,16 +381,13 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-
 app.post('/api/auth/logout', (req, res) => {
   res.clearCookie('token'); 
 
   res.status(200).json({ message: 'Logged out successfully' });
 });
 
-
-
- app.get('/api/announcements', (req, res) => {
+app.get('/api/announcements', (req, res) => {
   res.json(announcements);
 });
 
@@ -394,8 +397,6 @@ app.post('/api/announcements', (req, res) => {
   announcements.push(newAnnouncement);
   res.status(201).json(newAnnouncement);
 });
-
-
 
 app.get('/', (req, res) => {
   res.send('Welcome To PUAISO API');
