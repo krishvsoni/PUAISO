@@ -33,7 +33,7 @@ const AnnouncementCard = () => {
   }
 
   return (
-    <div style={{ maxHeight: '600px', overflowY: 'scroll', backgroundColor: 'transparent' }}>
+    <div style={{ maxHeight: '600px', overflowY: 'scroll', backgroundColor: 'transparent', scrollbarWidth: "thin" /* For Firefox */, scrollbarColor: "#4b7bec transparent" /* For Firefox */, }}>
       <div className="announcement-container">
         {announcementData.slice(0, 3).map((value, index) => (
           <div

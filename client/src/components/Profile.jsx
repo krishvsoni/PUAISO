@@ -54,15 +54,15 @@ const Profile = ({ closePopup }) => {
           <img
             src="/profilephoto.png"
             alt="User Avatar"
-            className="w-32 h-32 rounded-full mb-4"
+            className="w-32 h-32 rounded-full mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110"
           />
-          <h2 className="text-2xl font-bold text-gray-800">
+          <h2 className="text-2xl font-bold text-gray-800 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             {userData ? `${userData.firstName} ${userData.lastName}` : "Loading..."}
           </h2>
-          <button className=" text-gray font-6xl font-semibold py-2 px-6 rounded-full mt-4">
+          <button className=" text-gray font-6xl font-semibold py-2 px-6 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Member
           </button>
-          <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4" onClick={handleLogout}>
+          <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" onClick={handleLogout}>
             LOGOUT
           </button>
         </div>
@@ -74,7 +74,7 @@ const Profile = ({ closePopup }) => {
             <p className="text-red-500">{error}</p>
           ) : (
             <>
-              <div className="mb-4">
+              <div className="mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <h3 className="text-gray-800 font-semibold">Program</h3>
                 <input
                   type="text"
@@ -84,7 +84,7 @@ const Profile = ({ closePopup }) => {
                   readOnly
                 />
               </div>
-              <div className="mb-4">
+              <div className="mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <h3 className="text-gray-800 font-semibold">Course</h3>
                 <input
                   type="text"
@@ -94,7 +94,7 @@ const Profile = ({ closePopup }) => {
                   readOnly
                 />
               </div>
-              <div className="mb-4">
+              <div className="mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <h3 className="text-gray-800 font-semibold">Enrollment</h3>
                 <input
                   type="text"

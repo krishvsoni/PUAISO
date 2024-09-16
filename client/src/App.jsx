@@ -8,12 +8,14 @@ import Dashboard from './Screens/Dashboard';
 import History from './Screens/History';
 import Events from './Screens/Events';
 import ForgotPassword from './components/ForgotPassword';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
 
   return (
     <>
       <Router>
+        <ScrollToTop/>
         <div>
           <Routes>
             <Route path="/login" element={<Login />} /> 
