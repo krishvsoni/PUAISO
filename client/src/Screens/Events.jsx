@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation } from 'react-router-dom';
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
@@ -48,6 +49,17 @@ const Events = () => {
       window.removeEventListener("scroll", toggleVisibility);
     };
   }, []);
+
+  const location = useLocation();
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [location]);
 
   const EvesectionRef = useRef(null);
   const EvecarsectionRef = useRef(null);
@@ -194,7 +206,7 @@ const Events = () => {
 
           <div className="relative w-full bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg" style={{
               scrollbarWidth: "thin" /* For Firefox */,
-              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+              scrollbarColor: "#ffffff transparent" /* For Firefox */,
             }}>
             {/* Sticky Button Container */}
             <div className="flex lg:mt-[-40px] mt-2 text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
@@ -268,7 +280,7 @@ const Events = () => {
           /> */}
           <div className="relative w-full bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg lg:mt-0 mt-4 lg:pt-16 pt-4" style={{
               scrollbarWidth: "thin" /* For Firefox */,
-              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+              scrollbarColor: "#ffffff transparent" /* For Firefox */,
             }}>
             {/* Sticky Button Container */}  
             <div className="  flex lg:mt-[-40px] lg:mb-0 mb-[-30px] text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
@@ -340,7 +352,7 @@ const Events = () => {
           /> */}
           <div className="relative w-full bg-gradient-to-r from-pink-200 to-blue-200 lg:p-12 rounded-[40px] shadow-lg lg:pt-16 pt-4" style={{
               scrollbarWidth: "thin" /* For Firefox */,
-              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+              scrollbarColor: "#ffffff transparent" /* For Firefox */,
             }}>
             {/* Sticky Button Container */}
             <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
