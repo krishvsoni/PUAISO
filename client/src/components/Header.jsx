@@ -1,4 +1,4 @@
-import  { useState } from "react";
+import  { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const Header = () => {
@@ -8,8 +8,34 @@ const Header = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  const headerRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("slide-in-top");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const headerElement = headerRef.current;
+    if (headerElement) {
+      observer.observe(headerElement);
+    }
+
+    return () => {
+      if (headerElement) {
+        observer.unobserve(headerElement);
+      }
+    };
+  }, []);
+
   return (
-    <header className="container mx-auto py-3 lg:py-6 xl:py-2 backdrop-blur-lg shadow-lg rounded-[30px] z-10 xl:px-2 px-3">
+    <header ref={headerRef} className="header-section container mx-auto py-3 lg:py-6 xl:py-2 backdrop-blur-lg shadow-lg rounded-[30px] z-10 xl:px-2 px-3">
       <div className="flex justify-between items-center">
         <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
           <div className="flex items-center gap-2">
@@ -19,19 +45,19 @@ const Header = () => {
               className="h-10 lg:h-12 xl:h-14"
             />
             <Link to="/">
-              <p className="text-[#3E3F4E] text-[36px] font-extrabold roboto-flex lg:text-xl xl:text-2xl">
+              <p className="text-[#3E3F4E] text-[23px] font-extrabold roboto-flex lg:text-xl xl:text-2xl relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 PUAISO
               </p>
             </Link>
           </div>
           <nav className="lg:flex hidden space-x-8 text-[#000000] opacity-[45%]  outfit font-bold text-[18px]">
-            <Link to="/events#event" className="hover:text-black">
+            <Link to="" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
               Event
             </Link>
-            <Link to="/events#workshop" className="hover:text-black">
+            <Link to="" className="hover:text-blackrelative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
               Workshop
             </Link>
-            <Link to="/events#seminar" className="hover:text-black">
+            <Link to="" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
               Seminar
             </Link>
           </nav>
@@ -47,15 +73,15 @@ const Header = () => {
             </button>
           </Link>
           {/* Mobile view with Hamburger Menu */}
-          <div className="lg:hidden flex items-center space-x-2">
+          <div className="lg:hidden flex items-center space-x-1">
             <Link to="/login">
-              <button className="bg-[#29292B] text-white px-6 py-1 rounded-full outfit">
+              <button className="bg-[#29292B] text-white px-4 py-1 rounded-full outfit">
                 Login
               </button>
             </Link>
             <button
               aria-label="Toggle navigation menu"
-              className="flex justify-center w-8 h-8 rounded-xl"
+              className="flex justify-center w-8 h-8 rounded-xl relative transition-transform duration-300 ease-in-out hover:scale-110"
               onClick={handleToggle}
             >
               <svg
@@ -63,7 +89,7 @@ const Header = () => {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="text-black"
+                className="text-[#3E3F4E]"
               >
                 <line x1="4" y1="8" x2="20" y2="8" />
                 <line x1="4" y1="12" x2="20" y2="12" />
@@ -78,18 +104,33 @@ const Header = () => {
       {isMenuOpen && (
         <div className="absolute right-3 top-[67px] backdrop-blur-[300px]  flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
-            <Link to="/event" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Event
             </Link>
-            <Link to="/workshop" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Workshop
             </Link>
-            <Link to="/seminar" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Seminar
             </Link>
           </nav>
         </div>
       )}
+      <style>
+        {`
+          .header-section {
+  opacity: 0;
+  transform: translateY(-50px); /* Slide in from the top */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Slide in and fade in */
+.header-section.slide-in-top {
+  opacity: 1;
+  transform: translateY(0); /* Move to its original position */
+}
+        `}
+      </style>
     </header>
   );
 };

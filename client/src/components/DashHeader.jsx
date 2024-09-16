@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -30,8 +30,34 @@ const DashHeader = ({
     setIsMenuOpen(prevState => !prevState);
   };
 
+  const headerRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("slide-in-top");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const headerElement = headerRef.current;
+    if (headerElement) {
+      observer.observe(headerElement);
+    }
+
+    return () => {
+      if (headerElement) {
+        observer.unobserve(headerElement);
+      }
+    };
+  }, []);
+
   return (
-    <header className="flex justify-between items-center py-2 px-4 lg:px-6 xl:px-8 backdrop-blur-lg shadow-lg rounded-[30px] z-10 relative">
+    <header ref={headerRef} className="header-section flex justify-between items-center py-2 px-4 lg:px-6 xl:px-8 backdrop-blur-lg shadow-lg rounded-[30px] z-10 relative">
       <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
         <div className="flex items-center gap-2">
           <img
@@ -40,62 +66,69 @@ const DashHeader = ({
             className="h-10 lg:h-12 xl:h-14"
           />
           <Link to="/dashboard">
-            <p className="text-[#3E3F4E] text-[36px] font-extrabold roboto-flex lg:text-xl xl:text-2xl">
+            <p className="text-[#3E3F4E] text-[23px] font-extrabold roboto-flex lg:text-xl xl:text-2xl relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
               PUAISO
             </p>
           </Link>
         </div>
         <nav className="lg:flex hidden space-x-8 font-bold text-[#87868A]">
-          <Link to="/events#event" className="hover:text-black">
+          <Link to="/events#event" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Event
           </Link>
-          <Link to="/events#workshop" className="hover:text-black">
+          <Link to="/events#workshop" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Workshop
           </Link>
-          <Link to="/events#seminar" className="hover:text-black">
+          <Link to="/events#seminar" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Seminar
           </Link>
         </nav>
       </div>
 
       {isAuthenticated && (
-        <div className="flex items-center space-x-6">
-          <div className="relative flex items-center">
+        <div className="flex items-center md:space-x-6 space-x-2">
+          <div className="relative flex items-center transition-transform duration-300 ease-in-out hover:scale-110">
             <a href="#" onClick={handleAnnouncementClick}>
               <img
                 src="/announce.png"
                 alt="announcement"
-                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
               />
               {showAnnouncementBadge && (
                 <span className="absolute top-0 right-0 w-3 h-3 bg-red-600 rounded-full"></span>
               )}
             </a>
           </div>
-          <div className="relative flex items-center">
+          <div className="relative flex items-center transition-transform duration-300 ease-in-out hover:scale-110">
             <a href="#" onClick={toggleNotificationPopup}>
               <img
                 src="/notify.png"
                 alt="notification"
-                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
               />
             </a>
           </div>
-          <div className="relative flex items-center">
+          <div className="relative flex items-center transition-transform duration-300 ease-in-out hover:scale-110">
             <a href="#" onClick={toggleProfilePopup}>
               <img
                 src="/profile.png"
                 alt="profile"
-                className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12 cursor-pointer"
+                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12 cursor-pointer"
               />
             </a>
           </div>
-          <button onClick={handleMenuToggle} className="lg:hidden p-2">
-            <img
-              src="/menu.png"
-              alt="menu"
-              className="w-8 h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
-            />
+          <button onClick={handleMenuToggle} aria-label="Toggle navigation menu relative inline-block transition-transform duration-300 ease-in-out hover:scale-110"
+              className="flex justify-center w-8 h-8 rounded-xl sm:hidden">
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="text-[#3E3F4E]"
+              >
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+              </svg>
           </button>
         </div>
       )}
@@ -103,18 +136,33 @@ const DashHeader = ({
       {isMenuOpen && (
         <div className="absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
-            <Link to="/events#event" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#event" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Event
             </Link>
-            <Link to="/events#workshop" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#workshop" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Workshop
             </Link>
-            <Link to="/events#seminar" className="outfit" style={{ color: "#29292B" }}>
+            <Link to="/events#seminar" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Seminar
             </Link>
           </nav>
         </div>
       )}
+      <style>
+        {`
+          .header-section {
+  opacity: 0;
+  transform: translateY(-50px); /* Slide in from the top */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Slide in and fade in */
+.header-section.slide-in-top {
+  opacity: 1;
+  transform: translateY(0); /* Move to its original position */
+}
+        `}
+      </style>
     </header>
   );
 };

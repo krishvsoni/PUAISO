@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { get, post } from '../../../utils/API'; // Ensure post is correctly imported
-import { toast, ToastContainer } from 'react-toastify'; // Import toast
-import 'react-toastify/dist/ReactToastify.css'; // Import toast CSS
 
 const WorkshopCard = () => {
   const [workshops, setWorkshops] = useState([]);
+  const [registrationMessage, setRegistrationMessage] = useState('');
   const [registering, setRegistering] = useState(false);
 
   // Fetch workshops on component mount
@@ -30,11 +29,9 @@ const WorkshopCard = () => {
   const handleRegister = async (eventId) => {
     const uniqueID = localStorage.getItem('uniqueID'); // Retrieve uniqueID from local storage
 
-    // If uniqueID is not found, show error toast
+    // If uniqueID is not found, prompt user to log in again
     if (!uniqueID) {
-      toast.error('User ID not found. Please log in again.', {
-        position: 'top-center',
-      });
+      setRegistrationMessage('User ID not found. Please log in again.');
       return;
     }
 
@@ -49,35 +46,22 @@ const WorkshopCard = () => {
 
       // Check if the registration was successful
       if (response.status === 200 && response.data.message) {
-        if (response.data.message.includes('already registered')) {
-          toast.warn('You are already registered for this workshop.', {
-            position: 'top-center',
-          });
-        } else {
-          toast.success('Registration successful!', {
-            position: 'top-center',
-          });
-        }
+        setRegistrationMessage(response.data.message);
       } else {
-        toast.error('Unexpected response. Please check backend response structure.', {
-          position: 'top-center',
-        });
+        setRegistrationMessage('Unexpected response. Please check backend response structure.');
       }
     } catch (err) {
-      console.error('Error registering for workshop:', err);
-      toast.error('Failed to register for the workshop. Please try again.', {
-        position: 'top-center',
-      });
+      console.error('Error registering for event:', err);
+      setRegistrationMessage('Failed to register for the event. Please try again.');
     } finally {
       setRegistering(false); // Reset registering state
     }
   };
 
   return (
-    <div className="flex lg:flex-nowrap space-x-6 lg:px-0 px-4 overflow-auto">
-      <ToastContainer /> {/* Toast container to display notifications */}
+    <div className="flex lg:flex-nowrap space-x-6 lg:px-0 px-4">
       {workshops.map((workshop, index) => (
-        <div key={index} className="bg-white rounded-[30px] shadow-lg p-6 min-w-[350px]">
+        <div key={index} className="bg-white rounded-[30px] shadow-lg p-6 min-w-[350px]  relative inline-block transition-transform duration-300 ease-in-out hover:scale-105">
           {/* Event Title and Date */}
           <div className="flex justify-between items-start">
             <h3 className="text-[24px] lg:text-[28px] outfit">{workshop.eventTitle}</h3>
@@ -97,8 +81,8 @@ const WorkshopCard = () => {
           <div className="relative mt-6">
             <img
               src={workshop.eventCoverImage || '/default-image.png'}
-              alt="Workshop"
-              className="rounded-[20px] w-full h-auto object-cover" // Maintain aspect ratio
+              alt="Event"
+              className="rounded-[20px] w-full h-[200px] object-cover"
             />
             {workshop.isRegisterButtonVisible && (
               <button
@@ -114,6 +98,7 @@ const WorkshopCard = () => {
           </div>
         </div>
       ))}
+      {registrationMessage && <p className="text-center mt-4">{registrationMessage}</p>}
     </div>
   );
 };

@@ -62,7 +62,7 @@ const SeminarCard = () => {
       {seminars.map((seminar, index) => (
         <div
           key={index}
-          className="bg-white rounded-[30px] shadow-lg p-6 relative min-w-[350px] w-full sm:w-[48%] lg:w-[30%] flex-grow"
+          className="bg-white rounded-[30px] shadow-lg p-6 relative min-w-[350px] w-full sm:w-[48%] lg:w-[30%] flex-grow  relative inline-block transition-transform duration-300 ease-in-out hover:scale-105"
         >
           <div className="flex justify-between items-start">
             <h3 className="text-[24px] lg:text-[28px] outfit">{seminar.eventTitle}</h3>
@@ -81,7 +81,7 @@ const SeminarCard = () => {
             <img
               src={seminar.eventCoverImage || '/default-image.png'}
               alt="Event"
-              className="rounded-[20px] w-full h-auto object-cover"
+              className="rounded-[20px] w-full h-[200px] object-cover"
             />
             {seminar.isRegisterButtonVisible && (
               <button
