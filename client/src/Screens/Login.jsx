@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { post } from "../utils/API";
 
 const Login = () => {
@@ -8,11 +8,18 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate(); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError("");
+
+    if (!email || !password) {
+      setError("Please fill in both email and password.");
+      setLoading(false);
+      return;
+    }
 
     try {
       // Assuming the response contains token and uniqueID
@@ -24,11 +31,29 @@ const Login = () => {
       localStorage.setItem("uniqueID", uniqueID);
 
       // Redirect to the dashboard after login
-      window.location.href = "/dashboard";
+      navigate("/dashboard");
     } catch (err) {
       setError("Invalid email or password. Please try again.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleForgetPass = async (e) => {
+    e.preventDefault();
+    if (!email) {
+      alert("Please enter your email to reset your password.");
+      return;
+    }
+
+    try {
+      const response = await post("/api/auth/forgot-password", { email });
+      console.log(response.data);
+      alert("Password reset link has been sent to your registered email.");
+      navigate('/forgot-password');
+    } catch (error) {
+      console.error("Error sending password reset link:", error);
+      alert("Failed to send password reset link. Please try again.");
     }
   };
 
@@ -82,9 +107,9 @@ const Login = () => {
                 />
               </div>
               <div className="text-right">
-                <a href="#" className="text-sm hover:text-blue-800 underline opacity-45 inter" style={{ color: "#29292B" }}>
+                <p onClick={handleForgetPass} className="text-sm hover:text-blue hover:cursor-pointer opacity-45 inter" style={{ color: "#29292B" }}>
                   Forget Password
-                </a>
+                </p>
               </div>
             </div>
             <button
