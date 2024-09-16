@@ -16,6 +16,11 @@ docker build -t puaiso-server .
 docker run -p 3000:3000 --env-file .env puaiso-server
 ```
 
+- run with docker-compose build
+```bash
+docker-compose build
+docker-compose up
+```
 ### Port Fix
 
 ```bash

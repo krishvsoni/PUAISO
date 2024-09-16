@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { get, post } from '../../../utils/API';
+import { toast, ToastContainer } from 'react-toastify'; // Import toast
+import 'react-toastify/dist/ReactToastify.css'; // Import toast CSS
 
 const EventsCard = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [registrationMessage, setRegistrationMessage] = useState('');
   const [registering, setRegistering] = useState(false);
 
   // Fetch events on component mount
@@ -29,9 +30,11 @@ const EventsCard = () => {
   const handleRegister = async (eventId) => {
     const uniqueID = localStorage.getItem('uniqueID'); // Retrieve uniqueID from local storage
 
-    // If uniqueID is not found, prompt user to log in again
+    // If uniqueID is not found, show error toast
     if (!uniqueID) {
-      setRegistrationMessage('User ID not found. Please log in again.');
+      toast.error('User ID not found. Please log in again.', {
+        position: 'top-center',
+      });
       return;
     }
 
@@ -40,19 +43,31 @@ const EventsCard = () => {
     try {
       // Construct the endpoint using the eventId
       const endpoint = `/api/events/register/${eventId}`;
-      
+
       // Send the registration request to the server
       const response = await post(endpoint, { uniqueID }); // Ensure correct data structure
 
       // Check if the registration was successful
       if (response.status === 200 && response.data.message) {
-        setRegistrationMessage(response.data.message);
+        if (response.data.message.includes('already registered')) {
+          toast.warn('You are already registered for this event.', {
+            position: 'top-center',
+          });
+        } else {
+          toast.success('Registration successful!', {
+            position: 'top-center',
+          });
+        }
       } else {
-        setRegistrationMessage('Unexpected response. Please check backend response structure.');
+        toast.error('Unexpected response. Please check backend response structure.', {
+          position: 'top-center',
+        });
       }
     } catch (err) {
       console.error('Error registering for event:', err);
-      setRegistrationMessage('Failed to register for the event. Please try again.');
+      toast.error('Failed to register for the event. Please try again.', {
+        position: 'top-center',
+      });
     } finally {
       setRegistering(false); // Reset registering state
     }
@@ -68,7 +83,8 @@ const EventsCard = () => {
   }
 
   return (
-    <div className="flex lg:flex-nowrap space-x-6 lg:px-0 px-4">
+    <div className="flex lg:flex-nowrap space-x-6 lg:px-0 px-4 overflow-auto">
+      <ToastContainer /> {/* Toast container to display notifications */}
       {events.map((event) => (
         <div
           key={event.eventId} // Ensure eventId is used correctly
@@ -84,13 +100,13 @@ const EventsCard = () => {
             {event.eventDescription}
           </p>
           <p className="mt-2 text-sm text-[#29292B] font-bold">
-            Event ID: {event.eventId}
+            {event.eventId}
           </p>
           <div className="relative mt-6">
             <img
               src={event.eventCoverImage || '/default-image.png'}
               alt="Event"
-              className="rounded-[20px] w-full h-auto object-cover"
+              className="rounded-[20px] w-full h-[200px] object-cover" // Fixed height and maintain aspect ratio
             />
             {event.isRegisterButtonVisible && (
               <button
@@ -104,7 +120,6 @@ const EventsCard = () => {
           </div>
         </div>
       ))}
-      {registrationMessage && <p className="text-center mt-4">{registrationMessage}</p>}
     </div>
   );
 };
