@@ -9,6 +9,19 @@ const Login = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   
+  //to handle enter when pressed sholud go to next field
+  const passwordRef = useRef(null); // Reference for the password input
+  const handleEmailKeyDown = (e) => {
+    if (e.key === "Enter") {
+      passwordRef.current.focus(); // Move focus to password field when Enter is pressed
+    }
+  };
+
+  const handlePasswordKeyDown = (e) => {
+    if (e.key === "Enter") {
+      handleSubmit(e); // Trigger form submission when Enter is pressed in password field
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -121,6 +134,7 @@ const Login = () => {
                   placeholder="Username@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onKeyDown={handleEmailKeyDown} // Listen for Enter key on email input
                 />
               </div>
               <div>
@@ -134,6 +148,8 @@ const Login = () => {
                   placeholder="********"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  onKeyDown={handlePasswordKeyDown} // Listen for Enter key on password input
+                  ref={passwordRef} // Assign ref to password input
                 />
               </div>
               <div className="text-right">
