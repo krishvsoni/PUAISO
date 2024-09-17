@@ -71,7 +71,7 @@ const DashHeader = ({
             </p>
           </Link>
         </div>
-        <nav className="lg:flex hidden space-x-8 font-bold text-[#87868A]">
+        <nav className="md:flex hidden space-x-8 font-bold text-[#87868A]">
           <Link to="/events#event" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Event
           </Link>

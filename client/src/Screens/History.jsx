@@ -154,7 +154,7 @@ const History = () => {
             className="relative bg-gradient-to-r from-purple-400 to-blue-200 p-6 rounded-[40px] shadow-xl z-4 max-h-[600px] overflow-y-auto"
             style={{
               scrollbarWidth: "thin" /* For Firefox */,
-              scrollbarColor: "#4b7bec transparent" /* For Firefox */,
+              scrollbarColor: "#ffffff transparent" /* For Firefox */,
             }}
           >
             <style>{`
