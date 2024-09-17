@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from "react";
+import { get } from '../../../utils/API';
 
 const NotificationCard = () => {
   const [notificationData, setNotificationData] = useState([]);
@@ -19,8 +19,8 @@ const NotificationCard = () => {
       }
 
       try {
-        // Fetch notifications by uniqueID
-        const response = await axios.get(`/api/user/notifications/${uniqueID}`, {
+        // Use the 'get' function to make the API request
+        const response = await get(`/api/user/notifications/${uniqueID}`, {
           headers: {
             'Cache-Control': 'no-cache',
             'Pragma': 'no-cache',
@@ -34,6 +34,7 @@ const NotificationCard = () => {
 
           // Format the data to fit the notification card
           const eventNotifications = registeredEvents.map((event) => ({
+            id: event.id, // Add a unique identifier
             imgsrc: "/notifyphoto.png",
             title: `You registered for ${event.eventId.eventTitle}`,
             desc: `Event Date: ${new Date(event.eventDate).toLocaleDateString()} at ${event.eventId.eventTime}`,
@@ -55,33 +56,45 @@ const NotificationCard = () => {
   }, [uniqueID]);
 
   if (loading) {
-    return <p>Loading...</p>;
+    return <p className="text-center">Loading...</p>;
   }
 
   return (
-    <div>
-      {error && <p className="text-red-500">{error}</p>}
+    <div 
+      style={{ 
+        maxHeight: '600px', 
+        overflowY: 'scroll', 
+        backgroundColor: 'transparent', 
+        scrollbarWidth: "thin", /* For Firefox */ 
+        scrollbarColor: "#4b7bec transparent" /* For Firefox */
+      }}
+      className="p-4"
+    >
+      {error && <p className="text-red-500 text-center">{error}</p>}
       {notificationData.length === 0 ? (
-        <p>No notifications yet.</p>
+        <p className="text-center">No notifications yet.</p>
       ) : (
-        notificationData.map((value, index) => (
-          <div className="flex" key={index}>
-            <img
-              src={value.imgsrc}
-              alt="Notification Avatar"
-              className="w-20 h-20 rounded-full mr-4"
-            />
-            <div className="flex-grow">
-              <h3 className="text-[#3E3F4E] outfit">{value.title}</h3>
-              <input
-                type="text"
-                className="border border-gray-300 rounded-[15px] p-3 text-[#D9D9D9] inter shadow-lg w-full mt-2 lg:w-[520px]"
-                value={value.desc}
-                readOnly
-              />
+        <div className="space-y-4">
+          {notificationData.map((value) => (
+            <div 
+              className="flex items-start p-3 border border-gray-200 bg-white bg-opacity-70 rounded-lg shadow-sm relative" 
+              key={value.id}
+              style={{
+                marginBottom: '20px',
+                backgroundColor: 'white',
+                padding: '15px',
+                border: '1px solid rgba(0, 0, 0, 0.1)',
+                borderRadius: '8px',
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)', // Add a shadow for better visual separation
+              }}
+            >
+              <div className="flex-grow">
+                <h3 className="text-sm font-semibold text-gray-800">{value.title}</h3>
+                <p className="text-gray-600 mt-1 text-xs">{value.desc}</p>
+              </div>
             </div>
-          </div>
-        ))
+          ))}
+        </div>
       )}
     </div>
   );

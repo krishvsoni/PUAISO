@@ -204,7 +204,7 @@ const Home = () => {
               to exploring and advancing artificial intelligence. Our platform
               fosters collaboration, learning, and innovation, bringing together
               individuals from all levels of expertise. Join us to connect,
-              share ideas, and be at the forefront of AI's future.
+              share ideas, and be at the forefront of AI future.
             </p>
             <Link to="signup">
               <button className="relative flex items-center bg-black text-white py-2 px-6 rounded-full mt-5 w-full md:w-[328px] h-[69px] transition-transform duration-300 ease-in-out hover:scale-110">
@@ -267,8 +267,8 @@ const Home = () => {
                 />
               </div>
               <div>
-                <p className="outfit text-[15px] lg:text-[22.4px]">Vision</p>
-                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">
+                <p className="outfit text-[30px] lg:text-[50px]">Vision</p>
+                <p className="outfit text-[#858585] text-[12px] lg:text-[16px] lg:leading-[20px] lg:tracking-[-1.6%] block lg:hidden">
                   We envision a future where artificial <br />
                   intelligence serves as a powerful tool to <br />
                   enhance human potential, foster creativity, <br />
@@ -278,16 +278,17 @@ const Home = () => {
                   empowering individuals and organizations <br />
                   to harness its full potential for the betterment of society.
                 </p>
-                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">
+                <p className="outfit text-[#858585] text-[12px] lg:text-[16px] lg:leading-[20px] lg:tracking-[-1.6%] hidden lg:block">
                   We envision a future where artificial intelligence <br />
-                  serves as a powerful tool to enhance human potential, foster
-                  creativity, and drive meaningful innovation.
-                  <br /> Our community is committed to making AI accessible,
-                  <br /> ethical, and impactful, empowering individuals and
-                  organizations to harness its full potential for
-                  <br /> the betterment of society.
+                  serves as a powerful tool to enhance human potential, foster creativity, <br />
+                  and drive meaningful innovation. <br />
+                  Our community is committed to making AI accessible, <br />
+                  ethical, and impactful, empowering individuals and <br />
+                  organizations to harness its full potential for <br />
+                  the betterment of society.
                 </p>
               </div>
+
             </div>
           </div>
 

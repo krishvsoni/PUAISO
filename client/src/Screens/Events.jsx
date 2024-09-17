@@ -210,17 +210,7 @@ const Events = () => {
             }}>
             {/* Sticky Button Container */}
             <div className="flex lg:mt-[-40px] mt-2 text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
-              <div className="mt-3">
-                <button className="px-4 py-2 rounded-full bg-transparent">
-                  Ongoing
-                </button>
-                <button className="px-4 py-2 rounded-full bg-transparent">
-                  Past
-                </button>
-                <button className="px-4 py-2 rounded-full bg-transparent">
-                  Upcoming
-                </button>
-              </div>
+
             </div>
             <style>{`
               .relative::-webkit-scrollbar {
@@ -282,18 +272,7 @@ const Events = () => {
               scrollbarWidth: "thin" /* For Firefox */,
               scrollbarColor: "#ffffff transparent" /* For Firefox */,
             }}>
-            {/* Sticky Button Container */}  
-            <div className="  flex lg:mt-[-40px] lg:mb-0 mb-[-30px] text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
-              <button className="px-4 py-2 rounded-full bg-transparent">
-                Ongoing
-              </button>
-              <button className="px-4 py-2 rounded-full bg-transparent">
-                Past
-              </button>
-              <button className="px-4 py-2 rounded-full bg-transparent">
-                Upcoming
-              </button>
-            </div>
+
             {/* ------------------------------------------Event Card --------------------------------------------*/}
             <style>{`
               .relative::-webkit-scrollbar {
@@ -354,18 +333,7 @@ const Events = () => {
               scrollbarWidth: "thin" /* For Firefox */,
               scrollbarColor: "#ffffff transparent" /* For Firefox */,
             }}>
-            {/* Sticky Button Container */}
-            <div className="  flex lg:mt-[-40px]  text-xl space-x-2 lg:space-x-10 justify-center lg:justify-end text-[#3E3F4E] outfit">
-              <button className="px-4 py-2 rounded-full bg-transparent">
-                Ongoing
-              </button>
-              <button className="px-4 py-2 rounded-full bg-transparent">
-                Past
-              </button>
-              <button className="px-4 py-2 rounded-full bg-transparent">
-                Upcoming
-              </button>
-            </div>
+
             {/* ------------------------------------------Event Card --------------------------------------------*/}
             <style>{`
               .relative::-webkit-scrollbar {

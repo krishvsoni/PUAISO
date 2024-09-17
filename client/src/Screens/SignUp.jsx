@@ -16,7 +16,9 @@ const SignUp = () => {
   const [enrollment, setEnrollment] = useState("");
   const [institute, setInstitute] = useState("");
   const [department, setDepartment] = useState("");
+  // eslint-disable-next-line no-unused-vars
   const [instituteSearch, setInstituteSearch] = useState("");
+  // eslint-disable-next-line no-unused-vars
   const [departmentSearch, setDepartmentSearch] = useState("");
 
   const handleSubmit = async (e) => {

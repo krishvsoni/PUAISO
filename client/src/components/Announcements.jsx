@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from 'prop-types';
 import AnnouncementCard from "./Cards/AnnouncementCard/AnnouncementCard";
 
 const Announcements = ({ closePopup }) => {
@@ -16,6 +16,10 @@ const Announcements = ({ closePopup }) => {
       </div>
     </div>
   );
+};
+
+Announcements.propTypes = {
+  closePopup: PropTypes.func.isRequired,
 };
 
 export default Announcements;
