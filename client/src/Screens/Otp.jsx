@@ -59,7 +59,7 @@ const Otp = () => {
       if (response.data.message) {
         setSuccess(true);
         setError(null);
-        alert(response.data.message);
+        alert(response.data.message); 
       } else {
         setError("Failed to resend OTP. Please try again.");
       }
