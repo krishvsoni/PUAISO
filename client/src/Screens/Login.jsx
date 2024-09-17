@@ -74,7 +74,7 @@ const Login = () => {
         <div className="absolute lg:top-[-80px] top-9 left-9 space-x-2 flex items-center text-gray-800">
           <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
           <Link to="/">
-            <p className="text-3xl roboto-flex font-extrabold relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#3E3F4E" }}>
+            <p className="text-3xl roboto-flex font-extrabold relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "&apos;#3E3F4E&apos;" }}>
               PUAISO
             </p>
           </Link>
@@ -162,7 +162,7 @@ const Login = () => {
             </h1>
             <div className="w-full md:w-[600px]">
               <p className="mt-4 text-lg md:text-[17px] text-start outfit" style={{ color: "#858585" }}>
-              Welcome to our AI Community, a hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI's future.
+              Welcome to our AI Community, a hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI future.
               </p>
             </div>
           </div>

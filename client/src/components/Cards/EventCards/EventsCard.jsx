@@ -106,11 +106,7 @@ const EventsCard = () => {
             <img
               src={event.eventCoverImage || '/default-image.png'}
               alt="Event"
-<<<<<<< HEAD
-              className="rounded-[20px] w-full h-[200px] object-cover" // Fixed height and maintain aspect ratio
-=======
               className="rounded-[20px] w-full h-[200px] object-cover"
->>>>>>> 03cd9c2f13ca03bfe10d67246b8157fdaf1e4c15
             />
             {event.isRegisterButtonVisible && (
               <button
