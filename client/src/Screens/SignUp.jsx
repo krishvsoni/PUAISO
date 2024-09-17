@@ -16,7 +16,9 @@ const SignUp = () => {
   const [enrollment, setEnrollment] = useState("");
   const [institute, setInstitute] = useState("");
   const [department, setDepartment] = useState("");
+  // eslint-disable-next-line no-unused-vars
   const [instituteSearch, setInstituteSearch] = useState("");
+  // eslint-disable-next-line no-unused-vars
   const [departmentSearch, setDepartmentSearch] = useState("");
 
   const handleSubmit = async (e) => {
@@ -267,7 +269,7 @@ const SignUp = () => {
               </div>
               <button
                 type="submit"
-                className="w-full mt-4 px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-4 py-2 text-white bg-black rounded-full focus:outline-none hover:bg-gray-800 inter mt-5  font-semibold"
                 disabled={isLoading}
               >
                 {isLoading ? "Sending OTP..." : "Sign Up"}

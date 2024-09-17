@@ -2,7 +2,7 @@ version: '3'
 
 services:
   nodeapp:
-    image: krishsoni/puaiso-server:latest
+    image: krishsoni/puaiso-server:push
     ports:
       - "3000:3000"
     networks:

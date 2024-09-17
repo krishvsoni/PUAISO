@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from "react";
+import PropTypes from 'prop-types';
 import NotificationCard from "./Cards/NotificationCards/NotificationCard";
 
 const Notification = ({ closePopup }) => {
@@ -11,14 +11,23 @@ const Notification = ({ closePopup }) => {
       ></div>
 
       {/* Notification Popup Content */}
-      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-full md:w-[700px] lg:w-[800px] xl:w-[700px] sm:w-[300px] sm:h-[400px] block lg:p-8 p-2 border-2 border-white xl:right-[-240px] xl:top-[-60px] top-[-170px]">
-        <div className="flex flex-col justify-around h-full">
-          {/* Notification Item 1 */}
-          <NotificationCard />
-        </div>
+      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[400px] top-[-50px] md:w-[500px] p-4 lg:w-[600px] lg:top-[-20px] border-2 border-white">
+        {/* Close Button */}
+        <button
+          className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
+          onClick={closePopup}
+        >
+          &times;
+        </button>
+        <NotificationCard />
       </div>
     </div>
   );
+};
+
+// Define prop types for the Notification component
+Notification.propTypes = {
+  closePopup: PropTypes.func.isRequired, // Validation for closePopup prop
 };
 
 export default Notification;

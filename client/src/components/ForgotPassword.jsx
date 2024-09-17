@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react';
 import { Link } from "react-router-dom";
 
 function ForgotPassword() {
@@ -8,8 +8,7 @@ function ForgotPassword() {
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Email:", email);
-        console.log("Password:", Newpassword);
-
+        console.log("Password:", newPassword);  // Corrected variable name
     };
 
     return (
@@ -44,7 +43,7 @@ function ForgotPassword() {
                     </div>
 
                     <form
-                        // onSubmit={handleSubmit}
+                        onSubmit={handleSubmit}  // Uncomment the submit handler
                         className="mt-8 items-center space-y-5"
                     >
                         <div className="flex flex-col">
@@ -68,13 +67,13 @@ function ForgotPassword() {
                             <label
                                 className="block mb-2 text-lg inter font-bold"
                                 style={{ color: "#3E3F4E" }}
-                                htmlFor="email"
+                                htmlFor="newPassword"  // Correct the htmlFor attribute
                             >
                                 New Password
                             </label>
                             <input
                                 className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                                type="newPassword"
+                                type="password"  // Correct the input type
                                 id="newPassword"
                                 placeholder="********"
                                 value={newPassword}
@@ -92,7 +91,7 @@ function ForgotPassword() {
                 </div>
             </div>
         </>
-    )
+    );
 }
 
-export default ForgotPassword
+export default ForgotPassword;

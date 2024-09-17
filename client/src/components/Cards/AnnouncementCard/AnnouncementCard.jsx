@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import { useState, useEffect } from "react";
+import { get } from "../../../utils/API";
 
 const AnnouncementCard = () => {
   const [announcementData, setAnnouncementData] = useState([]);
@@ -7,7 +7,7 @@ const AnnouncementCard = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    axios.get("http://localhost:3000/api/announcements")
+    get("/api/announcements")
       .then((response) => {
         if (Array.isArray(response.data)) {
           setAnnouncementData(response.data);
@@ -33,7 +33,16 @@ const AnnouncementCard = () => {
   }
 
   return (
-    <div style={{ maxHeight: '600px', overflowY: 'scroll', backgroundColor: 'transparent', scrollbarWidth: "thin" /* For Firefox */, scrollbarColor: "#4b7bec transparent" /* For Firefox */, }}>
+    <div 
+      style={{ 
+        maxHeight: '600px', 
+        overflowY: 'scroll', 
+        backgroundColor: 'transparent', 
+        scrollbarWidth: "thin", /* For Firefox */ 
+        scrollbarColor: "#4b7bec transparent" /* For Firefox */
+      }}
+      className="p-4"
+    >
       <div className="announcement-container">
         {announcementData.slice(0, 3).map((value, index) => (
           <div
@@ -41,19 +50,20 @@ const AnnouncementCard = () => {
             key={index}
             style={{
               marginBottom: '20px',
-              backgroundColor: 'transparent',
-              padding: '10px',
+              backgroundColor: 'white',
+              padding: '15px',
               border: '1px solid rgba(0, 0, 0, 0.1)',
               borderRadius: '8px',
+              boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)', // Add a shadow for better visual separation
             }}
           >
-            <h2 className="text-lg font-bold inter text-[#3E3F4E] mb-4">
+            <h2 className="text-lg font-bold text-[#3E3F4E] mb-4">
               {value.eventTitle}
             </h2>
-            <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+            <p className="text-[#000005] text-opacity-60 font-semibold text-md mb-4">
               {value.eventDescription}
             </p>
-            <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+            <p className="text-[#000005] text-opacity-60 font-semibold text-md mb-4">
               Date: {new Date(value.eventDate).toLocaleDateString()}
             </p>
             <div className="border-t border-black border-opacity-60 mt-4"></div>
@@ -68,19 +78,20 @@ const AnnouncementCard = () => {
               key={index}
               style={{
                 marginBottom: '20px',
-                backgroundColor: 'transparent',
-                padding: '10px',
+                backgroundColor: 'white',
+                padding: '15px',
                 border: '1px solid rgba(0, 0, 0, 0.1)',
                 borderRadius: '8px',
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)', // Add a shadow for better visual separation
               }}
             >
-              <h2 className="text-lg font-bold inter text-[#3E3F4E] mb-4">
+              <h2 className="text-lg font-bold text-[#3E3F4E] mb-4">
                 {value.eventTitle}
               </h2>
-              <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+              <p className="text-[#000005] text-opacity-60 font-semibold text-md mb-4">
                 {value.eventDescription}
               </p>
-              <p className="text-[#000005] text-opacity-60 outfit font-semibold text-md mb-4">
+              <p className="text-[#000005] text-opacity-60 font-semibold text-md mb-4">
                 Date: {new Date(value.eventDate).toLocaleDateString()}
               </p>
               <div className="border-t border-black border-opacity-60 mt-4"></div>

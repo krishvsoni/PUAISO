@@ -8,7 +8,23 @@ const Profile = ({ closePopup }) => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [selectedAvatar, setSelectedAvatar] = useState(null);
   const navigate = useNavigate();
+
+  // Predefined avatars
+  const avatars = [
+    "/avtaar/ironman.png", 
+    "/avtaar/Marvel.png", 
+    "/avtaar/MsM.png", 
+    // "/avtaar/icon1.png",
+    // "/avtaar/icon2.png",
+    // "/avtaar/icon3.png",
+    // "/avtaar/icon4.png",
+    // "/avtaar/icon5.png",
+    // "/avtaar/icon6.png",
+    // "/avtaar/icon7.png",
+    // "/avtaar/icon8.png",
+  ]; 
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -17,13 +33,19 @@ const Profile = ({ closePopup }) => {
         setUserData(response.data);
       } catch (err) {
         console.error("Error details:", err.response || err.message || err);
-        setError(err.response?.data?.message || err.message || "Error fetching profile data");
+        setError(err.response?.data?.message || err.message || "Please Sign In to view your profile");
       } finally {
         setLoading(false);
       }
     };
 
     fetchUserData();
+
+    // Load avatar from localStorage
+    const savedAvatar = localStorage.getItem("selectedAvatar");
+    if (savedAvatar) {
+      setSelectedAvatar(savedAvatar);
+    }
   }, []);
 
   const handleLogout = async () => {
@@ -38,31 +60,33 @@ const Profile = ({ closePopup }) => {
     }
   };
 
+  const handleAvatarSelect = (avatar) => {
+    setSelectedAvatar(avatar);
+    localStorage.setItem("selectedAvatar", avatar);
+  };
+
   const getKeyByValue = (object, value) => {
     return value;
   };
 
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">
-      <div
-        className="absolute inset-0 bg-black bg-opacity-30"
-        onClick={closePopup}
-      ></div>
+      <div className="absolute inset-0 bg-black bg-opacity-30" onClick={closePopup}></div>
 
-      <div className="relative bg-white rounded-2xl shadow-lg w-full md:w-[700px] lg:w-[500px] xl:w-[600px] sm:w-[300px] lg:h-[400px] flex flex-wrap p-4 border-2 border-gray-200">
+      <div className="relative bg-white rounded-2xl shadow-lg w-full md:w-[900px] lg:w-[800px] xl:w-[1000px] lg:h-[600px] flex flex-wrap p-8 border-2 border-gray-200">
         <div className="flex flex-col items-center justify-center w-full md:w-1/2 xl:w-1/2 p-4">
           <img
-            src="/profilephoto.png"
+            src={selectedAvatar || "/profilephoto.png"} // Display selected avatar or default
             alt="User Avatar"
-            className="w-32 h-32 rounded-full mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110"
+            className="w-48 h-48 rounded-full mb-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110"
           />
-          <h2 className="text-2xl font-bold text-gray-800 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
+          <h2 className="text-3xl font-bold text-gray-800 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             {userData ? `${userData.firstName} ${userData.lastName}` : "Loading..."}
           </h2>
-          <button className=" text-gray font-6xl font-semibold py-2 px-6 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
+          <button className="text-gray-800 font-2xl font-semibold py-3 px-8 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Member
           </button>
-          <button className="bg-gray-800 text-white py-2 px-6 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" onClick={handleLogout}>
+          <button className="bg-gray-800 text-white py-3 px-8 rounded-full mt-4 relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" onClick={handleLogout}>
             LOGOUT
           </button>
         </div>
@@ -104,9 +128,22 @@ const Profile = ({ closePopup }) => {
                   readOnly
                 />
               </div>
-              {/* <button className="bg-gray-800 text-white font-semibold py-2 px-6 rounded-lg mt-8 w-full">
-                Change Password
-              </button> */}
+              
+              {/* Avatar Selection */}
+              <div className="mb-4">
+                <h3 className="text-gray-800 font-semibold mb-2">Choose Your Avatar</h3>
+                <div className="flex space-x-4">
+                  {avatars.map((avatar) => (
+                    <img
+                      key={avatar}
+                      src={avatar}
+                      alt="Avatar"
+                      className={`w-16 h-16 rounded-full cursor-pointer ${selectedAvatar === avatar ? 'border-4 border-blue-500' : ''}`}
+                      onClick={() => handleAvatarSelect(avatar)}
+                    />
+                  ))}
+                </div>
+              </div>
             </>
           )}
         </div>
