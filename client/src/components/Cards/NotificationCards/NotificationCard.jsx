@@ -34,10 +34,10 @@ const NotificationCard = () => {
 
           // Format the data to fit the notification card
           const eventNotifications = registeredEvents.map((event) => ({
-            id: event.id, // Add a unique identifier
+            id: event._id, // Unique identifier
             imgsrc: "/notifyphoto.png",
-            title: `You registered for ${event.eventId.eventTitle}`,
-            desc: `Event Date: ${new Date(event.eventDate).toLocaleDateString()} at ${event.eventId.eventTime}`,
+            title: `You registered for ${event.eventId?.eventTitle || event.eventTitle}`, // Fallback to eventTitle if eventId is null
+            desc: `Event Date: ${new Date(event.eventDate).toLocaleDateString()} at ${event.eventId?.eventTime || 'TBD'}`, // Fallback to 'TBD' if eventTime is not available
           }));
 
           setNotificationData(eventNotifications);
@@ -45,8 +45,14 @@ const NotificationCard = () => {
           setError("Unexpected response status: " + response.status);
         }
       } catch (error) {
-        console.error("Error fetching notifications", error.response || error.message || error);
-        setError("");
+        console.error("Error fetching notifications:", {
+          message: error.message,
+          response: error.response ? {
+            status: error.response.status,
+            data: error.response.data
+          } : "No response data"
+        });
+        setError("Error fetching notifications. Please try again.");
       } finally {
         setLoading(false);
       }
