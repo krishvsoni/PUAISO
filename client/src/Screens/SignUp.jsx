@@ -20,6 +20,21 @@ const SignUp = () => {
   const [instituteSearch, setInstituteSearch] = useState("");
   // eslint-disable-next-line no-unused-vars
   const [departmentSearch, setDepartmentSearch] = useState("");
+  
+  //to handle enter when pressed go to next field
+  const firstNameRef = useRef(null);
+  const lastNameRef = useRef(null);
+  const phoneNumberRef = useRef(null);
+  const enrollmentRef = useRef(null);
+  const instituteRef = useRef(null);
+  const departmentRef = useRef(null);
+  const passwordRef = useRef(null);
+  const handleKeyDown = (e, nextFieldRef) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      nextFieldRef.current.focus();
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -162,6 +177,7 @@ const SignUp = () => {
                     placeholder="Username@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    onKeyDown={(e) => handleKeyDown(e, firstNameRef)}
                   />
                 </div>
 
@@ -177,6 +193,8 @@ const SignUp = () => {
                       placeholder="First Name"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
+                      onKeyDown={(e) => handleKeyDown(e, lastNameRef)}
+                      ref={firstNameRef}
                     />
                   </div>
 
@@ -191,6 +209,8 @@ const SignUp = () => {
                       placeholder="Last Name"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
+                      onKeyDown={(e) => handleKeyDown(e, phoneNumberRef)}
+                      ref={lastNameRef}
                     />
                   </div>
 
@@ -205,6 +225,8 @@ const SignUp = () => {
                       placeholder="Phone Number"
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
+                      onKeyDown={(e) => handleKeyDown(e, enrollmentRef)}
+                      ref={phoneNumberRef}
                     />
                   </div>
 
@@ -219,6 +241,8 @@ const SignUp = () => {
                       placeholder="Enrollment"
                       value={enrollment}
                       onChange={(e) => setEnrollment(e.target.value)}
+                      onKeyDown={(e) => handleKeyDown(e, instituteRef)}
+                      ref={enrollmentRef}
                     />
                   </div>
 
@@ -231,6 +255,8 @@ const SignUp = () => {
                       id="institute"
                       value={institute}
                       onChange={(e) => setInstitute(e.target.value)}
+                      onKeyDown={(e) => handleKeyDown(e, departmentRef)}
+                      ref={instituteRef}
                     >
                       <option value="">Select Institute</option>
                       {instituteOptions}
@@ -246,6 +272,8 @@ const SignUp = () => {
                       id="department"
                       value={department}
                       onChange={(e) => setDepartment(e.target.value)}
+                      onKeyDown={(e) => handleKeyDown(e, passwordRef)}
+                      ref={departmentRef}
                     >
                       <option value="">Select Department</option>
                       {departmentOptions}
@@ -264,6 +292,8 @@ const SignUp = () => {
                     placeholder="Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    ref={passwordRef}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSubmit(e)}
                   />
                 </div>
               </div>

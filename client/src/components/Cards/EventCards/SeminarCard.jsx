@@ -60,6 +60,7 @@ const SeminarCard = () => {
 
   useEffect(() => {
     setFilteredSeminars(filterSeminars(seminars, filter));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seminars, filter, currentISTTime]);
 
   // Function to handle event registration

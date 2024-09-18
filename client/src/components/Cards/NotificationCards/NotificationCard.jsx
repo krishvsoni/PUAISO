@@ -46,7 +46,7 @@ const NotificationCard = () => {
         }
       } catch (error) {
         console.error("Error fetching notifications", error.response || error.message || error);
-        setError("Error fetching notifications.");
+        setError("");
       } finally {
         setLoading(false);
       }
