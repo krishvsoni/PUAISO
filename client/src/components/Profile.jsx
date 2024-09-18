@@ -13,17 +13,23 @@ const Profile = ({ closePopup }) => {
 
   // Predefined avatars
   const avatars = [
-    "/avtaar/ironman.png", 
-    "/avtaar/Marvel.png", 
-    "/avtaar/MsM.png", 
-    "/avtaar/icon1.png",
-    "/avtaar/icon2.png",
-    "/avtaar/icon3.png",
-    "/avtaar/icon4.png",
-    "/avtaar/icon5.png",
-    "/avtaar/icon6.png",
-    "/avtaar/icon7.png",
-    "/avtaar/icon8.png",
+    "/avtaar/a1.png", 
+    "/avtaar/a2.png", 
+    "/avtaar/a3.png", 
+    "/avtaar/a4.png",
+    "/avtaar/a5.png",
+    "/avtaar/a6.png",
+    "/avtaar/a7.png",
+    "/avtaar/a8.png",
+    "/avtaar/a9.png",
+    "/avtaar/a10.png",
+    "/avtaar/a11.png",
+    "/avtaar/a12.png",
+    "/avtaar/a13.png",
+    "/avtaar/a14.png",
+    "/avtaar/a15.png",
+    "/avtaar/a16.png",
+    "/avtaar/a17.png",
   ]; 
 
   useEffect(() => {
