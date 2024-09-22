@@ -24,7 +24,7 @@ const limiter = rateLimit({
 });
 
 app.use(cors({
-  origin: ['http://localhost:5173'],
+  origin: ['http://localhost:5173','https://puaiso.paruluniversity.ac.in'],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
@@ -32,7 +32,7 @@ app.use(cors({
 
 app.use(bodyParser.json());
 app.use(express.json());
-app.use(helmet()); // Use Helmet for security
+app.use(helmet()); 
 
 connectDB();
 
@@ -259,7 +259,7 @@ app.post('/api/auth/forgot-password', async (req, res) => {
     user.resetTokenExpires = resetTokenExpires;
     await user.save();
 
-    const resetUrl = `http://localhost:5173/reset-password?token=${resetToken}`;
+    const resetUrl = `https://puaiso.paruluniversity.ac.in/reset-password?token=${resetToken}`;
     const mailOptions = {
       from: process.env.EMAIL,
       to: email,
