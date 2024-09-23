@@ -11,7 +11,7 @@ const Notification = ({ closePopup }) => {
       ></div>
 
       {/* Notification Popup Content */}
-      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[400px] top-[-50px] md:w-[500px] p-4 lg:w-[600px] lg:top-[-20px] border-2 border-white">
+      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[350px] top-[-50px] md:w-[500px] p-4 lg:w-[600px] lg:top-[-20px] border-2 border-white">
         {/* Close Button */}
         <button
           className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
