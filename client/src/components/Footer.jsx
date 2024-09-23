@@ -105,7 +105,7 @@ const Footer = () => {
       `}</style>
 
       {/* Bottom Links */}
-      <div className="flex justify-center items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[10px] lg:px-10 lg:text-[17px]">
+      <div className="flex justify-center items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[14px] md:text-[16px] lg:px-10 lg:text-[19px]">
         <p className="relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">Copyright 2024 PUAISO</p>
         {/* <div className="flex space-x-4">
           <a href="#" className="hover:underline relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">

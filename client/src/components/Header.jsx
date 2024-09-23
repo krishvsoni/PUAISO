@@ -35,7 +35,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header ref={headerRef} className="header-section container mx-auto py-3 lg:py-6 xl:py-2 backdrop-blur-lg shadow-lg rounded-[30px] z-40 xl:px-2 px-3 relative">
+    <header ref={headerRef} className="header-section container mx-auto py-3 lg:py-6 xl:py-2 backdrop-blur-lg shadow-lg rounded-[30px] z-40 px-4 lg:px-6 xl:px-8 relative">
       <div className="flex justify-between items-center">
         <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
           <div className="flex items-center gap-2">
