@@ -134,7 +134,7 @@ const DashHeader = ({
       )}
       
       {isMenuOpen && (
-        <div className="absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
+        <div className="animate-slide-in-top absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[20px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
             <Link to="/events#event" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Event
@@ -150,6 +150,20 @@ const DashHeader = ({
       )}
       <style>
         {`
+          @keyframes slideInTop {
+            0% {
+              transform: translateY(-20%);
+              opacity: 0;
+            }
+            100% {
+              transform: translateY(0);
+              opacity: 1;
+            }
+          }
+          .animate-slide-in-top {
+            animation: slideInTop 0.5s ease-out;
+          }
+
           .header-section {
   opacity: 0;
   transform: translateY(-50px); /* Slide in from the top */
