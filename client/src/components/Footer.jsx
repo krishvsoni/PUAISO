@@ -42,24 +42,31 @@ const Footer = () => {
                 <img
                   src="/facebook.png"
                   alt="Facebook"
-                  className="h-full w-full"
+                  className="h-[50px] w-[50px] p-2"
                 />
               </a>
-              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
-                <img src="/twitter.png" alt="X" className="h-full w-full" />
+              <a href="https://x.com/puaiso?s=11" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" target="_blank">
+                <img src="/twitter.png" alt="X" className="h-[50px] w-[50px] p-3" />
               </a>
               <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <img
                   src="/linkedin.png"
                   alt="LinkedIn"
-                  className="h-full w-full"
+                  className="h-[50px] w-[50px] p-3"
                 />
               </a>
-              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
+              <a href="https://www.instagram.com/thepu.aisociety?igsh=djR6OWNueXh5MHM3" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" target="_blank">
                 <img
                   src="/insta.png"
                   alt="Instagram"
-                  className="h-full w-full"
+                  className="h-[50px] w-[50px] p-2"
+                />
+              </a>
+              <a href="https://discord.gg/75v3eC8EmK" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" target="_blank">
+                <img
+                  src="/discord.png"
+                  alt="Discord"
+                  className="h-[50px] w-[50px] p-2"
                 />
               </a>
             </div>
