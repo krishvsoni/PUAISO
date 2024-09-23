@@ -11,22 +11,25 @@ const Footer = () => {
             </h1>
             <div className="flex space-x-[60px]">
               <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  About Us
+                <a href="/" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  Home
                 </a>
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Work with us
+                <a href="/dashboard" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  Dashboard
                 </a>
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Contact us
+                <a href="/events#event" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  Events
                 </a>
               </nav>
               <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Vision
+                <a href="events#workshop" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                Workshops
                 </a>
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Mission
+                <a href="events#seminar" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                Seminars
+                </a>
+                <a href="/history" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  History
                 </a>
               </nav>
             </div>
@@ -42,24 +45,31 @@ const Footer = () => {
                 <img
                   src="/facebook.png"
                   alt="Facebook"
-                  className="h-full w-full"
+                  className="h-[50px] w-[50px] p-2"
                 />
               </a>
-              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
-                <img src="/twitter.png" alt="X" className="h-full w-full" />
+              <a href="https://x.com/puaiso?s=11" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" target="_blank">
+                <img src="/twitter.png" alt="X" className="h-[50px] w-[50px] p-3" />
               </a>
               <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
                 <img
                   src="/linkedin.png"
                   alt="LinkedIn"
-                  className="h-full w-full"
+                  className="h-[50px] w-[50px] p-3"
                 />
               </a>
-              <a href="#" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
+              <a href="https://www.instagram.com/thepu.aisociety?igsh=djR6OWNueXh5MHM3" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" target="_blank">
                 <img
                   src="/insta.png"
                   alt="Instagram"
-                  className="h-full w-full"
+                  className="h-[50px] w-[50px] p-2"
+                />
+              </a>
+              <a href="https://discord.gg/75v3eC8EmK" className="bg-gray-700 rounded-full relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" target="_blank">
+                <img
+                  src="/discord.png"
+                  alt="Discord"
+                  className="h-[50px] w-[50px] p-2"
                 />
               </a>
             </div>
@@ -95,9 +105,9 @@ const Footer = () => {
       `}</style>
 
       {/* Bottom Links */}
-      <div className="flex justify-between items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[10px] lg:px-10 lg:text-[17px]">
+      <div className="flex justify-center items-center border-t border-gray-700 bg-[#2F2F2F] text-white lg:p-4 lg:rounded-[20px] rounded-[10px] px-2 py-1 text-[10px] lg:px-10 lg:text-[17px]">
         <p className="relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">Copyright 2024 PUAISO</p>
-        <div className="flex space-x-4">
+        {/* <div className="flex space-x-4">
           <a href="#" className="hover:underline relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Term Of Use
           </a>
@@ -107,7 +117,7 @@ const Footer = () => {
           <a href="#" className="hover:underline relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Licensing
           </a>
-        </div>
+        </div> */}
       </div>
     </footer>
   );
