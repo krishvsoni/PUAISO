@@ -5,5 +5,9 @@ const hackathonSchema = new mongoose.Schema({
 
 });
 
+const participantSchema = new mongoose.Schema({
+    // karte hai kuch iska bhi 
 
-export { hackathonSchema };
+});
+
+export { hackathonSchema , participantSchema};

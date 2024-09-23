@@ -11,30 +11,42 @@ import { deptCodes, instituteCodes } from './memberShipID.js';
 import { getCurrentIST } from '../authHistory/getCurrentIST.js';
 import eventRoutes from './event/eventRoutes.js';
 import profileRoute from './profile.js';
-import rateLimit from 'express-rate-limit';
+// import rateLimit from 'express-rate-limit';
 import helmet from 'helmet'; 
+// import csurf from 'csurf';
+import cookieParser from 'cookie-parser'; 
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const limiter = rateLimit({
-  windowMs: 10 * 60 * 1000, // 10 minutes
-  max: 5, // Limit each IP to 5 requests per windowMs
-  message: 'Too many requests from this IP, please try again later.',
-});
+// app.use(helmet.contentSecurityPolicy({
+//   directives: {
+//     defaultSrc: ["'self'"],
+//     scriptSrc: ["'self'", "'http://localhost:3000'", "'https://puaiso.paruluniversity.ac.in'","'http://localhost:5173'"],
+//     objectSrc: ["'none'"],
+//     upgradeInsecureRequests: [],
+//   },
+// }));
+// app.use(helmet.referrerPolicy({ policy: 'same-origin' }));
 
-app.use(cors({
-  origin: ['http://localhost:5173','https://puaiso.paruluniversity.ac.in'],
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  credentials: true,
-}));
+// app.use(cors({
+//   origin: ['http://localhost:5173','https://puaiso.paruluniversity.ac.in'],
+//   methods: ['GET', 'POST', 'PUT', 'DELETE'],
+//   allowedHeaders: ['Content-Type', 'Authorization'],
+//   credentials: true,
+// }));
 
 app.use(bodyParser.json());
 app.use(express.json());
+app.use(cookieParser()); 
 app.use(helmet()); 
 
+// const csrfProtection = csurf({ cookie: true });
+// app.use(csrfProtection);
+
 connectDB();
+
+
 
 const tempUserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
