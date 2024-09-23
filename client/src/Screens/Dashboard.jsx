@@ -243,7 +243,7 @@ const Dashboard = () => {
             Welcome to our AI Community, a hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI future.
             </p>
             <Link to="/events">
-              <button className="relative flex items-center bg-black text-white py-2 px-6 rounded-full mt-5 md:w-[328px] w-[300px] h-[69px]">
+              <button className="relative flex items-center bg-black text-white py-2 px-6 rounded-full mt-5 md:w-[328px] w-[300px] h-[69px] transition-transform duration-300 ease-in-out hover:scale-110">
                 <p className="ml-8 text-sm md:text-lg lg:text-[21px] outfit mx-auto md:pl-0 pl-5">
                   Explore
                 </p>

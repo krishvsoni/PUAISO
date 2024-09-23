@@ -145,7 +145,7 @@ const SeminarCard = () => {
             return (
               <div
                 key={seminar.eventId}
-                className="bg-white rounded-[30px] shadow-lg p-6 min-w-[350px] relative inline-block transition-transform duration-300 ease-in-out hover:scale-105"
+                className="bg-white rounded-[30px] shadow-lg p-6 min-w-[350px]"
               >
                 <div className="flex justify-between items-start">
                   <h3 className="text-[24px] lg:text-[28px] outfit">{seminar.eventTitle}</h3>
