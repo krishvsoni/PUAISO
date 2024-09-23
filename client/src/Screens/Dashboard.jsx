@@ -186,13 +186,13 @@ const Dashboard = () => {
         <Announcements closePopup={toggleAnnouncementsPopup} />
       )}
 
-      <p ref={FutsectionRef} className="fade-in-left text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[650px] md:top-[530px] left-[20px] md:left-[100px] lg:left-[250px] lg:top-[705px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={FutsectionRef} className="fade-in-left text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[710px] md:top-[530px] left-[40px] md:left-[100px] lg:left-[250px] lg:top-[705px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         FUTURE
       </p>
-      <p ref={TecsectionRef} className="fade-in-right text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1030px] md:top-[750px] left-[180px] md:left-[300px] lg:left-[550px] lg:top-[950px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={TecsectionRef} className="fade-in-right text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1070px] md:top-[750px] left-[180px] md:left-[300px] lg:left-[550px] lg:top-[950px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         TECH
       </p>
-      <p ref={NumsectionRef} className="popup text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1955px] md:top-[1370px] left-[70px] md:left-[50px] lg:left-[100px] lg:top-[1800px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={NumsectionRef} className="popup text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1965px] md:top-[1295px] left-[50px] md:left-[50px] lg:left-[100px] lg:top-[1800px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         NUMBERS
       </p>
       <style>
@@ -367,7 +367,7 @@ const Dashboard = () => {
         {/* --------------------------------------------- JAW DROPPER ----------------------------------------------------- */}
         {/* ---------------------------------------------------------------------------------------------------------------- */}
 
-        <section ref={JDPsectionRef} className="fade-in-up mt-20 flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto lg:px-4 py-3 md:space-x-10 lg:space-x-0">
+        <section ref={JDPsectionRef} className="fade-in-up w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center lg:gap-x-0 md:gap-x-14">
           <div className="md:w-1/2 text-left flex flex-col mx-auto justify-center py-4">
             <div className="lg:ml-20 z-10">
               <h1 className="text-[#3E3F4E] outfit text-4xl md:text-5xl lg:text-[100px] font-bold leading-tight">

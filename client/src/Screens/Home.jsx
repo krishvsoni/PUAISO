@@ -141,13 +141,13 @@ const Home = () => {
           <img src="/gototop.png" alt="Go to Top" className="h-6 w-6" />
         </button>
       )}
-      <p ref={FutsectionRef} className="fade-in-left text-white text-[60px] md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[700px] md:top-[510px] left-[20px] md:left-[100px] lg:left-[250px] lg:top-[705px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={FutsectionRef} className="fade-in-left text-white text-[60px] md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[720px] md:top-[510px] left-[50px] md:left-[100px] lg:left-[210px] lg:top-[620px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         FUTURE
       </p>
       <p ref={TecsectionRef} className="fade-in-right text-white text-[60px] md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1080px] md:top-[740px] left-[180px] md:left-[250px] lg:left-[550px] lg:top-[950px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         TECH
       </p>
-      <p ref={NumsectionRef} className="popup text-white text-[60px] md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[2015px] md:top-[1370px] left-[70px] md:left-[50px] lg:left-[100px] lg:top-[1800px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
+      <p ref={NumsectionRef} className="popup text-white text-[60px] md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[1950px] md:top-[1250px] left-[70px] md:left-[50px] lg:left-[100px] lg:top-[1740px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         NUMBERS
       </p>
       <Header />
@@ -257,18 +257,14 @@ const Home = () => {
         </section>
 
         <section ref={WASBsectionRef} className="fade-in-up mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:mr-72 lg:px-0 px-4">
-          <div className="bg-white p-3 lg:p-4 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10">
+        <div className="bg-white p-3 lg:p-4 rounded-2xl opacity-85 shadow-lg w-full lg:w-[412.8px] mx-auto flex items-center z-10">
             <div className="flex space-x-4">
               <div>
-                <img
-                  src="/hovision.png"
-                  alt="vision"
-                  className="lg:w-[300px] w-32 h-32 lg:h-[160px]"
-                />
+                <img src="/hovision.png" alt="vision" className="lg:w-[300px] w-32 h-32 lg:h-[160px]" />
               </div>
               <div>
-                <p className="outfit text-[30px] lg:text-[50px]">Vision</p>
-                <p className="outfit text-[#858585] text-[12px] lg:text-[16px] lg:leading-[20px] lg:tracking-[-1.6%] block lg:hidden">
+                <p className="outfit text-[15px] lg:text-[22.4px]">Vision</p>
+                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] block lg:hidden">
                   We envision a future where artificial <br />
                   intelligence serves as a powerful tool to <br />
                   enhance human potential, foster creativity, <br />
@@ -278,17 +274,16 @@ const Home = () => {
                   empowering individuals and organizations <br />
                   to harness its full potential for the betterment of society.
                 </p>
-                <p className="outfit text-[#858585] text-[12px] lg:text-[16px] lg:leading-[20px] lg:tracking-[-1.6%] hidden lg:block">
+                <p className="outfit text-[#858585] text-[8px] lg:text-[11.2px] lg:leading-[14.4px] lg:tracking-[-1.6%] hidden lg:block">
                   We envision a future where artificial intelligence <br />
-                  serves as a powerful tool to enhance human potential, foster creativity, <br />
-                  and drive meaningful innovation. <br />
-                  Our community is committed to making AI accessible, <br />
-                  ethical, and impactful, empowering individuals and <br />
-                  organizations to harness its full potential for <br />
-                  the betterment of society.
+                  serves as a powerful tool to enhance human potential, foster
+                  creativity, and drive meaningful innovation.
+                  <br /> Our community is committed to making AI accessible,
+                  <br /> ethical, and impactful, empowering individuals and
+                  organizations to harness its full potential for
+                  <br /> the betterment of society.
                 </p>
               </div>
-
             </div>
           </div>
 
@@ -333,7 +328,7 @@ const Home = () => {
           </style>
         </section>
 
-        <section ref={JDPsectionRef} className="fade-in-up mt-20 flex flex-col md:flex-row items-center md:justify-center w-[100%] mx-auto lg:px-4 py-3 px-4 md:space-x-10 lg:space-x-0">
+        <section ref={JDPsectionRef} className="fade-in-up w-[100%] mx-auto text-center md:text-left flex flex-col md:flex-row justify-center items-center lg:gap-x-0 md:gap-x-14">
           <div className="md:w-1/2 text-left flex flex-col mx-auto justify-center py-4">
             <div className="lg:ml-20 z-10">
               <h1 className="text-[#3E3F4E] outfit text-4xl md:text-5xl lg:text-[100px] font-bold leading-tight">
@@ -360,7 +355,7 @@ const Home = () => {
                     <img
                       src="/hovision.png"
                       alt="vision"
-                      className="lg:w-[300px] w-32 h-32 lg:h-[160px]"
+                      className="lg:w-[260px] w-32 h-32 lg:h-[160px]"
                     />
                   </div>
                   <div>
