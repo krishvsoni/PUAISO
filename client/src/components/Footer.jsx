@@ -2,7 +2,7 @@ const Footer = () => {
   return (
     <footer className=" text-white">
       {/* Top Section */}
-      <div className="container mx-auto p-3 rounded-[40px] md:p-20 lg:p-10 bg-[#000000] opacity-[82%]">
+      <div className="container mx-auto p-3 rounded-[40px] md:p-10 lg:p-10 bg-[#000000] opacity-[82%]">
         <div className="flex flex-col md:flex-row justify-between">
           {/* Left Side */}
           <div className="flex flex-col space-y-7 md:w-1/2 lg:pl-0 pl-10">

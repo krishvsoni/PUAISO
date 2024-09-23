@@ -11,7 +11,7 @@ const Announcements = ({ closePopup }) => {
       ></div>
 
       {/* Announcement Popup Content */}
-      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[400px] top-[-50px] md:w-[500px] p-4 lg:w-[600px] lg:top-[-20px] border-2 border-white">
+      <div className="relative backdrop-blur-[50px] rounded-2xl shadow-lg w-[350px] top-[-50px] md:w-[500px] p-4 lg:w-[600px] lg:top-[-20px] border-2 border-white">
         <AnnouncementCard />
       </div>
     </div>

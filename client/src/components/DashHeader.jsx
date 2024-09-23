@@ -57,7 +57,7 @@ const DashHeader = ({
   }, []);
 
   return (
-    <header ref={headerRef} className="header-section flex justify-between items-center py-2 px-4 lg:px-6 xl:px-8 backdrop-blur-lg shadow-lg rounded-[30px] z-40 relative">
+    <header ref={headerRef} className="header-section flex justify-between items-center mx-2 lg:mx-0 py-2 px-4 lg:px-6 xl:px-8 backdrop-blur-lg shadow-lg rounded-[30px] z-40 relative">
       <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
         <div className="flex items-center gap-2">
           <img
@@ -85,13 +85,13 @@ const DashHeader = ({
       </div>
 
       {isAuthenticated && (
-        <div className="flex items-center md:space-x-6 space-x-2">
+        <div className="flex items-center md:space-x-6 space-x-4">
           <div className="relative flex items-center transition-transform duration-300 ease-in-out hover:scale-110">
             <a href="#" onClick={handleAnnouncementClick}>
               <img
                 src="/announce.png"
                 alt="announcement"
-                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+                className="w-5 h-5 md:w-6 md:h-6 lg:w-6 lg:h-6 xl:w-10 xl:h-10 cursor-pointer"
               />
               {showAnnouncementBadge && (
                 <span className="absolute top-0 right-0 w-3 h-3 bg-red-600 rounded-full"></span>
@@ -103,7 +103,7 @@ const DashHeader = ({
               <img
                 src="/notify.png"
                 alt="notification"
-                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12"
+                className="w-5 h-5 md:w-6 md:h-6 lg:w-6 lg:h-6 xl:w-10 xl:h-10 cursor-pointer"
               />
             </a>
           </div>
@@ -112,7 +112,7 @@ const DashHeader = ({
               <img
                 src="/profile.png"
                 alt="profile"
-                className="w-6 h-6 lg:w-10 lg:h-10 xl:w-12 xl:h-12 cursor-pointer"
+                className="w-5 h-5 md:w-6 md:h-6 lg:w-6 lg:h-6 xl:w-10 xl:h-10 cursor-pointer"
               />
             </a>
           </div>
@@ -134,7 +134,7 @@ const DashHeader = ({
       )}
       
       {isMenuOpen && (
-        <div className="absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[30px] text-right">
+        <div className="animate-slide-in-top absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[20px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
             <Link to="/events#event" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Event
@@ -150,6 +150,20 @@ const DashHeader = ({
       )}
       <style>
         {`
+          @keyframes slideInTop {
+            0% {
+              transform: translateY(-20%);
+              opacity: 0;
+            }
+            100% {
+              transform: translateY(0);
+              opacity: 1;
+            }
+          }
+          .animate-slide-in-top {
+            animation: slideInTop 0.5s ease-out;
+          }
+
           .header-section {
   opacity: 0;
   transform: translateY(-50px); /* Slide in from the top */
