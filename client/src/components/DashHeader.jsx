@@ -57,7 +57,7 @@ const DashHeader = ({
   }, []);
 
   return (
-    <header ref={headerRef} className="header-section flex justify-between items-center py-2 px-4 lg:px-6 xl:px-8 backdrop-blur-lg shadow-lg rounded-[30px] z-10 relative">
+    <header ref={headerRef} className="header-section flex justify-between items-center py-2 px-4 lg:px-6 xl:px-8 backdrop-blur-lg shadow-lg rounded-[30px] z-40 relative">
       <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
         <div className="flex items-center gap-2">
           <img
