@@ -11,22 +11,25 @@ const Footer = () => {
             </h1>
             <div className="flex space-x-[60px]">
               <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  About Us
+                <a href="/" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  Home
                 </a>
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Work with us
+                <a href="/dashboard" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  Dashboard
                 </a>
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Contact us
+                <a href="/events#event" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  Events
                 </a>
               </nav>
               <nav className="space-y-7 text-[#959595] font-extralight roboto-flex tracking-[2%]">
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Vision
+                <a href="events#workshop" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                Workshops
                 </a>
-                <a href="#" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
-                  Mission
+                <a href="events#seminar" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                Seminars
+                </a>
+                <a href="/history" className="block relative transition-transform duration-300 ease-in-out hover:scale-110 hover:underline">
+                  History
                 </a>
               </nav>
             </div>
