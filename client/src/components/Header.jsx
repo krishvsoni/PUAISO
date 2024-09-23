@@ -35,7 +35,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header ref={headerRef} className="header-section container mx-auto py-3 lg:py-6 xl:py-2 backdrop-blur-lg shadow-lg rounded-[30px] z-10 xl:px-2 px-3">
+    <header ref={headerRef} className="header-section container mx-auto py-3 lg:py-6 xl:py-2 backdrop-blur-lg shadow-lg rounded-[30px] z-40 xl:px-2 px-3 relative">
       <div className="flex justify-between items-center">
         <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
           <div className="flex items-center gap-2">
@@ -50,7 +50,7 @@ const Header = () => {
               </p>
             </Link>
           </div>
-          <nav className="lg:flex hidden space-x-8 text-[#000000] opacity-[45%]  outfit font-bold text-[18px]">
+          <nav className="md:flex hidden space-x-8 text-[#000000] opacity-[45%]  outfit font-bold text-[18px]">
             <Link to="" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
               Event
             </Link>
@@ -64,16 +64,16 @@ const Header = () => {
         </div>
         <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
           {/* "Already a member?" Text, visible only on large screens */}
-          <p className="text-[#3E3F4E] text-sm lg:text-[21px] xl:text-[21px] hidden lg:block outfit">
+          <p className="text-[#3E3F4E] text-sm lg:text-[21px] xl:text-[21px] hidden md:block outfit">
             Already a member?
           </p>
-          <Link to="/login" className="lg:block hidden">
+          <Link to="/login" className="md:block hidden">
             <button className="bg-[#29292B] text-white px-6 py-1 rounded-full outfit lg:px-8 lg:py-2 xl:px-10 xl:py-3">
               Login
             </button>
           </Link>
           {/* Mobile view with Hamburger Menu */}
-          <div className="lg:hidden flex items-center space-x-1">
+          <div className="md:hidden flex items-center space-x-1">
             <Link to="/login">
               <button className="bg-[#29292B] text-white px-4 py-1 rounded-full outfit">
                 Login
