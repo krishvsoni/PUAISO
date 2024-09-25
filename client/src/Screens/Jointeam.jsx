@@ -245,7 +245,7 @@ const Jointeam = () => {
             {/* New Section: Team Code Input and Button */}
             <div className="mt-[160px] px-5">
               {/* Paragraph */}
-              <p className="text-[#3E3F4E] text-lg mb-4 montserrat px-4 text-justify">
+              <p className="text-[#8D8A8A] text-lg mb-4 montserrat px-4 text-justify">
                 When you submit your profile as part of a team, we take the
                 strength of the entire team into consideration and not just the
                 strength of individual profiles. Sometimes, the whole is greater
@@ -265,14 +265,14 @@ const Jointeam = () => {
                   type="text"
                   placeholder="e.g. AS52JH56"
                   disabled
-                  className="w-full p-3 text-gray-400 bg-gray-100 border border-gray-300 rounded-2xl inter"
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
                 />
               </div>
 
               {/* Join Button */}
               <div className="flex justify-center px-4">
                 <Link to="/hackathondetails">
-                  <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#78AAFA] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 inter">
+                  <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#78AAFA] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex ">
                     Join a Team
                   </button>
                 </Link>
