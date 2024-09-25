@@ -212,7 +212,7 @@ const Jointeam = () => {
             </h1>
             {/* Back Button with Arrow */}
             <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 ">
-              <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+              <Link to="/teamup"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
                 <img
                   src="/hackbackarrow.png"
                   alt="Arrow"
@@ -220,6 +220,7 @@ const Jointeam = () => {
                 />
                 Back
               </button>
+              </Link>
             </div>
             {/* Muted Video Section */}
             <div className="relative w-full h-64 mb-4 mt-4 px-6">
