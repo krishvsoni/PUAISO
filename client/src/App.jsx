@@ -9,6 +9,7 @@ import History from './Screens/History';
 import Events from './Screens/Events';
 import ForgotPassword from './components/ForgotPassword';
 import ScrollToTop from './components/ScrollToTop';
+import Hackathondetails from './Screens/Hackathondetails';
 import Jointeam from './Screens/Jointeam';
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} /> 
             <Route path="/history" element={<History />} /> 
             <Route path="/events" element={<Events />} /> 
+            <Route path="/hackathondetails" element={<Hackathondetails />} />
             <Route path="/jointeam" element={<Jointeam />} /> 
             <Route path="/forgot-password" element={<ForgotPassword />} /> 
           </Routes>
