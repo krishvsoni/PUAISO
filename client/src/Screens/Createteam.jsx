@@ -212,14 +212,15 @@ const Createteam = () => {
             </h1>
             {/* Back Button with Arrow */}
             <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 ">
-              <Link to="/teamup"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
-                <img
-                  src="/hackbackarrow.png"
-                  alt="Arrow"
-                  className="w-4 h-4 mr-2"
-                />
-                Back
-              </button>
+              <Link to="/teamup">
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                  <img
+                    src="/hackbackarrow.png"
+                    alt="Arrow"
+                    className="w-4 h-4 mr-2"
+                  />
+                  Back
+                </button>
               </Link>
             </div>
             {/* Muted Video Section */}
@@ -265,9 +266,29 @@ const Createteam = () => {
                   id="team-code"
                   type="text"
                   placeholder="_bits_init_"
-                  disabled
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
                 />
+              </div>
+
+              {/* Team Size Section */}
+              <div className="mb-6 px-4">
+                <label
+                  htmlFor="team-size"
+                  className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat"
+                >
+                  Team Size
+                </label>
+                <input
+                  id="team-size"
+                  type="number"
+                  min="1"
+                  max="5"
+                  placeholder="Enter team size"
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
+                />
+                <p className="text-sm text-right text-[#4C5661] mt-2">
+                  1-5 team members
+                </p>
               </div>
 
               {/* Create Button */}
@@ -280,7 +301,7 @@ const Createteam = () => {
               </div>
             </div>
           </div>
-          <AIandML/>
+          <AIandML />
         </section>
       </main>
     </div>

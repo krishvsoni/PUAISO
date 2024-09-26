@@ -7,7 +7,6 @@ import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
 
 const Hackathondetails = () => {
-
   const [isClicked, setIsClicked] = useState(false);
   // Function to handle button click
   const handleClick = () => {
@@ -82,45 +81,48 @@ const Hackathondetails = () => {
   }, []);
 
   const PRSfadeInRef = useRef(null);
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const targetClass = entry.target.classList;
-              if (targetClass.contains("left-div")) {
-                targetClass.add("slide-in-left");
-              } else if (targetClass.contains("right-div")) {
-                targetClass.add("slide-in-right");
-              }
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const targetClass = entry.target.classList;
+            if (targetClass.contains("left-div")) {
+              targetClass.add("slide-in-left");
+            } else if (targetClass.contains("right-div")) {
+              targetClass.add("slide-in-right");
             }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      const PRSfadeInElement = PRSfadeInRef.current;
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    const PRSfadeInElement = PRSfadeInRef.current;
+    if (PRSfadeInElement) {
+      const leftDiv = PRSfadeInElement.querySelector(".left-div");
+      const rightDiv = PRSfadeInElement.querySelector(".right-div");
+
+      if (leftDiv) observer.observe(leftDiv);
+      if (rightDiv) observer.observe(rightDiv);
+    }
+    return () => {
       if (PRSfadeInElement) {
         const leftDiv = PRSfadeInElement.querySelector(".left-div");
         const rightDiv = PRSfadeInElement.querySelector(".right-div");
-  
-        if (leftDiv) observer.observe(leftDiv);
-        if (rightDiv) observer.observe(rightDiv);
+
+        if (leftDiv) observer.unobserve(leftDiv);
+        if (rightDiv) observer.unobserve(rightDiv);
       }
-      return () => {
-        if (PRSfadeInElement) {
-          const leftDiv = PRSfadeInElement.querySelector(".left-div");
-          const rightDiv = PRSfadeInElement.querySelector(".right-div");
-  
-          if (leftDiv) observer.unobserve(leftDiv);
-          if (rightDiv) observer.unobserve(rightDiv);
-        }
-      };
-    }, []);
+    };
+  }, []);
 
   return (
-    <div ref={PRSfadeInRef} className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5">
+    <div
+      ref={PRSfadeInRef}
+      className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5"
+    >
       <style>
-            {`
+        {`
             /* Initial state for both divs */
             .left-div, .right-div {
               opacity: 0;
@@ -148,7 +150,7 @@ const Hackathondetails = () => {
               transform: translateX(90px); /* Start slightly off the right side */
             }
           `}
-          </style>
+      </style>
       {isVisible && (
         <button
           onClick={scrollToTop}
@@ -205,21 +207,23 @@ const Hackathondetails = () => {
         <Announcements closePopup={toggleAnnouncementsPopup} />
       )}
       <main className="container mx-auto mt-12 lg:p-0 p-2">
-        <section className="flex flex-col lg:flex-row min-h-screen w-full lg:justify-center items-center px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 md:space-y-8 lg:space-y-0">
-          <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md left-div">
+        <section className="flex flex-col lg:flex-row min-h-screen w-full lg:justify-center lg:items-stretch items-center px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 md:space-y-8 lg:space-y-0">
+          <div className="flex-grow left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md left-div">
             <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px] z-30 flex">
               DETAILS
             </h1>
             {/* Back Button with Arrow */}
             <div className="flex justify-end lg:mt-1 lg:pr-10 md:mt-6 md:pr-6 pr-5">
-              <Link to="/events"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
-                <img
-                  src="/hackbackarrow.png"
-                  alt="Arrow"
-                  className="w-4 h-4 mr-2"
-                />
-                Back
-              </button></Link>
+              <Link to="/events">
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                  <img
+                    src="/hackbackarrow.png"
+                    alt="Arrow"
+                    className="w-4 h-4 mr-2"
+                  />
+                  Back
+                </button>
+              </Link>
             </div>
             {/* Instructions Section */}
             <div className="mt-8 px-10">
@@ -271,7 +275,22 @@ const Hackathondetails = () => {
                 </p>
                 <p className="mb-2">Steps:</p>
                 <ol className="list-decimal pl-5">
-                  <li>Create a folder in google drive with your team name.</li>
+                  <li>
+                    Upload idea ppt in the given format. For the format{" "}
+                    <a
+                      href="https://docs.google.com/presentation/d/1rT2aXHUy0dxfHIOur4TQfAOea3AU2FYY/edit?usp=sharing&ouid=106159913739487659631&rtpof=true&sd=true"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-500 underline"
+                    >
+                      Click here
+                    </a>
+                  </li>
+                  <li>
+                    Name your ppt with your team name and upload below (team
+                    will get disqualify if the name of the ppt will not be same
+                    as the team name)
+                  </li>
                   <li>If you are an individual, you can give your name.</li>
                   <li>Put your idea presentation in the google drive link.</li>
                   <li>Make it publicly shareable.</li>
@@ -287,8 +306,7 @@ const Hackathondetails = () => {
                 </label>
                 <input
                   type="text"
-                  value="Membership ID"
-                  disabled
+                  placeholder="Membership ID"
                   className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md focus:outline-none inter"
                 />
               </div>
@@ -299,8 +317,7 @@ const Hackathondetails = () => {
                 </label>
                 <input
                   type="text"
-                  value="Name"
-                  disabled
+                  placeholder="Name"
                   className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md focus:outline-none inter"
                 />
               </div>
@@ -311,8 +328,7 @@ const Hackathondetails = () => {
                 </label>
                 <input
                   type="email"
-                  value="Email"
-                  disabled
+                  placeholder="Email"
                   className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md focus:outline-none inter"
                 />
               </div>
@@ -323,14 +339,60 @@ const Hackathondetails = () => {
                 </label>
                 <input
                   type="tel"
-                  value="Phone"
-                  disabled
+                  placeholder="Phone"
                   className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md focus:outline-none inter"
                 />
               </div>
+
+              {/* Category Dropdown */}
+              <div className="mb-4">
+                <label className="block text-sm font-bold mb-2 montserrat">
+                  Category
+                </label>
+                <select
+                  defaultValue=""
+                  className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md focus:outline-none inter"
+                >
+                  <option value="">Please select a category</option>
+                  <option value="AI in Manufacturing">
+                    AI in Manufacturing
+                  </option>
+                  <option value="AI in Healthcare">AI in Healthcare</option>
+                  <option value="AI in Agriculture">AI in Agriculture</option>
+                  <option value="AI in Military Service">
+                    AI in Military Service
+                  </option>
+                  <option value="AI in Education">AI in Education</option>
+                  <option value="AI in Retail and E-commerce">
+                    AI in Retail and E-commerce
+                  </option>
+                  <option value="AI in Finance">AI in Finance</option>
+                  <option value="AI in Transportation">
+                    AI in Transportation
+                  </option>
+                  <option value="AI in Energy">AI in Energy</option>
+                  <option value="AI in Smart Cities">AI in Smart Cities</option>
+                  <option value="AI in Entertainment">
+                    AI in Entertainment
+                  </option>
+                  <option value="AI in Environmental Monitoring">
+                    AI in Environmental Monitoring
+                  </option>
+                  <option value="AI in Security">AI in Security</option>
+                  <option value="AI in Customer Service">
+                    AI in Customer Service
+                  </option>
+                  <option value="AI in Legal Services">
+                    AI in Legal Services
+                  </option>
+                  <option value="AI in Astronomy">AI in Astronomy</option>
+                  <option value="AI in Social Media">AI in Social Media</option>
+                  <option value="AI in Robotics">AI in Robotics</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div className="right-part w-full lg:w-[50%] md:w-[75%] lg:p-8 p-4 md:p-0 flex flex-col items-center justify-center right-div md:pt-4 lg:pt-0 bg-white bg-opacity-10 backdrop-blur-md rounded-[40px] shadow-md right-div">
+          <div className="flex-grow right-part w-full lg:w-[50%] md:w-[75%] lg:p-8 p-4 md:p-0 flex flex-col items-center justify-center right-div md:pt-4 lg:pt-0 bg-white bg-opacity-10 backdrop-blur-md rounded-[40px] shadow-md right-div">
             {/* Muted Video Section */}
             <div className="relative w-full h-64 mb-4 mt-4 lg:px-0 md:px-8">
               {/* Background Image */}
@@ -438,16 +500,16 @@ const Hackathondetails = () => {
                 </button>
               </div>
               {/* Register Button */}
-              <button 
-               onClick={handleClick}
-               disabled={isClicked}
-               className={`w-full py-3 inter font-semibold mt-3 rounded-xl ${
-                 isClicked
-                   ? 'bg-transparent border-dotted border-2 border-black text-black cursor-not-allowed' // Style for the clicked/disabled button
-                   : 'bg-[#29292B] text-white hover:bg-[#1f1f20]' // Style for the normal button, with hover effect
-               }`}
-             >
-               {isClicked ? 'Application under review' : 'Register Team'}
+              <button
+                onClick={handleClick}
+                disabled={isClicked}
+                className={`w-full py-3 inter font-semibold mt-3 rounded-xl ${
+                  isClicked
+                    ? "bg-transparent border-dotted border-2 border-black text-black cursor-not-allowed" // Style for the clicked/disabled button
+                    : "bg-[#29292B] text-white hover:bg-[#1f1f20]" // Style for the normal button, with hover effect
+                }`}
+              >
+                {isClicked ? "Application under review" : "Register Team"}
               </button>
             </div>
 

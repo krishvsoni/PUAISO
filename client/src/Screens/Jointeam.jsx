@@ -265,7 +265,6 @@ const Jointeam = () => {
                   id="team-code"
                   type="text"
                   placeholder="e.g. AS52JH56"
-                  disabled
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
                 />
               </div>
