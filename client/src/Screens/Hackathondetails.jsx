@@ -265,8 +265,8 @@ const Hackathondetails = () => {
                 <p className="mb-2">Procedure</p>
                 <p className="mb-2">
                   Each Team, or Participant (in case of solo participation) is
-                  requested to upload their idea presentation in a pdf format.
-                  This very ppt shall be used for evaluation, therefore please
+                  requested to upload their idea presentation in the given format.
+                  This ppt shall be used for evaluation, therefore please
                   ensure to upload the presentation.
                 </p>
                 <p className="mb-2 font-bold">
@@ -292,9 +292,9 @@ const Hackathondetails = () => {
                     as the team name)
                   </li>
                   <li>If you are an individual, you can give your name.</li>
-                  <li>Put your idea presentation in the google drive link.</li>
+                  {/* <li>Put your idea presentation in the google drive link.</li>
                   <li>Make it publicly shareable.</li>
-                  <li>Paste the link in the given input box.</li>
+                  <li>Paste the link in the given input box.</li> */}
                 </ol>
               </div>
             </div>
