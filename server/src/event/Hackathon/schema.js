@@ -25,4 +25,4 @@ const participantSchema = new mongoose.Schema({
 const Hackathon = mongoose.model('Hackathon', hackathonSchema);
 const Participant = mongoose.model('Participant', participantSchema);
 
-export { hackathonSchema , participantSchema};
+export { Hackathon , Participant};

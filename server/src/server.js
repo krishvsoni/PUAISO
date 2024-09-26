@@ -10,6 +10,7 @@ import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
 import { getCurrentIST } from '../authHistory/getCurrentIST.js';
 import eventRoutes from './event/eventRoutes.js';
+import hackRoute from './event/Hackathon/hackRoute.js';
 import profileRoute from './profile.js';
 // import rateLimit from 'express-rate-limit';
 import helmet from 'helmet'; 
@@ -158,6 +159,7 @@ async function sendOTP(email, otp) {
 }
 
 app.use('/api', eventRoutes); 
+app.use('/api', hackRoute)
 app.use('/api/profile', profileRoute);
 
 app.post('/api/auth/send-otp', async (req, res) => {
