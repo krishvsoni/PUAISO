@@ -212,7 +212,7 @@ const Hackathondetails = () => {
             </h1>
             {/* Back Button with Arrow */}
             <div className="flex justify-end lg:mt-1 lg:pr-10 md:mt-6 md:pr-6 pr-5">
-              <Link to="/events"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+              <Link to="/jointeam"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
                 <img
                   src="/hackbackarrow.png"
                   alt="Arrow"

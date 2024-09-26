@@ -5,6 +5,7 @@ import Announcements from "../components/Announcements";
 import { Link } from "react-router-dom";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
+import Footer from "../components/Footer";
 
 const Teamup = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false); // State to manage profile pop-up visibility
@@ -207,19 +208,20 @@ const Teamup = () => {
           className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0"
         >
           <div className=" left-div left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md flex-grow min-h-full">
-            <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px] z-30 flex">
+            <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px]F flex">
               TEAM UP
             </h1>
             {/* Back Button with Arrow */}
-            <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 ">
-              <Link to="/events"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
-                <img
-                  src="/hackbackarrow.png"
-                  alt="Arrow"
-                  className="w-4 h-4 mr-2"
-                />
-                Back
-              </button>
+            <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 relative">
+              <Link to="/events">
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                  <img
+                    src="/hackbackarrow.png"
+                    alt="Arrow"
+                    className="w-4 h-4 mr-2"
+                  />
+                  Back
+                </button>
               </Link>
             </div>
             {/* Muted Video Section */}
@@ -246,7 +248,7 @@ const Teamup = () => {
             {/* New Section: Team Code Input and Button */}
             <div className="mt-[160px] px-5">
               {/* Paragraph */}
-              <p className="text-[#8D8A8A] text-lg mb-4 montserrat px-4 text-justify">
+              <p className="text-[#8D8A8A] text-sm md:text-base lg:text-lg mb-4 montserrat px-4 text-justify">
                 When you submit your profile as part of a team, we take the
                 strength of the entire team into consideration and not just the
                 strength of individual profiles. Sometimes, the whole is greater
@@ -255,23 +257,45 @@ const Teamup = () => {
 
               {/* Join Button */}
               <div className="flex justify-center px-4 flex-col items-center">
-  <Link to="/jointeam">
-    <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#78AAFA] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-1 roboto-flex ">
-      Join a Team
-    </button>
-  </Link>
+                <Link to="/jointeam">
+                  <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#78AAFA] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-1 roboto-flex ">
+                    Join a Team
+                  </button>
+                </Link>
 
-  <div className="text-center my-4 text-lg font-semibold mb-6">OR</div>
+                <div className="text-center my-4 text-lg font-semibold mb-6">
+                  OR
+                </div>
 
-  <Link to="/createteam">
-    <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#29292B] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex ">
-      Create a Team
-    </button>
-  </Link>
-</div>
+                <Link to="/createteam">
+                  <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#29292B] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex ">
+                    Create a Team
+                  </button>
+                </Link>
+              </div>
             </div>
           </div>
-          <AIandML/>
+          <AIandML />
+        </section>
+        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
+          <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+              .fade-in-up {
+                opacity: 0;
+                transform: translateY(90px); /* Start below its final position */
+                transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+              }
+              
+              /* Fade in and slide up when in view */
+              .fade-in-up.show {
+                opacity: 1;
+                transform: translateY(0); /* Move to its final position */
+              }
+
+            `}
+          </style>
         </section>
       </main>
     </div>
