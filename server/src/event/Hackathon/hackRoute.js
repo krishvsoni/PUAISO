@@ -3,65 +3,94 @@ import mongoose from 'mongoose';
 import bodyParser from 'body-parser';
 import { v4 as uuidv4 } from 'uuid';
 import { Hackathon, Participant } from './schema.js';
+import { sendHackathonRegistrationEmail } from './mailer.js';
 
-const app = express();
+const router = express.Router();
 
-app.use(bodyParser.json());
+router.use(bodyParser.json());
 
 // Create Team
-app.post('/create-team', async (req, res) => {
-    const { teamName, teamSize, leaderId, problemStatement } = req.body;
+router.post('/create-team', async (req, res) => {
+    const { teamName, teamSize, leaderId, problemStatement, ppt } = req.body;
     const teamCode = uuidv4();
 
-    const newTeam = new Hackathon({
-        teamName,
-        teamSize,
-        teamCode,
-        leaderId,
-        problemStatement,
-        ppt,
-        members: []
-    });
+    try {
+        const newTeam = new Hackathon({
+            teamName,
+            teamSize,
+            teamCode,
+            leaderId,
+            problemStatement,
+            ppt,
+            members: []
+        });
 
-    await newTeam.save();
-    res.json({ teamCode });
+        await newTeam.save();
+        res.status(201).json({ message: 'Team created successfully', teamCode });
+    } catch (error) {
+        console.error('Error creating team:', error);
+        res.status(500).json({ message: 'Error creating team', error: error.message });
+    }
 });
 
 // Join Team
-app.post('/join-team', async (req, res) => {
+router.post('/join-team', async (req, res) => {
     const { teamCode, membershipId, name, email, phone } = req.body;
 
-    const team = await Hackathon.findOne({ teamCode });
-    if (!team) {
-        return res.status(404).json({ message: 'Team not found' });
+    try {
+        const team = await Hackathon.findOne({ teamCode });
+        if (!team) {
+            return res.status(404).json({ message: 'Team not found' });
+        }
+
+        const existingMember = await Participant.findOne({ membershipId, team: team._id });
+        if (existingMember) {
+            return res.status(400).json({ message: 'Participant is already part of the team' });
+        }
+
+        const newParticipant = new Participant({
+            membershipId,
+            name,
+            email,
+            phone,
+            team: team._id
+        });
+
+        await newParticipant.save();
+        team.members.push(newParticipant._id);
+        await team.save();
+
+
+
+        res.status(200).json({ message: 'Joined team successfully' });
+    } catch (error) {
+        console.error('Error joining team:', error);
+        res.status(500).json({ message: 'Error joining team', error: error.message });
     }
-
-    const newParticipant = new Participant({
-        membershipId,
-        name,
-        email,
-        phone,
-        team: team._id
-    });
-
-    await newParticipant.save();
-    team.members.push(newParticipant._id);
-    await team.save();
-
-    res.json({ message: 'Joined team successfully' });
 });
 
 // Register Team
-app.post('/register-team', async (req, res) => {
+router.post('/register-team', async (req, res) => {
     const { teamCode } = req.body;
 
-    const team = await Hackathon.findOne({ teamCode }).populate('members');
-    if (!team) {
-        return res.status(404).json({ message: 'Team not found' });
+    try {
+        const team = await Hackathon.findOne({ teamCode }).populate('members');
+        if (!team) {
+            return res.status(404).json({ message: 'Team not found' });
+        }
+
+        if (team.members.length === 0) {
+            return res.status(400).json({ message: 'Team has no members' });
+        }
+
+       
+        await sendHackathonRegistrationEmail(team);
+
+        res.status(200).json({ message: 'Team registered successfully' });
+    } catch (error) {
+        console.error('Error registering team:', error);
+        res.status(500).json({ message: 'Error registering team', error: error.message });
     }
-
-    // team.status = 'under review';
-    await team.save();
-
-    res.json({ message: 'Team registered successfully' });
 });
+
+export default router;
