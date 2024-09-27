@@ -1,78 +1,90 @@
 import express from 'express';
-import mongoose from 'mongoose';
 import bodyParser from 'body-parser';
-import { v4 as uuidv4 } from 'uuid';
-import { Hackathon, Participant } from './schema.js';
-import { sendHackathonRegistrationEmail, sendTeamJoinNotificationEmail } from './mailer.js';
-import { User } from '../../server.js'; 
+import { Hackathon, Team } from './schema.js';
+import { sendHackathonRegistrationEmail } from './mailer.js';
 
 const router = express.Router();
+
 router.use(bodyParser.json());
 
-// Create Team
-router.post('/create-team', async (req, res) => {
-    const { teamName, teamSize, problemStatement, ppt, uniqueID } = req.body;
-    const teamCode = uuidv4();
+const generateUniqueId = (title) => {
+    const randomPart = Math.floor(Math.random() * 10000); 
+    return `${title.replace(/\s+/g, '-').toLowerCase()}-${randomPart}`; 
+};
+
+router.post('/create-hackathon', async (req, res) => {
+    const { title, description, location, time, details, submissionDeadline, instructions } = req.body;
+    const hackathonId = generateUniqueId(title);
 
     try {
-        
-        const user = await User.findOne({ uniqueID });
-        if (!user) {
-            return res.status(404).json({ message: 'User not found' });
-        }
+        const newHackathon = new Hackathon({
+            hackathonId,
+            title,
+            description,
+            location,
+            time,
+            details,
+            submissionDeadline,
+            instructions
+        });
 
-        const newTeam = new Hackathon({
+        await newHackathon.save();
+        res.status(201).json({ message: 'Hackathon created successfully', hackathonId });
+    } catch (error) {
+        console.error('Error creating hackathon:', error);
+        res.status(500).json({ message: 'Error creating hackathon', error: error.message });
+    }
+});
+
+router.get('/get-teams/:hackathonId', async (req, res) => {
+    const { hackathonId } = req.params;
+
+    try {
+        const teams = await Team.find({ hackathonId }).populate('members.userId');
+        res.status(200).json(teams);
+    } catch (error) {
+        console.error('Error getting teams:', error);
+        res.status(500).json({ message: 'Error getting teams', error: error.message });
+    }
+});
+
+router.post('/create-team', async (req, res) => {
+    const { teamName, teamLeaderId, hackathonId } = req.body;
+    const teamId = generateUniqueId(teamName);
+
+    try {
+        const newTeam = new Team({
+            teamId,
             teamName,
-            teamSize,
-            teamCode,
-            leaderId: user.uniqueID, 
-            problemStatement,
-            ppt,
-            members: []
+            teamLeaderId,
+            hackathonId,
+            members: [] 
         });
 
         await newTeam.save();
-        res.status(201).json({ message: 'Team created successfully', teamCode });
+        res.status(201).json({ message: 'Team created successfully', teamId });
     } catch (error) {
         console.error('Error creating team:', error);
         res.status(500).json({ message: 'Error creating team', error: error.message });
     }
 });
 
-// Join Team
 router.post('/join-team', async (req, res) => {
-    const { teamCode, name, email, phone, uniqueID } = req.body;
+    const { teamId, userId, role } = req.body;
 
     try {
-        // Fetch the user by uniqueID
-        const user = await User.findOne({ uniqueID });
-        if (!user) {
-            return res.status(404).json({ message: 'User not found' });
-        }
-
-        const team = await Hackathon.findOne({ teamCode });
+        const team = await Team.findOne({ teamId });
         if (!team) {
             return res.status(404).json({ message: 'Team not found' });
         }
 
-        const existingMember = await Participant.findOne({ uniqueID: user.uniqueID, team: team._id });
+        const existingMember = team.members.find(member => member.userId.toString() === userId);
         if (existingMember) {
-            return res.status(400).json({ message: 'Participant is already part of the team' });
+            return res.status(400).json({ message: 'User is already part of the team' });
         }
 
-        const newParticipant = new Participant({
-            uniqueID: user.uniqueID,
-            name,
-            email,
-            phone,
-            team: team._id
-        });
-
-        await newParticipant.save();
-        team.members.push(newParticipant._id);
+        team.members.push({ userId, role });
         await team.save();
-
-        await sendTeamJoinNotificationEmail(newParticipant, team);
 
         res.status(200).json({ message: 'Joined team successfully' });
     } catch (error) {
@@ -81,23 +93,19 @@ router.post('/join-team', async (req, res) => {
     }
 });
 
-// Register Team
 router.post('/register-team', async (req, res) => {
-    const { teamCode } = req.body;
+    const { teamId } = req.body;
 
     try {
-        
-        const team = await Hackathon.findOne({ teamCode }).populate('members');
+        const team = await Team.findOne({ teamId }).populate('members.userId');
         if (!team) {
             return res.status(404).json({ message: 'Team not found' });
         }
 
-       
-        if (team.members.length !== team.teamSize) {
-            return res.status(400).json({ message: `Team size should be ${team.teamSize}` });
+        if (team.members.length === 0) {
+            return res.status(400).json({ message: 'Team has no members' });
         }
 
-     
         await sendHackathonRegistrationEmail(team);
 
         res.status(200).json({ message: 'Team registered successfully' });
@@ -108,3 +116,5 @@ router.post('/register-team', async (req, res) => {
 });
 
 export default router;
+
+

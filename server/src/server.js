@@ -12,6 +12,7 @@ import { getCurrentIST } from '../authHistory/getCurrentIST.js';
 import eventRoutes from './event/eventRoutes.js';
 import hackRoute from './event/Hackathon/hackRoute.js';
 import profileRoute from './profile.js';
+import hackRoutes from './event/Hackathon/hackRoute.js';
 // import rateLimit from 'express-rate-limit';
 import helmet from 'helmet'; 
 // import csurf from 'csurf';
@@ -30,12 +31,12 @@ const PORT = process.env.PORT || 3000;
 // }));
 // app.use(helmet.referrerPolicy({ policy: 'same-origin' }));
 
-// app.use(cors({
-//   origin: ['http://localhost:5173','https://puaiso.paruluniversity.ac.in'],
-//   methods: ['GET', 'POST', 'PUT', 'DELETE'],
-//   allowedHeaders: ['Content-Type', 'Authorization'],
-//   credentials: true,
-// }));
+app.use(cors({
+  origin: ['http://localhost:5173','https://puaiso.paruluniversity.ac.in'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
+}));
 
 app.use(bodyParser.json());
 app.use(express.json());
@@ -55,7 +56,6 @@ const tempUserSchema = new mongoose.Schema({
   otpExpires: { type: Date } 
 });
 const TempUser = mongoose.model('TempUser', tempUserSchema);
-
 const userSchema = new mongoose.Schema({
   uniqueID: { type: String, required: true, unique: true },
   firstName: { type: String, required: true },
@@ -65,7 +65,7 @@ const userSchema = new mongoose.Schema({
   whatsappNumber: { type: String, required: true },
   institute: { type: String, required: true },
   department: { type: String, required: true },
-  password: { type: String, required: true }, 
+  password: { type: String, required: true },
   registeredEvents: [
     {
       eventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },
@@ -73,19 +73,27 @@ const userSchema = new mongoose.Schema({
       eventDate: Date,
     },
   ],
+<<<<<<< HEAD
+  hackathons: [{
+    hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon' }, 
+    teamId: { type: mongoose.Schema.Types.ObjectId, ref: 'Team' }, 
+    role: { type: String }, 
+  }],
+=======
   hackathons: [
     {
       title: { type: String, required: true },
       role: { type: String, required: true },
     },
   ], 
+>>>>>>> 0162c83d856bbc369637bf6fcbac506c78bd70c6
 });
 
 
 
 
 userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next(); 
+  if (!this.isModified('password')) return next();
 
   try {
     const salt = await bcrypt.genSalt(10);
@@ -97,6 +105,7 @@ userSchema.pre('save', async function (next) {
 });
 
 const User = mongoose.model('User', userSchema);
+
 
 export { User };
 
@@ -170,6 +179,8 @@ async function sendOTP(email, otp) {
 app.use('/api', eventRoutes); 
 app.use('/api', hackRoute)
 app.use('/api/profile', profileRoute);
+app.use('/api/hackathon',hackRoutes);
+
 
 app.post('/api/auth/send-otp', async (req, res) => {
   const { email } = req.body;
