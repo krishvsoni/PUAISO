@@ -5,6 +5,7 @@ import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
+import Footer from "../components/Footer";
 
 const Createteam = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -71,6 +72,7 @@ const Createteam = () => {
       />
       
       <main className="container mx-auto mt-12 lg:p-0 p-2">
+<<<<<<< HEAD
         <section className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0">
           <div className="left-div w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md flex-grow min-h-full">
             <h1 className="text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px]">
@@ -78,6 +80,89 @@ const Createteam = () => {
             </h1>
             
             {error && <div className="text-red-500 text-center">{error}</div>} {/* Display error message */}
+=======
+        <style>
+          {`
+              /* Initial state for both divs */
+              .left-div, .right-div {
+                opacity: 0;
+                transform: translateX(0); /* Default no movement */
+                transition: opacity 1s ease-out, transform 1s ease-out;
+              }
+              
+              /* Left div slides in from left */
+              .left-div.slide-in-left {
+                opacity: 1;
+                transform: translateX(0); /* Move back to its original position */
+              }
+              
+              .left-div {
+                transform: translateX(-90px); /* Start slightly off the left side */
+              }
+              
+              /* Right div slides in from right */
+              .right-div.slide-in-right {
+                opacity: 1;
+                transform: translateX(0); /* Move back to its original position */
+              }
+              
+              .right-div {
+                transform: translateX(90px); /* Start slightly off the right side */
+              }
+            `}
+        </style>
+
+        <section
+          ref={PRSfadeInRef}
+          className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0"
+        >
+          <div className=" left-div left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md flex-grow min-h-full">
+            <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px] flex">
+              CREATE TEAM
+            </h1>
+            {/* Back Button with Arrow */}
+            <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 relative">
+              <Link to="/teamup"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                <img
+                  src="/hackbackarrow.png"
+                  alt="Arrow"
+                  className="w-4 h-4 mr-2"
+                />
+                Back
+              </button>
+              </Link>
+            </div>
+            {/* Muted Video Section */}
+            <div className="relative w-full h-64 mb-4 mt-4 px-6">
+              {/* Background Image */}
+              <img
+                src="/hackathonvideobg.png"
+                alt="Background"
+                className="w-full h-[400px] object-cover rounded-[40px]"
+              />
+              {/* Video in the Center */}
+              <div className="absolute inset-0 flex items-center justify-center mt-16">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  className="w-[70%] h-[300px] mt-11 rounded-lg"
+                >
+                  <source src="/hackathonvideo.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+            {/* New Section: Team Code Input and Button */}
+            <div className="mt-[160px] px-5">
+              {/* Paragraph */}
+              <p className="text-[#8D8A8A] text-sm md:text-base lg:text-lg mb-4 montserrat px-4 text-justify">
+                When you submit your profile as part of a team, we take the
+                strength of the entire team into consideration and not just the
+                strength of individual profiles. Sometimes, the whole is greater
+                than the sum of its parts.
+              </p>
+>>>>>>> 7da3ef8af34aae50882b255c518c5c33d1c94afc
 
             <div className="px-5 mt-[160px]">
               <div className="mb-6">
@@ -155,6 +240,26 @@ const Createteam = () => {
             </div>
           </div>
           <AIandML />
+        </section>
+        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
+          <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+              .fade-in-up {
+                opacity: 0;
+                transform: translateY(90px); /* Start below its final position */
+                transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+              }
+              
+              /* Fade in and slide up when in view */
+              .fade-in-up.show {
+                opacity: 1;
+                transform: translateY(0); /* Move to its final position */
+              }
+
+            `}
+          </style>
         </section>
       </main>
     </div>

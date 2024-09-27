@@ -33,7 +33,7 @@ const AIandML = () => {
               className="w-8 h-8 rounded-full z-10 -ml-2"
             />
           </div>
-          <p className="text-[#4C5661] ml-2">Hosted by Hetashree and 2 others</p>
+          <p className="text-[#4C5661] ml-2 text-sm md:text-base lg:text-lg ">Hosted by Hetashree and 2 others</p>
         </div>
       </div>
 
@@ -44,7 +44,7 @@ const AIandML = () => {
           <img src="/time.png" alt="Calendar Icon" className="w-8 h-8 mr-2" />
           <div>
             <h2 className="text-lg font-semibold text-[#4C5661] ">23rd March 2024</h2>
-            <p className="text-[#87868A]">10:00 AM - 3:00 PM GMT+5:30</p>
+            <p className="text-[#87868A] text-sm md:text-base">10:00 AM - 3:00 PM GMT+5:30</p>
           </div>
         </div>
 
@@ -57,7 +57,7 @@ const AIandML = () => {
           />
           <div>
             <h2 className="text-lg font-semibold text-[#4C5661] ">PIET Campus</h2>
-            <p className="text-[#87868A]">L-404, CV Raman Building</p>
+            <p className="text-[#87868A] text-sm md:text-base">L-404, CV Raman Building</p>
           </div>
         </div>
       </div>
@@ -65,7 +65,7 @@ const AIandML = () => {
       {/* About Section */}
       <div className="mb-6 justify-start lg:mx-12 md:mx-6 mx-4">
         <h2 className="text-2xl font-bold mb-2 text-[#4C5661]">About</h2>
-        <p className="text-[#8D8A8A]">
+        <p className="text-[#8D8A8A] text-sm md:text-base lg:text-lg">
           We envision a world where AI and Web3 converge to create a
           decentralized and intelligent ecosystem. We envision a world where AI
           and Web3...
@@ -75,11 +75,11 @@ const AIandML = () => {
       {/* Hackathon Details Section */}
       <div className="mb-4 lg:ml-12 md:ml-6 ml-4">
         <h2 className="text-2xl font-bold mb-2 text-[#4C5661]">Hackathon Details</h2>
-        <p className="text-[#8D8A8A]">
+        <p className="text-[#8D8A8A] text-sm md:text-base lg:text-lg">
           Venue - Parul University - 109-Seminar Hall, CV Raman building, Parul
           University
         </p>
-        <ul className="list-disc pl-5 text-[#8D8A8A]">
+        <ul className="list-disc pl-5 text-[#8D8A8A] text-sm md:text-base lg:text-lg">
           <li>10:00 AM - Arrival</li>
           <li>10:30 AM - Opening</li>
           <li>11:00 AM - Introduction to Web3 & The Graph Workshop</li>
@@ -91,7 +91,7 @@ const AIandML = () => {
       {/* Venue and Necessities Section */}
       <div className="justify-items-start lg:ml-12 mb-2 md:ml-6 md:mb-6 lg:mb-2 ml-4">
         <h2 className="text-2xl font-bold text-[#4C5661]">Venue & Necessities</h2>
-        <p className="text-[#8D8A8A]">GM Builders! 🎉</p>
+        <p className="text-[#8D8A8A] text-sm md:text-base lg:text-lg">GM Builders! 🎉</p>
       </div>
     </div>
   );

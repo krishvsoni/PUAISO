@@ -42,7 +42,13 @@ const Otp = () => {
       });
       
       if (response.status === 200) {
-        navigate("/login");
+        setSuccess(true); // Show Verified message
+        setError(null);
+
+        // After showing the "Verified" div for 2 seconds, navigate to login
+        setTimeout(() => {
+          navigate("/login"); // Navigate to login after showing "Verified"
+        }, 2000); // 2 seconds delay
       } else {
         setError(response.data.error);
       }
@@ -140,10 +146,12 @@ const Otp = () => {
           </button>
         </form>
 
-        <div className="text-center flex items-center justify-end mt-12">
-          <p className="text-2xl font-extrabold roboto-flex" style={{ color: "#29292B" }}>Verified</p>
-          <img src="/verified.png" alt="Verified Icon" className="inline-block ml-2 w-10 h-10" />
-        </div>
+        {success && (
+          <div className="text-center flex items-center justify-end mt-12">
+            <p className="text-2xl font-extrabold roboto-flex" style={{ color: "#29292B" }}>Verified</p>
+            <img src="/verified.png" alt="Verified Icon" className="inline-block ml-2 w-10 h-10" />
+          </div>
+        )}
         <style>
             {`
               .popup {

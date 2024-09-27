@@ -123,6 +123,79 @@ const Hackathondetails = () => {
             <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] z-30">
               TEAM DETAILS
             </h1>
+<<<<<<< HEAD
+=======
+            {/* Back Button with Arrow */}
+            <div className="flex justify-end lg:mt-1 lg:pr-10 md:mt-6 md:pr-6 pr-5">
+              <Link to="/jointeam"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                <img
+                  src="/hackbackarrow.png"
+                  alt="Arrow"
+                  className="w-4 h-4 mr-2"
+                />
+                Back
+              </button></Link>
+            </div>
+            {/* Instructions Section */}
+            <div className="mt-8 px-10">
+              <h2 className="lg:text-2xl md:text-xl text-xl font-semibold text-[#4C5661] mb-4 montserrat">
+                Instructions
+              </h2>
+
+              {/* Scrollable Div for Instructions */}
+              <div
+                className="h-[300px] overflow-y-auto rounded-md text-[#8D8A8A] montserrat lg:text-[16px] md:text-sm text-sm"
+                style={{
+                  scrollbarWidth: "thin" /* For Firefox */,
+                  scrollbarColor: "#4C5661 transparent" /* For Firefox */,
+                }}
+              >
+                <style>{`
+                   .relative::-webkit-scrollbar {
+                     width: 12px;
+                   }
+     
+                   .relative::-webkit-scrollbar-track {
+                     background-color: transparent;
+                   }
+     
+                   .relative::-webkit-scrollbar-thumb {
+                     background-color: #4b7bec;
+                     border-radius: 10px;
+                   }
+     
+                   .relative::-webkit-scrollbar-thumb:hover {
+                     background-color: #3867d6;
+                   }
+                `}</style>
+                <p className="mb-2">
+                  AI & ML Hackathon organizers wish to know the following for
+                  evaluating your application.
+                </p>
+                <p className="mb-2">Idea Submission *</p>
+                <p className="mb-2">Procedure</p>
+                <p className="mb-2">
+                  Each Team, or Participant (in case of solo participation) is
+                  requested to upload their idea presentation in a pdf format.
+                  This very ppt shall be used for evaluation, therefore please
+                  ensure to upload the presentation.
+                </p>
+                <p className="mb-2 font-bold">
+                  NOTE: ONLY ONE MEMBER PER TEAM (PREFERABLY THE TEAM LEADER
+                  SHOULD UPLOAD THE IDEA)
+                </p>
+                <p className="mb-2">Steps:</p>
+                <ol className="list-decimal pl-5">
+                  <li>Create a folder in google drive with your team name.</li>
+                  <li>If you are an individual, you can give your name.</li>
+                  <li>Put your idea presentation in the google drive link.</li>
+                  <li>Make it publicly shareable.</li>
+                  <li>Paste the link in the given input box.</li>
+                </ol>
+              </div>
+            </div>
+            {/* Disabled Input Fields */}
+>>>>>>> 7da3ef8af34aae50882b255c518c5c33d1c94afc
             <div className="mt-6 px-10 text-[#4C5661]">
               <div className="mb-4">
                 <label className="block text-sm font-bold mb-2 montserrat">

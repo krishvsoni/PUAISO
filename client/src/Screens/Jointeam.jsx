@@ -5,6 +5,7 @@ import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
+import Footer from "../components/Footer";
 
 const Jointeam = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -66,6 +67,7 @@ const Jointeam = () => {
         Announcements={Announcements}
       />
 
+<<<<<<< HEAD
       {isProfileOpen && <Profile closePopup={toggleProfilePopup} />}
       {isNotificationOpen && <Notification closePopup={toggleNotificationPopup} />}
       {isAnnouncementsOpen && <Announcements closePopup={toggleAnnouncementsPopup} />}
@@ -82,6 +84,25 @@ const Jointeam = () => {
               <Link to="/teamup">
                 <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
                   <img src="/hackbackarrow.png" alt="Arrow" className="w-4 h-4 mr-2" />
+=======
+        <section
+          ref={PRSfadeInRef}
+          className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0"
+        >
+          <div className=" left-div left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md flex-grow min-h-full">
+            <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px] flex">
+              JOIN TEAM
+            </h1>
+            {/* Back Button with Arrow */}
+            <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 relative">
+              <Link to="/teamup">
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                  <img
+                    src="/hackbackarrow.png"
+                    alt="Arrow"
+                    className="w-4 h-4 mr-2"
+                  />
+>>>>>>> 7da3ef8af34aae50882b255c518c5c33d1c94afc
                   Back
                 </button>
               </Link>
@@ -100,8 +121,17 @@ const Jointeam = () => {
 
             {/* Team Code Input */}
             <div className="mt-[160px] px-5">
+<<<<<<< HEAD
               <p className="text-[#8D8A8A] text-lg mb-4 montserrat px-4 text-justify">
                 Enter the team code provided by your leader to join an existing team.
+=======
+              {/* Paragraph */}
+              <p className="text-[#8D8A8A] text-sm md:text-base lg:text-lg mb-4 montserrat px-4 text-justify">
+                When you submit your profile as part of a team, we take the
+                strength of the entire team into consideration and not just the
+                strength of individual profiles. Sometimes, the whole is greater
+                than the sum of its parts.
+>>>>>>> 7da3ef8af34aae50882b255c518c5c33d1c94afc
               </p>
 
               <div className="mb-6 px-4">
@@ -130,6 +160,29 @@ const Jointeam = () => {
             </div>
           </div>
           <AIandML />
+<<<<<<< HEAD
+=======
+        </section>
+        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
+          <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+              .fade-in-up {
+                opacity: 0;
+                transform: translateY(90px); /* Start below its final position */
+                transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+              }
+              
+              /* Fade in and slide up when in view */
+              .fade-in-up.show {
+                opacity: 1;
+                transform: translateY(0); /* Move to its final position */
+              }
+
+            `}
+          </style>
+>>>>>>> 7da3ef8af34aae50882b255c518c5c33d1c94afc
         </section>
       </main>
     </div>
