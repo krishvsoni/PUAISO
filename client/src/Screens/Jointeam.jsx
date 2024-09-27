@@ -142,8 +142,11 @@ const Jointeam = () => {
                   id="team-code"
                   type="text"
                   placeholder="e.g. AS52JH56"
+<<<<<<< HEAD
                   value={teamCode}
                   onChange={(e) => setTeamCode(e.target.value)}
+=======
+>>>>>>> 14225cc42706323b56a8815ee5a6e4fa5f5bab92
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
                 />
               </div>

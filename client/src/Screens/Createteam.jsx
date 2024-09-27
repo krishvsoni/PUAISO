@@ -121,6 +121,7 @@ const Createteam = () => {
               CREATE TEAM
             </h1>
             {/* Back Button with Arrow */}
+<<<<<<< HEAD
             <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 relative">
               <Link to="/teamup"><button className="flex items-center lg:text-2xl text-[#4C5661] inter">
                 <img
@@ -130,6 +131,18 @@ const Createteam = () => {
                 />
                 Back
               </button>
+=======
+            <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 ">
+              <Link to="/teamup">
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                  <img
+                    src="/hackbackarrow.png"
+                    alt="Arrow"
+                    className="w-4 h-4 mr-2"
+                  />
+                  Back
+                </button>
+>>>>>>> 14225cc42706323b56a8815ee5a6e4fa5f5bab92
               </Link>
             </div>
             {/* Muted Video Section */}
@@ -171,6 +184,7 @@ const Createteam = () => {
                 </label>
                 <input
                   type="text"
+<<<<<<< HEAD
                   placeholder="Awesome Team Name"
                   value={teamName}
                   onChange={(e) => {
@@ -236,10 +250,46 @@ const Createteam = () => {
                 >
                   Create a Team
                 </button>
+=======
+                  placeholder="_bits_init_"
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
+                />
+              </div>
+
+              {/* Team Size Section */}
+              <div className="mb-6 px-4">
+                <label
+                  htmlFor="team-size"
+                  className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat"
+                >
+                  Team Size
+                </label>
+                <input
+                  id="team-size"
+                  type="number"
+                  min="1"
+                  max="5"
+                  placeholder="Enter team size"
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
+                />
+                <p className="text-sm text-right text-[#4C5661] mt-2">
+                  1-5 team members
+                </p>
+              </div>
+
+              {/* Create Button */}
+              <div className="flex justify-center px-4">
+                <Link to="/hackathondetails">
+                  <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#29292B] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 inter">
+                    Create a Team
+                  </button>
+                </Link>
+>>>>>>> 14225cc42706323b56a8815ee5a6e4fa5f5bab92
               </div>
             </div>
           </div>
           <AIandML />
+<<<<<<< HEAD
         </section>
         <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
           <Footer />
@@ -260,6 +310,8 @@ const Createteam = () => {
 
             `}
           </style>
+=======
+>>>>>>> 14225cc42706323b56a8815ee5a6e4fa5f5bab92
         </section>
       </main>
     </div>
