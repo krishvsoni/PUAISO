@@ -5,7 +5,7 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
-import crypto from 'crypto'; 
+import crypto from 'crypto';
 import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
 import { getCurrentIST } from '../authHistory/getCurrentIST.js';
@@ -14,9 +14,9 @@ import hackRoute from './event/Hackathon/hackRoute.js';
 import profileRoute from './profile.js';
 import hackRoutes from './event/Hackathon/hackRoute.js';
 // import rateLimit from 'express-rate-limit';
-import helmet from 'helmet'; 
+import helmet from 'helmet';
 // import csurf from 'csurf';
-import cookieParser from 'cookie-parser'; 
+import cookieParser from 'cookie-parser';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,7 +32,7 @@ const PORT = process.env.PORT || 3000;
 // app.use(helmet.referrerPolicy({ policy: 'same-origin' }));
 
 app.use(cors({
-  origin: ['http://localhost:5173','https://puaiso.paruluniversity.ac.in'],
+  origin: ['http://localhost:5173', 'https://puaiso.paruluniversity.ac.in'],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
@@ -40,8 +40,8 @@ app.use(cors({
 
 app.use(bodyParser.json());
 app.use(express.json());
-app.use(cookieParser()); 
-app.use(helmet()); 
+app.use(cookieParser());
+app.use(helmet());
 
 // const csrfProtection = csurf({ cookie: true });
 // app.use(csrfProtection);
@@ -53,7 +53,7 @@ connectDB();
 const tempUserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   emailOTP: { type: String, required: true },
-  otpExpires: { type: Date } 
+  otpExpires: { type: Date }
 });
 const TempUser = mongoose.model('TempUser', tempUserSchema);
 const userSchema = new mongoose.Schema({
@@ -73,22 +73,13 @@ const userSchema = new mongoose.Schema({
       eventDate: Date,
     },
   ],
-<<<<<<< HEAD
   hackathons: [{
-    hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon' }, 
-    teamId: { type: mongoose.Schema.Types.ObjectId, ref: 'Team' }, 
-    role: { type: String }, 
+    hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon' },
+    teamId: { type: mongoose.Schema.Types.ObjectId, ref: 'Team' },
+    role: { type: String },
   }],
-=======
-  hackathons: [
-    {
-      title: { type: String, required: true },
-      role: { type: String, required: true },
-    },
-  ], 
->>>>>>> 0162c83d856bbc369637bf6fcbac506c78bd70c6
-});
 
+});
 
 
 
@@ -147,7 +138,7 @@ const transporter = nodemailer.createTransport({
   port: 465,
   secure: true,
   auth: {
-     user: process.env.EMAIL,
+    user: process.env.EMAIL,
     pass: process.env.EMAIL_PASSWORD,
   },
   tls: {
@@ -176,10 +167,10 @@ async function sendOTP(email, otp) {
   }
 }
 
-app.use('/api', eventRoutes); 
+app.use('/api', eventRoutes);
 app.use('/api', hackRoute)
 app.use('/api/profile', profileRoute);
-app.use('/api/hackathon',hackRoutes);
+app.use('/api/hackathon', hackRoutes);
 
 
 app.post('/api/auth/send-otp', async (req, res) => {
@@ -202,7 +193,7 @@ app.post('/api/auth/send-otp', async (req, res) => {
     const tempUser = await TempUser.findOneAndUpdate(
       { email },
       { emailOTP: otp, otpExpires },
-      { new: true, upsert: true } 
+      { new: true, upsert: true }
     );
 
     const otpSent = await sendOTP(email, otp);
@@ -395,8 +386,8 @@ app.post('/api/auth/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    user.loginAt = getCurrentIST();  
-    user.location = req.location;    
+    user.loginAt = getCurrentIST();
+    user.location = req.location;
     await user.save();
 
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
@@ -404,10 +395,10 @@ app.post('/api/auth/login', async (req, res) => {
     res.cookie('token', token, { httpOnly: true, maxAge: 3600000 }); // 1 hour
     res.cookie('uniqueID', user.uniqueID, { httpOnly: true, maxAge: 3600000 }); // 1 hour
 
-    res.json({ 
-      message: 'Login successful', 
+    res.json({
+      message: 'Login successful',
       token,
-      uniqueID: user.uniqueID 
+      uniqueID: user.uniqueID
     });
   } catch (error) {
     console.error(error);
@@ -416,7 +407,7 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 app.post('/api/auth/logout', (req, res) => {
-  res.clearCookie('token'); 
+  res.clearCookie('token');
 
   res.status(200).json({ message: 'Logged out successfully' });
 });
@@ -436,6 +427,6 @@ app.get('/', (req, res) => {
   res.send('Welcome To PUAISO API');
 });
 
-app.listen(PORT,'0.0.0.0', () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server is running on port ${PORT}`);
 });
