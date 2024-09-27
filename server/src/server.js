@@ -10,6 +10,7 @@ import connectDB from './db/index.js';
 import { deptCodes, instituteCodes } from './memberShipID.js';
 import { getCurrentIST } from '../authHistory/getCurrentIST.js';
 import eventRoutes from './event/eventRoutes.js';
+import hackRoute from './event/Hackathon/hackRoute.js';
 import profileRoute from './profile.js';
 import hackRoutes from './event/Hackathon/hackRoute.js';
 // import rateLimit from 'express-rate-limit';
@@ -72,12 +73,24 @@ const userSchema = new mongoose.Schema({
       eventDate: Date,
     },
   ],
+<<<<<<< HEAD
   hackathons: [{
     hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon' }, 
     teamId: { type: mongoose.Schema.Types.ObjectId, ref: 'Team' }, 
     role: { type: String }, 
   }],
+=======
+  hackathons: [
+    {
+      title: { type: String, required: true },
+      role: { type: String, required: true },
+    },
+  ], 
+>>>>>>> 0162c83d856bbc369637bf6fcbac506c78bd70c6
 });
+
+
+
 
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
@@ -164,6 +177,7 @@ async function sendOTP(email, otp) {
 }
 
 app.use('/api', eventRoutes); 
+app.use('/api', hackRoute)
 app.use('/api/profile', profileRoute);
 app.use('/api/hackathon',hackRoutes);
 

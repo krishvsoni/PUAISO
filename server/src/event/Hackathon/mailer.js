@@ -1,0 +1,69 @@
+import nodemailer from 'nodemailer';
+
+const transporter = nodemailer.createTransport({
+  service: 'Gmail',
+  host: 'smtp.gmail.com',
+  port: 465,
+  secure: true,
+  auth: {
+    user: process.env.EMAIL,
+    pass: process.env.EMAIL_PASSWORD,
+  },
+  tls: {
+    rejectUnauthorized: false,
+  },
+});
+
+// Send registration confirmation email
+export const sendHackathonRegistrationEmail = async (team) => {
+  const mailOptions = {
+    from: process.env.EMAIL,
+    to: team.members.map(member => member.email).join(','),
+    subject: `Hackathon Registration Confirmation for Team: ${team.teamName}`,
+    html: `
+      <h1>Your team "${team.teamName}" has been registered for the Hackathon</h1>
+      <p>Here are the details of your team:</p>
+      <ul>
+        <li><strong>Team Name:</strong> ${team.teamName}</li>
+        <li><strong>Problem Statement:</strong> ${team.problemStatement}</li>
+        <li><strong>Team Code:</strong> ${team.teamCode}</li>
+        <li><strong>Team Leader ID:</strong> ${team.leaderId}</li>
+        <li><strong>PPT Link:</strong> ${team.ppt}</li>
+      </ul>
+      <p>Best of luck in the hackathon!</p>
+    `,
+  };
+
+  try {
+    await transporter.sendMail(mailOptions);
+    console.log(`Hackathon registration email sent to team members: ${team.members.map(member => member.email)}`);
+  } catch (error) {
+    console.error('Error sending hackathon registration email:', error);
+  }
+};
+
+// Send team join notification email
+export const sendTeamJoinNotificationEmail = async (participant, team) => {
+  const mailOptions = {
+    from: process.env.EMAIL,
+    to: participant.email,
+    subject: `Welcome to the Team: ${team.teamName}`,
+    html: `
+      <h1>Hello ${participant.name},</h1>
+      <p>You have successfully joined the team "${team.teamName}". Here are the team details:</p>
+      <ul>
+        <li><strong>Team Name:</strong> ${team.teamName}</li>
+        <li><strong>Problem Statement:</strong> ${team.problemStatement}</li>
+        <li><strong>Team Code:</strong> ${team.teamCode}</li>
+      </ul>
+      <p>Best of luck in the hackathon!</p>
+    `,
+  };
+
+  try {
+    await transporter.sendMail(mailOptions);
+    console.log(`Team join notification email sent to ${participant.name}`);
+  } catch (error) {
+    console.error('Error sending team join notification email:', error);
+  }
+};
