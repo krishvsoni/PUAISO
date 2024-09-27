@@ -13,13 +13,11 @@ const hackathonSchema = new mongoose.Schema({
 });
 
 const participantSchema = new mongoose.Schema({
-    // karte hai kuch iska bhi
-    membershipId: { type: String, required: true },
+    uniqueID: { type: String, required: true },
     name: { type: String, required: true },
     email: { type: String, required: true },
-    phone: { type: Number, required: true }, 
+    phone: { type: String, required: true }, 
     team: { type: mongoose.Schema.Types.ObjectId, ref: "Hackathon" },
-
 });
 
 const Hackathon = mongoose.model('Hackathon', hackathonSchema);

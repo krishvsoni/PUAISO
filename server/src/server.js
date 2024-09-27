@@ -72,8 +72,17 @@ const userSchema = new mongoose.Schema({
       eventTitle: String,
       eventDate: Date,
     },
+  ],
+  hackathons: [
+    {
+      title: { type: String, required: true },
+      role: { type: String, required: true },
+    },
   ], 
 });
+
+
+
 
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next(); 
