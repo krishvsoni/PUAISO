@@ -2,17 +2,43 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import { Hackathon, Team } from './schema.js';
 import { sendHackathonRegistrationEmail } from './mailer.js';
-
+import mongoose from 'mongoose';
+import  { User } from '../../server.js';
 const router = express.Router();
+const { ObjectId } = mongoose.Types;
+
+/*
+
+TODO: 
+1. make all routes secure except for create-hackathon
+2. use the User model to validate uniqueID and teamLeaderId in create-team
+3. use the User model to validate userId in join-team
+4. use server.js middleware here to validate JWTs
+
+*/
 
 router.use(bodyParser.json());
 
 const generateUniqueId = (title) => {
+    const randomPart = Math.floor(Math.random() * 10000);
+    return `${title.replace(/\s+/g, '-').toLowerCase()}-${randomPart}`;
+};
+
+const generateTeamCode = (teamName) => {
     const randomPart = Math.floor(Math.random() * 10000); 
-    return `${title.replace(/\s+/g, '-').toLowerCase()}-${randomPart}`; 
+    return `${teamName.replace(/\s+/g, '').toUpperCase()}-${randomPart}`;
+};
+
+const validateHackathon = (req, res) => {
+    const { title, description, location, time, submissionDeadline } = req.body;
+    if (!title || !description || !location || !time || !submissionDeadline) {
+        return res.status(400).json({ message: 'Missing required fields' });
+    }
 };
 
 router.post('/create-hackathon', async (req, res) => {
+    validateHackathon(req, res); 
+
     const { title, description, location, time, details, submissionDeadline, instructions } = req.body;
     const hackathonId = generateUniqueId(title);
 
@@ -25,7 +51,7 @@ router.post('/create-hackathon', async (req, res) => {
             time,
             details,
             submissionDeadline,
-            instructions
+            instructions,
         });
 
         await newHackathon.save();
@@ -50,19 +76,26 @@ router.get('/get-teams/:hackathonId', async (req, res) => {
 
 router.post('/create-team', async (req, res) => {
     const { teamName, teamLeaderId, hackathonId } = req.body;
+
+    if (!mongoose.isValidObjectId(teamLeaderId) || !mongoose.isValidObjectId(hackathonId)) {
+        return res.status(400).json({ message: 'Invalid teamLeaderId or hackathonId' });
+    }
+
     const teamId = generateUniqueId(teamName);
+    const teamCode = generateTeamCode(teamName);
 
     try {
         const newTeam = new Team({
             teamId,
             teamName,
-            teamLeaderId,
-            hackathonId,
-            members: [] 
+            hackathonId: new mongoose.Types.ObjectId(hackathonId),  
+            teamLeaderId: new mongoose.Types.ObjectId(teamLeaderId),  
+            teamCode,
+            members: [{ userId: new mongoose.Types.ObjectId(teamLeaderId), role: 'Captain' }],  
         });
 
         await newTeam.save();
-        res.status(201).json({ message: 'Team created successfully', teamId });
+        res.status(201).json({ message: 'Team created successfully', teamId, teamCode });
     } catch (error) {
         console.error('Error creating team:', error);
         res.status(500).json({ message: 'Error creating team', error: error.message });
@@ -70,10 +103,10 @@ router.post('/create-team', async (req, res) => {
 });
 
 router.post('/join-team', async (req, res) => {
-    const { teamId, userId, role } = req.body;
+    const { teamCode, userId } = req.body;
 
     try {
-        const team = await Team.findOne({ teamId });
+        const team = await Team.findOne({ teamCode });
         if (!team) {
             return res.status(404).json({ message: 'Team not found' });
         }
@@ -83,7 +116,7 @@ router.post('/join-team', async (req, res) => {
             return res.status(400).json({ message: 'User is already part of the team' });
         }
 
-        team.members.push({ userId, role });
+        team.members.push({ userId: new ObjectId(userId), role: 'Hacker' });  
         await team.save();
 
         res.status(200).json({ message: 'Joined team successfully' });
@@ -95,6 +128,10 @@ router.post('/join-team', async (req, res) => {
 
 router.post('/register-team', async (req, res) => {
     const { teamId } = req.body;
+
+    if (!teamId) {
+        return res.status(400).json({ message: 'Missing teamId' });
+    }
 
     try {
         const team = await Team.findOne({ teamId }).populate('members.userId');
@@ -116,5 +153,3 @@ router.post('/register-team', async (req, res) => {
 });
 
 export default router;
-
-
