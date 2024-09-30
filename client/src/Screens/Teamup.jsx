@@ -2,10 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
 import Footer from "../components/Footer";
+
 
 const Teamup = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false); // State to manage profile pop-up visibility
@@ -24,6 +25,24 @@ const Teamup = () => {
   };
 
   const [isVisible, setIsVisible] = useState(false);
+
+  const navigate = useNavigate();
+
+  const generateRandomAlphanumericString = (length) => {
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < length; i++) {
+      result += characters.charAt(Math.floor(Math.random() * characters.length));
+    }
+    return result;
+  };
+
+  const handleCreateTeamClick = () => {
+    const teamLeaderId = generateRandomAlphanumericString(8);
+    const hackathonId = generateRandomAlphanumericString(8);
+
+    navigate('/createteam', { state: { teamLeaderId, hackathonId } });
+  };
 
   // Show or hide the button based on scroll position
   const toggleVisibility = () => {
@@ -263,6 +282,7 @@ const Teamup = () => {
                   </button>
                 </Link>
 
+<<<<<<< HEAD
                 <div className="text-center my-4 text-lg font-semibold mb-6">
                   OR
                 </div>
@@ -272,10 +292,20 @@ const Teamup = () => {
                     Create a Team
                   </button>
                 </Link>
+=======
+                <div className="text-center my-4 text-lg font-semibold mb-6">OR</div>
+
+                {/* <Link to="/createteam"> */}
+                <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#29292B] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex " onClick={handleCreateTeamClick}>
+                  Create a Team
+                </button>
+                {/* </Link> */}
+>>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
               </div>
             </div>
           </div>
           <AIandML />
+<<<<<<< HEAD
         </section>
         <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
           <Footer />
@@ -296,6 +326,8 @@ const Teamup = () => {
 
             `}
           </style>
+=======
+>>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
         </section>
       </main>
     </div>

@@ -12,6 +12,7 @@ const hackathonSchema = new mongoose.Schema({
 });
 
 const teamSchema = new mongoose.Schema({
+<<<<<<< HEAD
   teamId: { type: String, unique: true, required: true },
   teamName: { type: String, required: true },
   hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon', required: true },
@@ -19,6 +20,17 @@ const teamSchema = new mongoose.Schema({
   members: [{
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     role: { type: String, required: true },
+=======
+  teamId: { type: String, required: true, unique: true },
+  teamName: { type: String, required: true },
+  hackathonId: { type: String, required: true }, // Reference to Hackathon
+  teamLeaderId: { type: String, required: true }, // Reference to team leader
+  teamSize: { type: Number, required: true, min: 1, max: 5 },
+  category: { type: String, required: true }, 
+  members: [{
+    userId: { type: String, required: true }, // Reference to User
+    role: { type: String, required: true }, // Role within the team (e.g., Developer, Designer)
+>>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
   }],
   teamCode: { type: String, required: true, unique: true },
 });
