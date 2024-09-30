@@ -282,17 +282,6 @@ const Teamup = () => {
                   </button>
                 </Link>
 
-<<<<<<< HEAD
-                <div className="text-center my-4 text-lg font-semibold mb-6">
-                  OR
-                </div>
-
-                <Link to="/createteam">
-                  <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#29292B] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex ">
-                    Create a Team
-                  </button>
-                </Link>
-=======
                 <div className="text-center my-4 text-lg font-semibold mb-6">OR</div>
 
                 {/* <Link to="/createteam"> */}
@@ -300,34 +289,10 @@ const Teamup = () => {
                   Create a Team
                 </button>
                 {/* </Link> */}
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
               </div>
             </div>
           </div>
           <AIandML />
-<<<<<<< HEAD
-        </section>
-        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
-          <Footer />
-          <style>
-            {`
-              /* Initial state for the section */
-              .fade-in-up {
-                opacity: 0;
-                transform: translateY(90px); /* Start below its final position */
-                transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
-              }
-              
-              /* Fade in and slide up when in view */
-              .fade-in-up.show {
-                opacity: 1;
-                transform: translateY(0); /* Move to its final position */
-              }
-
-            `}
-          </style>
-=======
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
         </section>
       </main>
     </div>

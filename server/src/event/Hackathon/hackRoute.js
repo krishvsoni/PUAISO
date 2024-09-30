@@ -1,20 +1,10 @@
-<<<<<<< HEAD
-import express from 'express';
-import bodyParser from 'body-parser';
-import jwt from 'jsonwebtoken';
-import { Hackathon, Team } from './schema.js';
-import { sendHackathonRegistrationEmail } from './mailer.js';
-import mongoose from 'mongoose';
-import { User } from '../../server.js';
-
-=======
 import express from "express";
 import bodyParser from "body-parser";
 import { Hackathon, Team } from "./schema.js";
-import { sendHackathonRegistrationEmail } from "./mailer.js";
+import { sendHackathonRegistrationEmail, sendTeamJoinNotificationEmail} from "./mailer.js";
 import mongoose from "mongoose";
 import { User } from "../../server.js";
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
+import jwt from 'jsonwebtoken';
 const router = express.Router();
 const { ObjectId } = mongoose.Types;
 
@@ -48,19 +38,6 @@ const generateTeamCode = (teamName) => {
   return `${teamName.replace(/\s+/g, "").toUpperCase()}-${randomPart}`;
 };
 
-<<<<<<< HEAD
-const validateHackathon = (req, res, next) => {
-    const { title, description, location, time, submissionDeadline } = req.body;
-    if (!title || !description || !location || !time || !submissionDeadline) {
-        return res.status(400).json({ message: 'Missing required fields' });
-    }
-    next();
-};
-
-router.post('/create-hackathon', validateJWT, validateHackathon, async (req, res) => {
-    const { title, description, location, time, details, submissionDeadline, instructions } = req.body;
-    const hackathonId = generateUniqueId(title);
-=======
 const validateHackathon = (req, res) => {
   const { title, description, location, time, submissionDeadline } = req.body;
   if (!title || !description || !location || !time || !submissionDeadline) {
@@ -81,7 +58,6 @@ router.post("/create-hackathon", async (req, res) => {
     instructions,
   } = req.body;
   const hackathonId = generateUniqueId(title);
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
 
   try {
     const newHackathon = new Hackathon({
@@ -107,16 +83,11 @@ router.post("/create-hackathon", async (req, res) => {
   }
 });
 
-<<<<<<< HEAD
-router.get('/get-teams/:hackathonId', validateJWT, async (req, res) => {
-    const { hackathonId } = req.params;
-=======
 router.get("/get-teams/:hackathonId", async (req, res) => {
   const { hackathonId } = req.params;
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
 
   try {
-    const teams = await Team.find({ hackathonId }).populate("members.userId");
+    const teams = await Team.find({ hackathonId });
     res.status(200).json(teams);
   } catch (error) {
     console.error("Error getting teams:", error);
@@ -126,100 +97,12 @@ router.get("/get-teams/:hackathonId", async (req, res) => {
   }
 });
 
-<<<<<<< HEAD
-router.post('/create-team', validateJWT, async (req, res) => {
-    const { teamName, hackathonId } = req.body;
-    const teamLeaderId = req.user.userId;
-=======
 router.post("/create-team", async (req, res) => {
   const { teamName, teamLeaderId, hackathonId, teamSize, category } = req.body;
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
 
   const teamId = generateUniqueId(teamName);
   const teamCode = generateTeamCode(teamName);
 
-<<<<<<< HEAD
-    const teamLeader = await User.findById(teamLeaderId);
-    if (!teamLeader) {
-        return res.status(404).json({ message: 'Team leader not found' });
-    }
-
-    const teamId = generateUniqueId(teamName);
-    const teamCode = generateTeamCode(teamName);
-
-    try {
-        const newTeam = new Team({
-            teamId,
-            teamName,
-            hackathonId: new ObjectId(hackathonId),
-            teamLeaderId: new ObjectId(teamLeaderId),
-            teamCode,
-            members: [{ userId: new ObjectId(teamLeaderId), role: 'Captain' }],
-        });
-
-        await newTeam.save();
-
-        // Update user's hackathons array
-        await User.findByIdAndUpdate(teamLeaderId, {
-            $push: { 
-                hackathons: {
-                    hackathonId: new ObjectId(hackathonId),
-                    teamId: newTeam._id,
-                    role: 'Captain'
-                }
-            }
-        });
-
-        res.status(201).json({ message: 'Team created successfully', teamId, teamCode });
-    } catch (error) {
-        console.error('Error creating team:', error);
-        res.status(500).json({ message: 'Error creating team', error: error.message });
-    }
-});
-
-router.post('/join-team', validateJWT, async (req, res) => {
-    const { teamCode } = req.body;
-    const userId = req.user.userId;
-
-    if (!mongoose.isValidObjectId(userId)) {
-        return res.status(400).json({ message: 'Invalid userId' });
-    }
-
-    const user = await User.findById(userId);
-    if (!user) {
-        return res.status(404).json({ message: 'User not found' });
-    }
-
-    try {
-        const team = await Team.findOne({ teamCode });
-        if (!team) {
-            return res.status(404).json({ message: 'Team not found' });
-        }
-
-        const existingMember = team.members.find(member => member.userId.toString() === userId);
-        if (existingMember) {
-            return res.status(400).json({ message: 'User is already part of the team' });
-        }
-
-        team.members.push({ userId: new ObjectId(userId), role: 'Hacker' });
-        await team.save();
-
-        // Update user's hackathons array
-        await User.findByIdAndUpdate(userId, {
-            $push: { 
-                hackathons: {
-                    hackathonId: team.hackathonId,
-                    teamId: team._id,
-                    role: 'Hacker'
-                }
-            }
-        });
-
-        res.status(200).json({ message: 'Joined team successfully' });
-    } catch (error) {
-        console.error('Error joining team:', error);
-        res.status(500).json({ message: 'Error joining team', error: error.message });
-=======
   // console.log(te);
 
   if (!teamId) {
@@ -236,7 +119,7 @@ router.post('/join-team', validateJWT, async (req, res) => {
       teamLeaderId,
       teamSize,
       category,
-      members: [{ userId: teamLeaderId, role: "Captain" }],
+      members: [{ name: teamLeaderId, role: "Captain" }],
       teamCode,
     });
 
@@ -252,86 +135,107 @@ router.post('/join-team', validateJWT, async (req, res) => {
   }
 });
 
-router.post("/join-team", async (req, res) => {
-  const { teamCode, userId } = req.body;
+///////////////
 
-  try {
-    const team = await Team.findOne({ teamCode });
-    if (!team) {
-      return res.status(404).json({ message: "Team not found" });
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
-    }
-
-    const existingMember = team.members.find(
-      (member) => member.userId.toString() === userId
-    );
-    if (existingMember) {
-      return res
-        .status(400)
-        .json({ message: "User is already part of the team" });
-    }
-
-    team.members.push({ userId: new ObjectId(userId), role: "Hacker" });
-    await team.save();
-
-    res.status(200).json({ message: "Joined team successfully" });
-  } catch (error) {
-    console.error("Error joining team:", error);
-    res
-      .status(500)
-      .json({ message: "Error joining team", error: error.message });
-  }
-});
-
-<<<<<<< HEAD
-router.post('/register-team', validateJWT, async (req, res) => {
-    const { teamId } = req.body;
-=======
-router.post("/register-team", async (req, res) => {
-  const { teamId } = req.body;
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
-
-  if (!teamId) {
-    return res.status(400).json({ message: "Missing teamId" });
-  }
-
-  try {
-    const team = await Team.findOne({ teamId }).populate("members.userId");
-    if (!team) {
-      return res.status(404).json({ message: "Team not found" });
-    }
-
-<<<<<<< HEAD
+// New route to get team details by user ID
+router.get("/get-teams/:hackathonId", async (req, res) => {
+    const { hackathonId } = req.params;
+  
     try {
-        const team = await Team.findOne({ teamId }).populate('members.userId');
-        if (!team) {
-            return res.status(404).json({ message: 'Team not found' });
-        }
-
-        if (team.members.length === 0) {
-            return res.status(400).json({ message: 'Team has no members' });
-        }
-
-        await sendHackathonRegistrationEmail(team);
-        res.status(200).json({ message: 'Team registered successfully' });
+      const teams = await Team.find({ hackathonId });
+      res.status(200).json(teams);
     } catch (error) {
-        console.error('Error registering team:', error);
-        res.status(500).json({ message: 'Error registering team', error: error.message });
-=======
-    if (team.members.length === 0) {
-      return res.status(400).json({ message: "Team has no members" });
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
+      console.error("Error getting teams:", error);
+      res.status(500).json({ message: "Error getting teams", error: error.message });
     }
+  });
+  
+  
+  // new route to get team details by team code
+  router.get("/get-team-by-code/:teamCode", async (req, res) => {
+    const { teamCode } = req.params;
+  
+    try {
+      const team = await Team.findOne({ teamCode });
+      if (!team) {
+        return res.status(404).json({ message: "Team not found" });
+      }
+      res.status(200).json(team);
+    } catch (error) {
+      console.error("Error fetching team details:", error);
+      res.status(500).json({ message: "Error fetching team details", error: error.message });
+    }
+  });
+  
+////
 
-    await sendHackathonRegistrationEmail(team);
 
-    res.status(200).json({ message: "Team registered successfully" });
-  } catch (error) {
-    console.error("Error registering team:", error);
-    res
-      .status(500)
-      .json({ message: "Error registering team", error: error.message });
-  }
-});
+router.post("/join-team", async (req, res) => {
+    const { teamCode, name, email, phone } = req.body;
+  
+    try {
+      const team = await Team.findOne({ teamCode });
+      if (!team) {
+        return res.status(404).json({ message: "Team not found" });
+      }
+  
+      const newMember = { name, email, phone, role: "Hacker" };
+      team.members.push(newMember);
+      await team.save();
+  
+      await sendTeamJoinNotificationEmail(newMember, team);
+
+      res.status(200).json(newMember);
+    } catch (error) {
+      console.error("Error joining team:", error);
+      res.status(500).json({ message: "Error joining team", error: error.message });
+    }
+  });
+
+
+/////
+router.post("/validate-team-code", validateJWT, async (req, res) => {
+    const { teamCode } = req.body;
+  
+    try {
+      const team = await Team.findOne({ teamCode });
+      if (!team) {
+        return res.status(404).json({ message: "Invalid team code" });
+      }
+      res.status(200).json({ message: "Valid team code", teamId: team.teamId });
+    } catch (error) {
+      console.error("Error validating team code:", error);
+      res.status(500).json({ message: "Error validating team code", error: error.message });
+    }
+  });
+
+  router.post("/register-team", async (req, res) => {
+    const { teamId, pptLink } = req.body;
+  
+    if (!teamId || !pptLink) {
+      return res.status(400).json({ message: "Missing teamId or pptLink" });
+    }
+  
+    try {
+      const team = await Team.findOne({ teamId });
+      if (!team) {
+        return res.status(404).json({ message: "Team not found" });
+      }
+  
+      if (team.members.length === 0) {
+        return res.status(400).json({ message: "Team has no members" });
+      }
+  
+      team.pptLink = pptLink;
+      await team.save();
+  
+      await sendHackathonRegistrationEmail(team);
+  
+      res.status(200).json({ message: "Team registered successfully" });
+    } catch (error) {
+      console.error("Error registering team:", error);
+      res.status(500).json({ message: "Error registering team", error: error.message });
+    }
+  });
 
 export default router;

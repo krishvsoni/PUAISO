@@ -12,15 +12,6 @@ const hackathonSchema = new mongoose.Schema({
 });
 
 const teamSchema = new mongoose.Schema({
-<<<<<<< HEAD
-  teamId: { type: String, unique: true, required: true },
-  teamName: { type: String, required: true },
-  hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon', required: true },
-  teamLeaderId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  members: [{
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-    role: { type: String, required: true },
-=======
   teamId: { type: String, required: true, unique: true },
   teamName: { type: String, required: true },
   hackathonId: { type: String, required: true }, // Reference to Hackathon
@@ -28,11 +19,14 @@ const teamSchema = new mongoose.Schema({
   teamSize: { type: Number, required: true, min: 1, max: 5 },
   category: { type: String, required: true }, 
   members: [{
-    userId: { type: String, required: true }, // Reference to User
-    role: { type: String, required: true }, // Role within the team (e.g., Developer, Designer)
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
+    name: { type: String, required: true }, 
+    email: { type: String, required: false }, 
+    phone: { type: String, required: false }, 
+    //userId: { type: String, required: true }, 
+    role: { type: String, required: true }, // Role within the team (captain, meber etc)
   }],
   teamCode: { type: String, required: true, unique: true },
+  pptLink: { type: String, required: false },
 });
 
 const Hackathon = mongoose.model('Hackathon', hackathonSchema);

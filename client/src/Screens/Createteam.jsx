@@ -12,11 +12,6 @@ const Createteam = () => {
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isAnnouncementsOpen, setIsAnnouncementsOpen] = useState(false);
   const [teamName, setTeamName] = useState("");
-<<<<<<< HEAD
-  const [hackathonId, setHackathonId] = useState(""); // New state for hackathonId
-  const [error, setError] = useState(""); 
-  const navigate = useNavigate();
-=======
   const [teamSize, setTeamSize] = useState("");
   const [category, setCategory] = useState("");
   const [error, setError] = useState(""); 
@@ -24,37 +19,14 @@ const Createteam = () => {
   const location = useLocation();
   const uniqueID = localStorage.getItem('uniqueID');
   const { teamLeaderId, hackathonId } = location.state;
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
 
   const toggleProfilePopup = () => setIsProfileOpen(!isProfileOpen);
   const toggleNotificationPopup = () => setIsNotificationOpen(!isNotificationOpen);
   const toggleAnnouncementsPopup = () => setIsAnnouncementsOpen(!isAnnouncementsOpen);
 
   const handleCreateTeam = async () => {
-<<<<<<< HEAD
-    if (!teamName || !hackathonId) {
-      setError("All fields are required.");
-      return;
-    }
-
-    const teamData = { teamName, hackathonId };
-    
     try {
-      const response = await fetch('/api/create-team', {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${localStorage.getItem('token')}` // Include JWT token
-        },
-        body: JSON.stringify(teamData),
-      });
-      
-      const data = await response.json();
-      if (response.ok) {
-        navigate("/hackathondetails", { state: { teamData: data } });
-=======
-    try {
-      const response = await post('/api/create-team', {
+      const response = await post('http://localhost:3000/api/create-team', {
         teamName,
         teamLeaderId,
         hackathonId,
@@ -65,8 +37,18 @@ const Createteam = () => {
       if (response.status === 201) {
         const data = response.data;
         console.log('Team created successfully:', data);
-        navigate('/hackathondetails'); // Redirect to another page after successful creation
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
+       
+        localStorage.setItem('teamCode', data.teamCode);
+        navigate('/Hackathondetails', { 
+          state: { 
+            teamName,
+            teamLeaderId,
+            hackathonId,
+            teamSize,
+            category,
+            teamCode: data.teamCode
+          }
+        });
       } else {
         throw new Error('Failed to create team');
       }
@@ -117,20 +99,6 @@ const Createteam = () => {
 
               <div className="mb-6">
                 <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
-<<<<<<< HEAD
-                  Hackathon ID
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter the hackathon ID"
-                  value={hackathonId}
-                  onChange={(e) => {
-                    setHackathonId(e.target.value);
-                    setError("");
-                  }}
-                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
-                />
-=======
                   Team Leader ID
                 </label>
                 <input
@@ -162,7 +130,7 @@ const Createteam = () => {
                   value={teamSize}
                   onChange={(e) => {
                     setTeamSize(e.target.value);
-                    setError(""); // Reset error when input changes
+                    setError(""); 
                   }}
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
@@ -178,7 +146,7 @@ const Createteam = () => {
                   value={category}
                   onChange={(e) => {
                     setCategory(e.target.value);
-                    setError(""); // Reset error when input changes
+                    setError("");
                   }}
 
                 >
@@ -218,7 +186,6 @@ const Createteam = () => {
                   <option value="AI in Social Media">AI in Social Media</option>
                   <option value="AI in Robotics">AI in Robotics</option>
                 </select>
->>>>>>> 0a6b22c200007d3cc5dfdf3e50d44c980bdd2147
               </div>
 
               <div className="flex justify-center">

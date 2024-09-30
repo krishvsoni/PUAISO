@@ -34,21 +34,21 @@ const Jointeam = () => {
     }
 
     try {
-      const response = await fetch('/api/join-team', {
+      const response = await fetch('http://localhost:3000/api/validate-team-code', {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${localStorage.getItem('token')}` // Include JWT token
+          "Authorization": `Bearer ${localStorage.getItem('token')}`
         },
         body: JSON.stringify({ teamCode }),
       });
       
       const data = await response.json();
       if (response.ok) {
-        navigate("/hackathondetails", { state: { teamData: data } });
+        navigate("/Hackathondetails", { state: { teamCode: teamCode } });
       } else {
-        setError(data.message || "Failed to join team.");
-        console.error("Failed to join team:", data.message);
+        setError(data.message || "Invalid team code.");
+        console.error("Failed to validate team code:", data.message);
       }
     } catch (error) {
       setError("An error occurred. Please try again.");

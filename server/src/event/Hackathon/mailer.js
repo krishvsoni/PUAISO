@@ -25,9 +25,7 @@ export const sendHackathonRegistrationEmail = async (team) => {
       <p>Here are the details of your team:</p>
       <ul>
         <li><strong>Team Name:</strong> ${team.teamName}</li>
-        <li><strong>Problem Statement:</strong> ${team.problemStatement}</li>
         <li><strong>Team Code:</strong> ${team.teamCode}</li>
-        <li><strong>Team Leader ID:</strong> ${team.leaderId}</li>
         <li><strong>PPT Link:</strong> ${team.ppt}</li>
       </ul>
       <p>Best of luck in the hackathon!</p>
@@ -53,7 +51,6 @@ export const sendTeamJoinNotificationEmail = async (participant, team) => {
       <p>You have successfully joined the team "${team.teamName}". Here are the team details:</p>
       <ul>
         <li><strong>Team Name:</strong> ${team.teamName}</li>
-        <li><strong>Problem Statement:</strong> ${team.problemStatement}</li>
         <li><strong>Team Code:</strong> ${team.teamCode}</li>
       </ul>
       <p>Best of luck in the hackathon!</p>
