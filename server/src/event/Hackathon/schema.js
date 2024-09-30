@@ -21,11 +21,14 @@ const participantSchema = new mongoose.Schema({
 });
 
 const teamSchema = new mongoose.Schema({
+  teamId: { type: String, required: true, unique: true },
   teamName: { type: String, required: true },
-  hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon', required: true }, // Reference to Hackathon
-  teamLeaderId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, // Reference to team leader
+  hackathonId: { type: String, required: true }, // Reference to Hackathon
+  teamLeaderId: { type: String, required: true }, // Reference to team leader
+  teamSize: { type: Number, required: true, min: 1, max: 5 },
+  category: { type: String, required: true }, 
   members: [{
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, // Reference to User
+    userId: { type: String, required: true }, // Reference to User
     role: { type: String, required: true }, // Role within the team (e.g., Developer, Designer)
   }],
   teamCode: { type: String, required: true },
