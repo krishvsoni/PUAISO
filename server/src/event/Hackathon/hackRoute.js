@@ -23,15 +23,18 @@ const generateTeamCode = (teamName) => {
     return `${teamName.replace(/\s+/g, '').toUpperCase()}-${randomPart}`;
 };
 
-const validateHackathon = (req, res) => {
+const validateHackathon = async (req, res) => {
     const { title, description, location, time, submissionDeadline } = req.body;
     if (!title || !description || !location || !time || !submissionDeadline) {
-        return res.status(400).json({ message: 'Missing required fields' });
+        res.status(400).json({ message: 'Missing required fields' });
+        return false;
     }
+    return true;
 };
 
 router.post('/create-hackathon', async (req, res) => {
-    validateHackathon(req, res); 
+    const isValid = await validateHackathon(req, res); 
+    if (!isValid) return;
 
     const { title, description, location, time, details, submissionDeadline, instructions } = req.body;
     const hackathonId = generateUniqueId(title);
@@ -59,7 +62,6 @@ router.post('/create-hackathon', async (req, res) => {
 router.get('/teams/:hackathonId', async (req, res) => {
     const { hackathonId } = req.params;
 
-    // No need to check if hackathonId is a valid ObjectId since you're using a string-based ID
     try {
         const teams = await Team.find({ hackathonId });
         res.status(200).json(teams);
@@ -68,7 +70,6 @@ router.get('/teams/:hackathonId', async (req, res) => {
         res.status(500).json({ message: 'Error getting teams', error: error.message });
     }
 });
-
 
 router.post('/create-team', async (req, res) => {
     const { teamName, hackathonId, teamLeaderId } = req.body;
@@ -83,15 +84,14 @@ router.post('/create-team', async (req, res) => {
             return res.status(404).json({ message: 'Team leader not found' });
         }
 
-        // Generate the teamCode dynamically
         const teamCode = generateTeamCode(teamName);
 
         const newTeam = new Team({
             teamName,
-            hackathonId: new mongoose.Types.ObjectId(hackathonId),
-            teamLeaderId: new mongoose.Types.ObjectId(teamLeaderId),
-            teamCode, // use the generated teamCode here
-            members: [{ userId: new mongoose.Types.ObjectId(teamLeaderId), role: 'Captain' }],
+            hackathonId: new ObjectId(hackathonId),
+            teamLeaderId: new ObjectId(teamLeaderId),
+            teamCode,
+            members: [{ userId: new ObjectId(teamLeaderId), role: 'Captain' }],
         });
 
         await newTeam.save();
@@ -101,7 +101,6 @@ router.post('/create-team', async (req, res) => {
         res.status(500).json({ message: 'Error creating team', error: error.message });
     }
 });
-
 
 router.post('/join-team', async (req, res) => {
     const { teamCode, userId } = req.body;
@@ -126,7 +125,7 @@ router.post('/join-team', async (req, res) => {
             return res.status(400).json({ message: 'User is already part of the team' });
         }
 
-        team.members.push({ userId: new mongoose.Types.ObjectId(userId), role: 'Member' });
+        team.members.push({ userId: new ObjectId(userId), role: 'Member' });
         await team.save();
 
         res.status(200).json({ message: 'Joined team successfully' });
