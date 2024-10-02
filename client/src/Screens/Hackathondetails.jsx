@@ -6,6 +6,7 @@ import Announcements from "../components/Announcements";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
 import axios from "axios";
+import { get, post } from "../utils/API";
 
 const Hackathondetails = () => {
   const [teamDetails, setTeamDetails] = useState({
@@ -38,9 +39,9 @@ const Hackathondetails = () => {
         let response;
         if (location.state?.teamCode) {
           setIsJoining(true);
-          response = await axios.get(`http://localhost:3000/api/get-team-by-code/${location.state.teamCode}`);
+          response = await get(`/api/get-team-by-code/${location.state.teamCode}`);
         } else {
-          response = await axios.get(`http://localhost:3000/api/get-team/${localStorage.getItem('userId')}`);
+          response = await get(`/api/get-team/${localStorage.getItem('userId')}`);
         }
         setTeamDetails(response.data);
       } catch (error) {
@@ -54,7 +55,7 @@ const Hackathondetails = () => {
   const handleAddMember = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3000/api/join-team', {
+      const response = await post('/api/join-team', {
         teamCode: teamDetails.teamCode,
         ...newMember
       });
@@ -81,7 +82,7 @@ const Hackathondetails = () => {
       return;
     }
     try {
-      const response = await axios.post('http://localhost:3000/api/register-team', {
+      const response = await post('/api/register-team', {
         teamId: teamDetails.teamId,
         pptLink
       });

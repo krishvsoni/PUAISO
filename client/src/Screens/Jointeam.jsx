@@ -5,6 +5,7 @@ import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
+import { post } from "../utils/API";
 
 const Jointeam = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -34,14 +35,7 @@ const Jointeam = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:3000/api/validate-team-code', {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${localStorage.getItem('token')}`
-        },
-        body: JSON.stringify({ teamCode }),
-      });
+      const response = await post('/api/validate-team-code', { teamCode });
       
       const data = await response.json();
       if (response.ok) {

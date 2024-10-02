@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
 import Footer from "../components/Footer";
+import { get } from "../utils/API";
 
 
 const Teamup = () => {
@@ -25,6 +26,7 @@ const Teamup = () => {
   };
 
   const [isVisible, setIsVisible] = useState(false);
+  const [applicationStatus, setApplicationStatus] = useState(null);
 
   const navigate = useNavigate();
 
@@ -37,12 +39,33 @@ const Teamup = () => {
     return result;
   };
 
-  const handleCreateTeamClick = () => {
-    const teamLeaderId = generateRandomAlphanumericString(8);
-    const hackathonId = generateRandomAlphanumericString(8);
-
-    navigate('/createteam', { state: { teamLeaderId, hackathonId } });
+  const handleCreateTeamClick = async () => {
+    // const teamLeaderId = generateRandomAlphanumericString(8);
+    
+    try {
+      const response = await get("/api/profile")
+      const { uniqueID } = response.data;
+      
+      const hackathonId = generateRandomAlphanumericString(8);
+      navigate('/createteam', { state: { teamLeaderId: uniqueID, hackathonId } });
+    } catch (error) {
+      console.error("Error Fetching User data:", error);
+    }
   };
+
+  useEffect(() => {
+    const fetchApplicationStatus = async () => {
+      try {
+        const response = await get("/api/profile");
+        const { applicationStatus } = response.data;
+        setApplicationStatus(applicationStatus);
+      } catch (error) {
+        console.error("Error fetching application status:", error);
+      }
+    };
+
+    fetchApplicationStatus();
+  }, []);
 
   // Show or hide the button based on scroll position
   const toggleVisibility = () => {
@@ -273,6 +296,13 @@ const Teamup = () => {
                 strength of individual profiles. Sometimes, the whole is greater
                 than the sum of its parts.
               </p>
+
+              {applicationStatus === "under review" && (
+                <div className="text-center text-lg font-semibold mb-6 text-red-500">
+                  Your application is under review.
+                </div>
+              )}
+
 
               {/* Join Button */}
               <div className="flex justify-center px-4 flex-col items-center">

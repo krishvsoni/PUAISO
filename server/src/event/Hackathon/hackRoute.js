@@ -112,6 +112,13 @@ router.post("/create-team", async (req, res) => {
   }
 
   try {
+    const user = await User.findOne({ uniqueID: teamLeaderId });
+    if (!user) {
+      return res
+        .status(400)
+        .json({ message: "Invalid team leader ID or you haven't register" });
+    }
+
     const newTeam = new Team({
       teamId,
       teamName,
@@ -228,6 +235,12 @@ router.post("/validate-team-code", validateJWT, async (req, res) => {
   
       team.pptLink = pptLink;
       await team.save();
+
+      await User.updateMany(
+        { uniqueID: { $in: team.members.map(member => member.name) } },
+        { $set: { applicationStatus: "under review" } }
+      );
+  
   
       await sendHackathonRegistrationEmail(team);
   

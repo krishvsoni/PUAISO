@@ -26,7 +26,7 @@ const Createteam = () => {
 
   const handleCreateTeam = async () => {
     try {
-      const response = await post('http://localhost:3000/api/create-team', {
+      const response = await post('/api/create-team', {
         teamName,
         teamLeaderId,
         hackathonId,
