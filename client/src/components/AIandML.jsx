@@ -14,16 +14,26 @@ const AIandML = () => {
 
       {/* Title and Profile Photos */}
       <div className="text-center mb-1 md:ml-4 lg:ml-8">
-        <h1 className="text-3xl font-bold mb-2 gendy ">The PU AI Society Hackathon</h1>
+        <h1 className="text-3xl font-bold mb-2 gendy ">AI and ML Hackathon</h1>
         <div className="flex items-center space-x-2 mb-2 ml-2">
           <div className="relative flex">
             <img
-              src="/logo.png"
-              alt="logo"
+              src="/profile1.png"
+              alt="Profile 1"
               className="w-8 h-8 rounded-full z-30"
             />
+            <img
+              src="/profile2.png"
+              alt="Profile 2"
+              className="w-8 h-8 rounded-full z-20 -ml-2"
+            />
+            <img
+              src="/profile3.png"
+              alt="Profile 3"
+              className="w-8 h-8 rounded-full z-10 -ml-2"
+            />
           </div>
-          <p className="text-[#4C5661] ml-2">Hosted by PU AI Society</p>
+          <p className="text-[#4C5661] ml-2">Hosted by Hetashree and 2 others</p>
         </div>
       </div>
 
@@ -33,8 +43,8 @@ const AIandML = () => {
         <div className="flex items-center mb-4 sm:mb-0 sm:mr-4">
           <img src="/time.png" alt="Calendar Icon" className="w-8 h-8 mr-2" />
           <div>
-            <h2 className="text-lg font-semibold text-[#4C5661] ">3rd - 4th oct 2024</h2>
-            <p className="text-[#87868A]">09:45 AM Onwards</p>
+            <h2 className="text-lg font-semibold text-[#4C5661] ">23rd March 2024</h2>
+            <p className="text-[#87868A]">10:00 AM - 3:00 PM GMT+5:30</p>
           </div>
         </div>
 
@@ -47,7 +57,7 @@ const AIandML = () => {
           />
           <div>
             <h2 className="text-lg font-semibold text-[#4C5661] ">PIET Campus</h2>
-            <p className="text-[#87868A]">Update Forthcoming</p>
+            <p className="text-[#87868A]">L-404, CV Raman Building</p>
           </div>
         </div>
       </div>
@@ -56,24 +66,25 @@ const AIandML = () => {
       <div className="mb-6 justify-start lg:mx-12 md:mx-6 mx-4">
         <h2 className="text-2xl font-bold mb-2 text-[#4C5661]">About</h2>
         <p className="text-[#8D8A8A]">
-        A hub for passionate minds dedicated to exploring and advancing artificial intelligence. Our platform fosters collaboration, learning, and innovation, bringing together individuals from all levels of expertise. Join us to connect, share ideas, and be at the forefront of AI future.
+          We envision a world where AI and Web3 converge to create a
+          decentralized and intelligent ecosystem. We envision a world where AI
+          and Web3...
         </p>
       </div>
 
       {/* Hackathon Details Section */}
       <div className="mb-4 lg:ml-12 md:ml-6 ml-4">
-        <h2 className="text-2xl font-bold mb-2 text-[#4C5661]">Hackathon Objective</h2>
+        <h2 className="text-2xl font-bold mb-2 text-[#4C5661]">Hackathon Details</h2>
         <p className="text-[#8D8A8A]">
-          Venue - Parul University - Update Forthcoming
+          Venue - Parul University - 109-Seminar Hall, CV Raman building, Parul
+          University
         </p>
         <ul className="list-disc pl-5 text-[#8D8A8A]">
-          <li>Fostering Innovation in AI Skill</li>
-          <li>Development and Learning</li>
-          <li>Promoting Collaboration and Teamwork</li>
-          <li>Building Awareness of AI's Societal Impact</li>
-          <li>Encouraging Entrepreneurship</li>
-          <li>Advancing AI Research and Innovation</li>
-          <li>Advancing AI Research and Innovation</li>
+          <li>10:00 AM - Arrival</li>
+          <li>10:30 AM - Opening</li>
+          <li>11:00 AM - Introduction to Web3 & The Graph Workshop</li>
+          <li>12:15 PM - Lunch</li>
+          <li>1:15 PM - Workshop on "Full Stack" DApp Development</li>
         </ul>
       </div>
 
