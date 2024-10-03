@@ -21,19 +21,26 @@ const participantSchema = new mongoose.Schema({
 });
 
 const teamSchema = new mongoose.Schema({
+  teamId: { type: String, required: true, unique: true },
   teamName: { type: String, required: true },
+  hackathonId: { type: String, required: true }, // Reference to Hackathon
+  teamLeaderId: { type: String, required: true }, // Reference to team leader
+  teamSize: { type: Number, required: true, min: 1, max: 5 },
+  category: { type: String, required: true }, 
   hackathonId: { type: String, required: true },
   teamLeaderId: { type: String, required: true, unique: true },
   members: [{
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, // Reference to User
-    role: { type: String, required: true }, // Role within the team (e.g., Developer, Designer)
+    name: { type: String, required: true }, 
+    email: { type: String, required: false }, 
+    phone: { type: String, required: false }, 
+    //userId: { type: String, required: true }, 
+    role: { type: String, required: true }, // Role within the team (captain, meber etc)
   }],
-  teamCode: { type: String, required: true },
+  teamCode: { type: String, required: true, unique: true },
+  pptLink: { type: String, required: false },
 });
 
 const Hackathon = mongoose.model('Hackathon', hackathonSchema);
-const Participant = mongoose.model('Participant', participantSchema);
 const Team = mongoose.model('Team', teamSchema);
 
-
-export { Hackathon , Participant,Team};
+export { Hackathon, Team };
