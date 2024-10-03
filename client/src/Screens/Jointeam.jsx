@@ -1,20 +1,21 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
+import { post } from "../utils/API";
 
 const Jointeam = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isAnnouncementsOpen, setIsAnnouncementsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [teamCode, setTeamCode] = useState(""); // State to store teamCode input
-  const navigate = useNavigate(); // To navigate to hackathondetails.jsx
+  const [teamCode, setTeamCode] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  
   const toggleProfilePopup = () => setIsProfileOpen(!isProfileOpen);
   const toggleNotificationPopup = () => setIsNotificationOpen(!isNotificationOpen);
   const toggleAnnouncementsPopup = () => setIsAnnouncementsOpen(!isAnnouncementsOpen);
@@ -27,13 +28,25 @@ const Jointeam = () => {
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
- 
-  const handleJoinTeam = () => {
-    if (teamCode) {
+  const handleJoinTeam = async () => {
+    if (!teamCode) {
+      setError("Please enter a valid team code.");
+      return;
+    }
+
+    try {
+      const response = await post('/api/validate-team-code', { teamCode });
       
-      navigate("/hackathondetails", { state: { teamCode } }); // Passing teamCode as state
-    } else {
-      alert("Please enter a valid team code.");
+      const data = await response.json();
+      if (response.ok) {
+        navigate("/Hackathondetails", { state: { teamCode: teamCode } });
+      } else {
+        setError(data.message || "Invalid team code.");
+        console.error("Failed to validate team code:", data.message);
+      }
+    } catch (error) {
+      setError("An error occurred. Please try again.");
+      console.error("Error:", error);
     }
   };
 
@@ -48,9 +61,7 @@ const Jointeam = () => {
         </button>
       )}
 
-      <h1
-        className="popup bg-white bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[45px] md:top-[70px] lg:left-[500px] left-[95px] roboto-flex tracking-normal z-[0]"
-      >
+      <h1 className="popup bg-white bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[45px] md:top-[70px] lg:left-[500px] left-[95px] roboto-flex tracking-normal z-[0]">
         TEAM
       </h1>
 
@@ -66,10 +77,6 @@ const Jointeam = () => {
         Announcements={Announcements}
       />
 
-      {isProfileOpen && <Profile closePopup={toggleProfilePopup} />}
-      {isNotificationOpen && <Notification closePopup={toggleNotificationPopup} />}
-      {isAnnouncementsOpen && <Announcements closePopup={toggleAnnouncementsPopup} />}
-
       <main className="container mx-auto mt-12 lg:p-0 p-2">
         <section className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0">
           <div className="left-div left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md flex-grow min-h-full">
@@ -77,7 +84,6 @@ const Jointeam = () => {
               JOIN TEAM
             </h1>
 
-            {/* Back Button */}
             <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8">
               <Link to="/teamup">
                 <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
@@ -87,7 +93,6 @@ const Jointeam = () => {
               </Link>
             </div>
 
-            {/* Muted Video Section */}
             <div className="relative w-full h-64 mb-4 mt-4 px-6">
               <img src="/hackathonvideobg.png" alt="Background" className="w-full h-[400px] object-cover rounded-[40px]" />
               <div className="absolute inset-0 flex items-center justify-center mt-16">
@@ -98,11 +103,12 @@ const Jointeam = () => {
               </div>
             </div>
 
-            {/* Team Code Input */}
             <div className="mt-[160px] px-5">
               <p className="text-[#8D8A8A] text-lg mb-4 montserrat px-4 text-justify">
                 Enter the team code provided by your leader to join an existing team.
               </p>
+
+              {error && <div className="text-red-500 text-center mb-4">{error}</div>}
 
               <div className="mb-6 px-4">
                 <label htmlFor="team-code" className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
@@ -113,12 +119,14 @@ const Jointeam = () => {
                   type="text"
                   placeholder="e.g. AS52JH56"
                   value={teamCode}
-                  onChange={(e) => setTeamCode(e.target.value)}
+                  onChange={(e) => {
+                    setTeamCode(e.target.value);
+                    setError("");
+                  }}
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl inter"
                 />
               </div>
 
-              {/* Join Button */}
               <div className="flex justify-center px-4">
                 <button
                   onClick={handleJoinTeam}

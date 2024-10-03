@@ -1,77 +1,94 @@
-import { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
 import axios from "axios";
+import { get, post } from "../utils/API";
 
 const Hackathondetails = () => {
   const [teamDetails, setTeamDetails] = useState({
-    teamName: '',
+    teamName: "",
+    members: [],
+    teamCode: "",
+    hackathonId: "",
     teamSize: 0,
-    problemStatement: '',
-    ppt: ''
+    category: "",
+    teamLeaderId: "",
   });
-  const [teamCode, setTeamCode] = useState('');
+  const [newMember, setNewMember] = useState({
+    name: "",
+    email: "",
+    phone: "",
+  });
+  const [pptLink, setPptLink] = useState("");
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isAnnouncementsOpen, setIsAnnouncementsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [isJoining, setIsJoining] = useState(false);
   const navigate = useNavigate();
-
-  
-  useEffect(() => {
-    const teamData = JSON.parse(localStorage.getItem('teamDetails')); // Assuming data saved in localStorage or passed via props/context
-    if (teamData) {
-      setTeamDetails(teamData);
-      generateTeamCode();
-    }
-  }, []);
-
-  // Generate a unique team code
-  const generateTeamCode = () => {
-    const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-    setTeamCode(code);
-  };
-
-  // Scroll visibility functionality
-  const toggleVisibility = () => {
-    if (window.pageYOffset > 300) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+  const location = useLocation();
 
   useEffect(() => {
-    window.addEventListener("scroll", toggleVisibility);
-    return () => {
-      window.removeEventListener("scroll", toggleVisibility);
+    const fetchTeamDetails = async () => {
+      try {
+        let response;
+        if (location.state?.teamCode) {
+          setIsJoining(true);
+          response = await get(`/api/get-team-by-code/${location.state.teamCode}`);
+        } else {
+          response = await get(`/api/get-team/${localStorage.getItem('userId')}`);
+        }
+        setTeamDetails(response.data);
+      } catch (error) {
+        console.error("Error fetching team details", error);
+      }
     };
-  }, []);
 
-  
-  const handleTeamRegister = async () => {
+    fetchTeamDetails();
+  }, [location.state]);
+
+  const handleAddMember = async (e) => {
+    e.preventDefault();
     try {
-      const response = await axios.post('/api/register-team', {
-        teamName: teamDetails.teamName,
-        teamSize: teamDetails.teamSize,
-        problemStatement: teamDetails.problemStatement,
-        ppt: teamDetails.ppt,
-        teamCode
+      const response = await post('/api/join-team', {
+        teamCode: teamDetails.teamCode,
+        ...newMember
+      });
+      if (response.status === 200) {
+        setTeamDetails(prevState => ({
+          ...prevState,
+          members: [...prevState.members, response.data]
+        }));
+        setNewMember({ name: "", email: "", phone: "" });
+        setIsJoining(false);
+      }
+    } catch (error) {
+      console.error("Error adding member:", error.response?.data?.message || "Please try again.");
+    }
+  };
+
+  const handleTeamRegister = async () => {
+    if (teamDetails.members.length < teamDetails.teamSize) {
+      alert("All team members must join before registering.");
+      return;
+    }
+    if (!pptLink) {
+      alert("Please provide a PPT link before registering.");
+      return;
+    }
+    try {
+      const response = await post('/api/register-team', {
+        teamId: teamDetails.teamId,
+        pptLink
       });
       if (response.status === 200) {
         alert("Team Registered Successfully");
-        navigate('/some-other-page'); // Navigate to a different page after registration
+        navigate('/Dashboard');
       }
     } catch (error) {
       console.error("Failed to register team:", error);
@@ -79,43 +96,17 @@ const Hackathondetails = () => {
     }
   };
 
+  const handleCopyCode = () => {
+    navigator.clipboard.writeText(teamDetails.teamCode);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   
-  const toggleProfilePopup = () => setIsProfileOpen(!isProfileOpen);
-  const toggleNotificationPopup = () => setIsNotificationOpen(!isNotificationOpen);
-  const toggleAnnouncementsPopup = () => setIsAnnouncementsOpen(!isAnnouncementsOpen);
 
   return (
     <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5">
-      {isVisible && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 z-50"
-        >
-          <img
-            src="/gototop.png"
-            alt="Go to top"
-            className="w-6 h-6"
-          />
-        </button>
-      )}
-      <DashHeader
-        toggleAnnouncementsPopup={toggleAnnouncementsPopup}
-        toggleNotificationPopup={toggleNotificationPopup}
-        toggleProfilePopup={toggleProfilePopup}
-        isProfileOpen={isProfileOpen}
-        isNotificationOpen={isNotificationOpen}
-        isAnnouncementsOpen={isAnnouncementsOpen}
-        Profile={Profile}
-        Notification={Notification}
-        Announcements={Announcements}
-      />
-      {isProfileOpen && <Profile closePopup={toggleProfilePopup} />}
-      {isNotificationOpen && (
-        <Notification closePopup={toggleNotificationPopup} />
-      )}
-      {isAnnouncementsOpen && (
-        <Announcements closePopup={toggleAnnouncementsPopup} />
-      )}
+    
       
       <main className="container mx-auto mt-12 lg:p-0 p-2">
         <section className="flex flex-col lg:flex-row min-h-screen w-full lg:justify-center items-center px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 md:space-y-8 lg:space-y-0">
@@ -125,101 +116,110 @@ const Hackathondetails = () => {
             </h1>
             <div className="mt-6 px-10 text-[#4C5661]">
               <div className="mb-4">
-                <label className="block text-sm font-bold mb-2 montserrat">
-                  Team Name
-                </label>
-                <input
-                  type="text"
-                  value={teamDetails.teamName}
-                  disabled
-                  className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md"
-                />
+                <label className="block text-sm font-bold mb-2 montserrat">Team Name</label>
+                <input type="text" value={teamDetails.teamName} disabled className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md" />
               </div>
-
               <div className="mb-4">
-                <label className="block text-sm font-bold mb-2 montserrat">
-                  Team Size
-                </label>
-                <input
-                  type="number"
-                  value={teamDetails.teamSize}
-                  disabled
-                  className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md"
-                />
+                <label className="block text-sm font-bold mb-2 montserrat">Hackathon ID</label>
+                <input type="text" value={teamDetails.hackathonId} disabled className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md" />
               </div>
-
               <div className="mb-4">
-                <label className="block text-sm font-bold mb-2 montserrat">
-                  Problem Statement
-                </label>
-                <textarea
-                  value={teamDetails.problemStatement}
-                  disabled
-                  className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md"
-                />
+                <label className="block text-sm font-bold mb-2 montserrat">Team Size</label>
+                <input type="text" value={teamDetails.teamSize} disabled className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md" />
               </div>
-
               <div className="mb-4">
-                <label className="block text-sm font-bold mb-2 montserrat">
-                  PPT Link
-                </label>
-                <input
-                  type="text"
-                  value={teamDetails.ppt}
-                  disabled
-                  className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md"
-                />
+                <label className="block text-sm font-bold mb-2 montserrat">Category</label>
+                <input type="text" value={teamDetails.category} disabled className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md" />
               </div>
-
               <div className="mb-4">
-                <label className="block text-sm font-bold mb-2 montserrat">
-                  Invite Code
-                </label>
-                <div className="flex items-center">
-                  <input
-                    type="text"
-                    value={teamCode}
-                    disabled
-                    className="w-full lg:w-[300px] px-4 py-2 bg-gray-200 rounded-md"
-                  />
-                  <button
-                    onClick={() => navigator.clipboard.writeText(teamCode)}
-                    className="ml-2 p-2 bg-blue-500 text-white rounded-lg"
-                  >
-                    Copy
+                <label className="block text-sm font-bold mb-2 montserrat">Invite Code</label>
+                <div className="flex">
+                  <input type="text" value={teamDetails.teamCode} disabled className="w-full lg:w-[300px] px-4 py-2 bg-gray-200 rounded-l-md" />
+                  <button onClick={handleCopyCode} className="bg-blue-500 text-white px-4 py-2 rounded-r-md hover:bg-blue-600 transition">
+                    {copied ? "Copied!" : "Copy"}
                   </button>
                 </div>
               </div>
-
+              <div className="mb-4">
+                <label className="block text-sm font-bold mb-2 montserrat">Team Members</label>
+                <ul>
+                  {teamDetails.members.map((member, index) => (
+                    <li key={index} className="mb-2">
+                      {member.name} ({member.role}) - {member.email}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {teamDetails.members.length === teamDetails.teamSize && (
+                <div className="mb-4">
+                  <label className="block text-sm font-bold mb-2 montserrat">PPT Link</label>
+                  <textarea 
+                    value={pptLink}
+                    onChange={(e) => setPptLink(e.target.value)}
+                    className="w-full lg:w-[400px] px-4 py-2 border rounded-md"
+                    placeholder="Enter your PPT link here"
+                  />
+                </div>
+              )}
               <div className="mt-8">
-                <button
-                  onClick={handleTeamRegister}
-                  className="w-full lg:w-[400px] p-3 bg-green-600 text-white font-bold rounded-md hover:bg-green-700 transition"
+                <button 
+                  onClick={handleTeamRegister} 
+                  disabled={teamDetails.members.length < teamDetails.teamSize || !pptLink}
+                  className={`w-full lg:w-[400px] p-3 text-white font-bold rounded-md transition ${
+                    teamDetails.members.length === teamDetails.teamSize && pptLink
+                      ? "bg-green-600 hover:bg-green-700"
+                      : "bg-gray-400 cursor-not-allowed"
+                  }`}
                 >
                   Register Team
                 </button>
               </div>
             </div>
           </div>
-          <div className="right-part w-full lg:w-[50%] md:w-[75%] lg:p-8 p-4 md:p-0 flex flex-col items-center justify-center right-div bg-white bg-opacity-10 backdrop-blur-md rounded-[40px] shadow-md">
-            <div className="relative w-full h-64 mb-4 mt-4">
-              <img
-                src="/hackathonvideobg.png"
-                alt="Background"
-                className="w-full h-full object-cover rounded-[40px]"
-              />
-              <div className="absolute inset-0 flex items-center justify-center mt-16">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  className="w-[70%] h-[300px] mt-11 rounded-lg"
-                >
-                  <source src="/hackathonvideo.mp4" type="video/mp4" />
-                </video>
-              </div>
+          
+          {isJoining && teamDetails.members.length < teamDetails.teamSize        && (
+            <div className="right-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md right-div mt-8 lg:mt-0">
+              <h2 className="text-3xl font-bold text-[#3E3F4E] mb-6">Join Team</h2>
+              <form onSubmit={handleAddMember} className="space-y-4">
+                <div>
+                  <label className="block text-sm font-bold mb-2 montserrat">Name</label>
+                  <input 
+                    type="text" 
+                    name="name"
+                    value={newMember.name}
+                    onChange={(e) => setNewMember({...newMember, name: e.target.value})}
+                    className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold mb-2 montserrat">Email</label>
+                  <input 
+                    type="email" 
+                    name="email"
+                    value={newMember.email}
+                    onChange={(e) => setNewMember({...newMember, email: e.target.value})}
+                    className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold mb-2 montserrat">Phone</label>
+                  <input 
+                    type="tel" 
+                    name="phone"
+                    value={newMember.phone}
+                    onChange={(e) => setNewMember({...newMember, phone: e.target.value})}
+                    className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                </div>
+                <button type="submit" className="w-full p-3 bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 transition">
+                  Join Team
+                </button>
+              </form>
             </div>
-          </div>
+          )}
         </section>
       </main>
       <Footer />

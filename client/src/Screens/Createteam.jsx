@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
+import { post } from "../utils/API";
 
 const Createteam = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -12,47 +13,47 @@ const Createteam = () => {
   const [isAnnouncementsOpen, setIsAnnouncementsOpen] = useState(false);
   const [teamName, setTeamName] = useState("");
   const [teamSize, setTeamSize] = useState("");
-  const [problemStatement, setProblemStatement] = useState("");
-  const [ppt, setPpt] = useState("");
+  const [category, setCategory] = useState("");
   const [error, setError] = useState(""); 
   const navigate = useNavigate();
+  const location = useLocation();
   const uniqueID = localStorage.getItem('uniqueID');
+  const { teamLeaderId, hackathonId } = location.state;
 
   const toggleProfilePopup = () => setIsProfileOpen(!isProfileOpen);
   const toggleNotificationPopup = () => setIsNotificationOpen(!isNotificationOpen);
   const toggleAnnouncementsPopup = () => setIsAnnouncementsOpen(!isAnnouncementsOpen);
 
   const handleCreateTeam = async () => {
-    // Basic validation
-    if (!teamName || !teamSize || !problemStatement || !ppt) {
-      setError("All fields are required.");
-      return;
-    }
-    if (teamSize < 1 || teamSize > 4) {
-      setError("Team size must be between 1 and 4.");
-      return;
-    }
-
-    const teamData = { teamName, teamSize, problemStatement, ppt, uniqueID };
-    
     try {
-      const response = await fetch('/api/create-team', {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(teamData),
+      const response = await post('/api/create-team', {
+        teamName,
+        teamLeaderId,
+        hackathonId,
+        teamSize,
+        category,
       });
-      
-      const data = await response.json();
-      if (response.ok) {
-      
-        navigate("/hackathondetails", { state: { teamData: data } });
+
+      if (response.status === 201) {
+        const data = response.data;
+        console.log('Team created successfully:', data);
+       
+        localStorage.setItem('teamCode', data.teamCode);
+        navigate('/Hackathondetails', { 
+          state: { 
+            teamName,
+            teamLeaderId,
+            hackathonId,
+            teamSize,
+            category,
+            teamCode: data.teamCode
+          }
+        });
       } else {
-        setError(data.message || "Failed to create team.");
-        console.error("Failed to create team:", data.message);
+        throw new Error('Failed to create team');
       }
     } catch (error) {
-      setError("An error occurred. Please try again.");
-      console.error("Error:", error);
+      setError(error.message);
     }
   };
 
@@ -77,7 +78,7 @@ const Createteam = () => {
               CREATE TEAM
             </h1>
             
-            {error && <div className="text-red-500 text-center">{error}</div>} {/* Display error message */}
+            {error && <div className="text-red-500 text-center">{error}</div>}
 
             <div className="px-5 mt-[160px]">
               <div className="mb-6">
@@ -86,12 +87,36 @@ const Createteam = () => {
                 </label>
                 <input
                   type="text"
-                  placeholder="Awesome Team Name"
+                  placeholder="Enter your team name"
                   value={teamName}
                   onChange={(e) => {
                     setTeamName(e.target.value);
-                    setError(""); // Reset error when input changes
+                    setError("");
                   }}
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
+                  Team Leader ID
+                </label>
+                <input
+                  type="text"
+                  value={teamLeaderId}
+                  readOnly
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
+                  Hackathon ID
+                </label>
+                <input
+                  type="text"
+                  value={hackathonId}
+                  readOnly
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
               </div>
@@ -101,47 +126,66 @@ const Createteam = () => {
                   Team Size
                 </label>
                 <input
-                  type="number"
-                  placeholder="1-4"
+                  type="text"
                   value={teamSize}
                   onChange={(e) => {
                     setTeamSize(e.target.value);
-                    setError(""); // Reset error when input changes
+                    setError(""); 
                   }}
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
               </div>
 
-              <div className="mb-6">
-                <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
-                  Problem Statement
+              <div className="mb-4">
+                <label className="block text-sm font-bold mb-2 montserrat">
+                  Category
                 </label>
-                <input
-                  type="text"
-                  placeholder="Unique PS"
-                  value={problemStatement}
+                <select
+                  defaultValue=""
+                  className="w-full lg:w-[400px] px-4 py-2 bg-gray-200 rounded-md focus:outline-none inter"
+                  value={category}
                   onChange={(e) => {
-                    setProblemStatement(e.target.value);
-                    setError(""); // Reset error when input changes
+                    setCategory(e.target.value);
+                    setError("");
                   }}
-                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
-                />
-              </div>
 
-              <div className="mb-6">
-                <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
-                  PPT Link
-                </label>
-                <input
-                  type="url"
-                  placeholder="YOUR LINK"
-                  value={ppt}
-                  onChange={(e) => {
-                    setPpt(e.target.value);
-                    setError(""); // Reset error when input changes
-                  }}
-                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
-                />
+                >
+                  <option value="">Please select a category</option>
+                  <option value="AI in Manufacturing">
+                    AI in Manufacturing
+                  </option>
+                  <option value="AI in Healthcare">AI in Healthcare</option>
+                  <option value="AI in Agriculture">AI in Agriculture</option>
+                  <option value="AI in Military Service">
+                    AI in Military Service
+                  </option>
+                  <option value="AI in Education">AI in Education</option>
+                  <option value="AI in Retail and E-commerce">
+                    AI in Retail and E-commerce
+                  </option>
+                  <option value="AI in Finance">AI in Finance</option>
+                  <option value="AI in Transportation">
+                    AI in Transportation
+                  </option>
+                  <option value="AI in Energy">AI in Energy</option>
+                  <option value="AI in Smart Cities">AI in Smart Cities</option>
+                  <option value="AI in Entertainment">
+                    AI in Entertainment
+                  </option>
+                  <option value="AI in Environmental Monitoring">
+                    AI in Environmental Monitoring
+                  </option>
+                  <option value="AI in Security">AI in Security</option>
+                  <option value="AI in Customer Service">
+                    AI in Customer Service
+                  </option>
+                  <option value="AI in Legal Services">
+                    AI in Legal Services
+                  </option>
+                  <option value="AI in Astronomy">AI in Astronomy</option>
+                  <option value="AI in Social Media">AI in Social Media</option>
+                  <option value="AI in Robotics">AI in Robotics</option>
+                </select>
               </div>
 
               <div className="flex justify-center">
