@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
@@ -6,6 +6,7 @@ import Announcements from "../components/Announcements";
 import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
 import { post } from "../utils/API";
+import Footer from "../components/Footer";
 
 const Jointeam = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -50,6 +51,73 @@ const Jointeam = () => {
     }
   };
 
+  const TeamsectionRef = useRef(null);
+  const FOOsectionRef = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.1 } // Trigger when 10% of the section is visible
+    );
+    const TeamsectionElement = TeamsectionRef.current;
+    const FOOsectionElement = FOOsectionRef.current;
+    if (TeamsectionElement) {
+      observer.observe(TeamsectionElement);
+    }
+    if (FOOsectionElement) {
+      observer.observe(FOOsectionElement);
+    }
+    return () => {
+      if (TeamsectionElement) {
+        observer.unobserve(TeamsectionElement);
+      }
+      if (FOOsectionElement) {
+        observer.unobserve(FOOsectionElement);
+      }
+    };
+  }, []);
+
+  const PRSfadeInRef = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const targetClass = entry.target.classList;
+            if (targetClass.contains("left-div")) {
+              targetClass.add("slide-in-left");
+            } else if (targetClass.contains("right-div")) {
+              targetClass.add("slide-in-right");
+            }
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    const PRSfadeInElement = PRSfadeInRef.current;
+    if (PRSfadeInElement) {
+      const leftDiv = PRSfadeInElement.querySelector(".left-div");
+      const rightDiv = PRSfadeInElement.querySelector(".right-div");
+
+      if (leftDiv) observer.observe(leftDiv);
+      if (rightDiv) observer.observe(rightDiv);
+    }
+    return () => {
+      if (PRSfadeInElement) {
+        const leftDiv = PRSfadeInElement.querySelector(".left-div");
+        const rightDiv = PRSfadeInElement.querySelector(".right-div");
+
+        if (leftDiv) observer.unobserve(leftDiv);
+        if (rightDiv) observer.unobserve(rightDiv);
+      }
+    };
+  }, []);
+
   return (
     <div className="bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen min-h-screen lg:p-5">
       {isVisible && (
@@ -61,9 +129,24 @@ const Jointeam = () => {
         </button>
       )}
 
-      <h1 className="popup bg-white bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[45px] md:top-[70px] lg:left-[500px] left-[95px] roboto-flex tracking-normal z-[0]">
+      <h1 ref={TeamsectionRef} className="popup bg-white bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[45px] md:top-[70px] lg:left-[500px] left-[95px] roboto-flex tracking-normal z-[0]">
         TEAM
       </h1>
+      <style>
+        {`
+            .popup {
+            opacity: 0;
+            transform: scale(0.5); /* Start smaller */
+            transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+          }
+          
+          /* When the element is in view */
+          .popup.show {
+            opacity: 0.50;
+            transform: scale(1); /* Scale to full size */
+          }
+        `}
+      </style>
 
       <DashHeader
         toggleAnnouncementsPopup={toggleAnnouncementsPopup}
@@ -76,11 +159,51 @@ const Jointeam = () => {
         Notification={Notification}
         Announcements={Announcements}
       />
+      {/* Render the Profile pop-up if isProfileOpen is true */}
+      {isProfileOpen && <Profile closePopup={toggleProfilePopup} />}
+      {/* Render the Notification pop-up if isNotificationOpen is true */}
+      {isNotificationOpen && (
+        <Notification closePopup={toggleNotificationPopup} />
+      )}
+      {/* Render the Announcements pop-up if isNotificationOpen is true */}
+      {isAnnouncementsOpen && (
+        <Announcements closePopup={toggleAnnouncementsPopup} />
+      )}
 
       <main className="container mx-auto mt-12 lg:p-0 p-2">
-        <section className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0">
+      <style>
+          {`
+            /* Initial state for both divs */
+            .left-div, .right-div {
+              opacity: 0;
+              transform: translateX(0); /* Default no movement */
+              transition: opacity 1s ease-out, transform 1s ease-out;
+            }
+            
+            /* Left div slides in from left */
+            .left-div.slide-in-left {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .left-div {
+              transform: translateX(-90px); /* Start slightly off the left side */
+            }
+            
+            /* Right div slides in from right */
+            .right-div.slide-in-right {
+              opacity: 1;
+              transform: translateX(0); /* Move back to its original position */
+            }
+            
+            .right-div {
+              transform: translateX(90px); /* Start slightly off the right side */
+            }
+          `}
+        </style>
+        <section ref={PRSfadeInRef} className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0">
           <div className="left-div left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md flex-grow min-h-full">
-            <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px] z-30 flex">
+            <h1 className="text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px] z-30 flex">
               JOIN TEAM
             </h1>
 
@@ -130,7 +253,7 @@ const Jointeam = () => {
               <div className="flex justify-center px-4">
                 <button
                   onClick={handleJoinTeam}
-                  className="lg:w-[650px] md:w-[470px] w-[280px] bg-[#78AAFA] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex"
+                  className="w-full bg-[#78AAFA] text-white text-lg font-semibold py-3 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex"
                 >
                   Join a Team
                 </button>
@@ -138,6 +261,26 @@ const Jointeam = () => {
             </div>
           </div>
           <AIandML />
+        </section>
+        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
+          {/* Footer Design */}
+          <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+              .fade-in-up {
+                opacity: 0;
+                transform: translateY(90px); /* Start below its final position */
+                transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+              }
+              
+              /* Fade in and slide up when in view */
+              .fade-in-up.show {
+                opacity: 1;
+                transform: translateY(0); /* Move to its final position */
+              }
+            `}
+          </style>
         </section>
       </main>
     </div>

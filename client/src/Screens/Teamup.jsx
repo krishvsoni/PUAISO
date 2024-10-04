@@ -8,7 +8,6 @@ import AIandML from "../components/AIandML";
 import Footer from "../components/Footer";
 import { get } from "../utils/API";
 
-
 const Teamup = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false); // State to manage profile pop-up visibility
   const toggleProfilePopup = () => {
@@ -31,23 +30,28 @@ const Teamup = () => {
   const navigate = useNavigate();
 
   const generateRandomAlphanumericString = (length) => {
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let result = '';
+    const characters =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let result = "";
     for (let i = 0; i < length; i++) {
-      result += characters.charAt(Math.floor(Math.random() * characters.length));
+      result += characters.charAt(
+        Math.floor(Math.random() * characters.length)
+      );
     }
     return result;
   };
 
   const handleCreateTeamClick = async () => {
     // const teamLeaderId = generateRandomAlphanumericString(8);
-    
+
     try {
-      const response = await get("/api/profile")
+      const response = await get("/api/profile");
       const { uniqueID } = response.data;
-      
+
       const hackathonId = generateRandomAlphanumericString(8);
-      navigate('/createteam', { state: { teamLeaderId: uniqueID, hackathonId } });
+      navigate("/createteam", {
+        state: { teamLeaderId: uniqueID, hackathonId },
+      });
     } catch (error) {
       console.error("Error Fetching User data:", error);
     }
@@ -303,26 +307,50 @@ const Teamup = () => {
                 </div>
               )}
 
-
               {/* Join Button */}
               <div className="flex justify-center px-4 flex-col items-center">
-                <Link to="/jointeam">
-                  <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#78AAFA] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-1 roboto-flex ">
+                <Link to="/jointeam" className="w-full">
+                  {" "}
+                  {/* Make Link full width */}
+                  <button className="w-full bg-[#78AAFA] text-white text-lg font-semibold py-3 rounded-2xl transition-all duration-300 ease-in-out mb-1 roboto-flex">
                     Join a Team
                   </button>
                 </Link>
 
-                <div className="text-center my-4 text-lg font-semibold mb-6">OR</div>
+                <div className="text-center my-4 text-lg font-semibold mb-6">
+                  OR
+                </div>
 
-                {/* <Link to="/createteam"> */}
-                <button className=" lg:w-[650px] md:w-[470px] w-[280px] bg-[#29292B] text-white text-lg font-semibold py-3 px-8 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex " onClick={handleCreateTeamClick}>
+                <button
+                  className="w-full bg-[#29292B] text-white text-lg font-semibold py-3 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex"
+                  onClick={handleCreateTeamClick}
+                >
                   Create a Team
                 </button>
-                {/* </Link> */}
               </div>
             </div>
           </div>
           <AIandML />
+        </section>
+        <section ref={FOOsectionRef} className="fade-in-up mt-[150px]">
+          {/* Footer Design */}
+          <Footer />
+          <style>
+            {`
+              /* Initial state for the section */
+              .fade-in-up {
+                opacity: 0;
+                transform: translateY(90px); /* Start below its final position */
+                transition: opacity 1s ease-out, transform 1s ease-out; /* Animation duration */
+              }
+              
+              /* Fade in and slide up when in view */
+              .fade-in-up.show {
+                opacity: 1;
+                transform: translateY(0); /* Move to its final position */
+              }
+            `}
+          </style>
         </section>
       </main>
     </div>
