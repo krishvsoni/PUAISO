@@ -33,6 +33,10 @@ const generateUniqueId = (title) => {
   return `${title.replace(/\s+/g, "-").toLowerCase()}-${randomPart}`;
 };
 
+function isValidObjectId(id) {
+    return mongoose.Types.ObjectId.isValid(id);
+}
+
 const generateTeamCode = (teamName) => {
   const randomPart = Math.floor(Math.random() * 10000);
   return `${teamName.replace(/\s+/g, "").toUpperCase()}-${randomPart}`;

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 const hackathonSchema = new mongoose.Schema({
-  hackathonId: { type: String, unique: true, required: true },  
+  hackathonId: { type: String, required: true },
   title: { type: String, required: true },
   description: { type: String },
   location: { type: String },
@@ -11,6 +11,15 @@ const hackathonSchema = new mongoose.Schema({
   instructions: { type: String }
 });
 
+
+const participantSchema = new mongoose.Schema({
+    uniqueID: { type: String, required: true, unique: true },
+    name: { type: String, required: true },
+    email: { type: String, required: true },
+    phone: { type: String, required: true }, 
+    team: { type: mongoose.Schema.Types.ObjectId, ref: "Hackathon" },
+});
+
 const teamSchema = new mongoose.Schema({
   teamId: { type: String, required: true, unique: true },
   teamName: { type: String, required: true },
@@ -18,6 +27,8 @@ const teamSchema = new mongoose.Schema({
   teamLeaderId: { type: String, required: true }, // Reference to team leader
   teamSize: { type: Number, required: true, min: 1, max: 5 },
   category: { type: String, required: true }, 
+  hackathonId: { type: String, required: true },
+  teamLeaderId: { type: String, required: true, unique: true },
   members: [{
     name: { type: String, required: true }, 
     email: { type: String, required: false }, 
