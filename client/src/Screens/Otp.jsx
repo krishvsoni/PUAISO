@@ -8,6 +8,7 @@ const Otp = () => {
   const [success, setSuccess] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const [isRedirecting, setIsRedirecting] = useState(false); // State for redirecting message
 
   const {
     email,
@@ -28,6 +29,12 @@ const Otp = () => {
         setOtp(newOtp);
         e.target.previousSibling?.focus();
       }
+    }
+
+    // Check if the last input is filled and Enter is pressed
+    if (index === otp.length - 1 && e.key === "Enter") {
+      e.preventDefault(); // Prevent default form submission
+      handleSubmit(e); // Call handleSubmit
     }
   };
 
@@ -64,6 +71,8 @@ const Otp = () => {
       if (response.status === 200) {
         setSuccess(true); // Show Verified message
         setError(null);
+
+        setIsRedirecting(true);
 
         // After showing the "Verified" div for 2 seconds, navigate to login
         setTimeout(() => {
@@ -199,8 +208,9 @@ const Otp = () => {
             className="w-full px-4 py-2 bg-white bg-opacity-20 border-white border-2 rounded-full focus:outline-none inter font-semibold"
             style={{ color: "#29292B" }}
             type="submit"
+            disabled={isRedirecting} // Disable button while redirecting
           >
-            Sign In
+            {isRedirecting ? "Redirecting..." : "Sign In"}
           </button>
         </form>
 
