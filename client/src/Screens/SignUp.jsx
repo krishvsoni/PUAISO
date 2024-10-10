@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { post } from "../utils/API";
-import { deptCodes, instituteCodes } from '../utils/memberShipID';
+import { deptCodes, instituteCodes } from "../utils/memberShipID";
+import { FaEye, FaEyeSlash } from "react-icons/fa"; // Import icons
 
 const SignUp = () => {
   const [email, setEmail] = useState("");
@@ -9,6 +10,7 @@ const SignUp = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false); // State for password visibility
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -20,7 +22,7 @@ const SignUp = () => {
   const [instituteSearch, setInstituteSearch] = useState("");
   // eslint-disable-next-line no-unused-vars
   const [departmentSearch, setDepartmentSearch] = useState("");
-  
+
   //to handle enter when pressed go to next field
   const firstNameRef = useRef(null);
   const lastNameRef = useRef(null);
@@ -30,10 +32,14 @@ const SignUp = () => {
   const departmentRef = useRef(null);
   const passwordRef = useRef(null);
   const handleKeyDown = (e, nextFieldRef) => {
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       e.preventDefault();
       nextFieldRef.current.focus();
     }
+  };
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prevShowPassword) => !prevShowPassword);
   };
 
   const handleSubmit = async (e) => {
@@ -53,7 +59,9 @@ const SignUp = () => {
       return;
     }
     if (!nameRegex.test(firstName) || !nameRegex.test(lastName)) {
-      setErrorMessage("First name and last name should contain only alphabets.");
+      setErrorMessage(
+        "First name and last name should contain only alphabets."
+      );
       setIsLoading(false);
       return;
     }
@@ -62,7 +70,7 @@ const SignUp = () => {
       setIsLoading(false);
       return;
     }
-    if (password.length !== 6) {
+    if (password.length <= 8) {
       setErrorMessage("Password should be exactly 6 characters long.");
       setIsLoading(false);
       return;
@@ -81,8 +89,8 @@ const SignUp = () => {
           whatsappNumber: phoneNumber,
           institute,
           department,
-          password
-        }
+          password,
+        },
       });
     } catch (error) {
       console.error("Error sending OTP:", error);
@@ -93,61 +101,79 @@ const SignUp = () => {
   };
 
   const instituteOptions = Object.entries(instituteCodes)
-    .filter(([key]) => key.toLowerCase().includes(instituteSearch.toLowerCase()))
+    .filter(([key]) =>
+      key.toLowerCase().includes(instituteSearch.toLowerCase())
+    )
     .map(([key, value]) => (
-      <option key={value.id} value={value.code}>{key}</option>
+      <option key={value.id} value={value.code}>
+        {key}
+      </option>
     ));
 
   const departmentOptions = Object.entries(deptCodes)
-    .filter(([key]) => key.toLowerCase().includes(departmentSearch.toLowerCase()))
+    .filter(([key]) =>
+      key.toLowerCase().includes(departmentSearch.toLowerCase())
+    )
     .map(([key, value]) => (
-      <option key={value.id} value={value.code}>{key}</option>
+      <option key={value.id} value={value.code}>
+        {key}
+      </option>
     ));
 
-    const PRSfadeInRef = useRef(null);
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const targetClass = entry.target.classList;
-              if (targetClass.contains("left-div")) {
-                targetClass.add("slide-in-left");
-              } else if (targetClass.contains("right-div")) {
-                targetClass.add("slide-in-right");
-              }
+  const PRSfadeInRef = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const targetClass = entry.target.classList;
+            if (targetClass.contains("left-div")) {
+              targetClass.add("slide-in-left");
+            } else if (targetClass.contains("right-div")) {
+              targetClass.add("slide-in-right");
             }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      const PRSfadeInElement = PRSfadeInRef.current;
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    const PRSfadeInElement = PRSfadeInRef.current;
+    if (PRSfadeInElement) {
+      const leftDiv = PRSfadeInElement.querySelector(".left-div");
+      const rightDiv = PRSfadeInElement.querySelector(".right-div");
+
+      if (leftDiv) observer.observe(leftDiv);
+      if (rightDiv) observer.observe(rightDiv);
+    }
+    return () => {
       if (PRSfadeInElement) {
         const leftDiv = PRSfadeInElement.querySelector(".left-div");
         const rightDiv = PRSfadeInElement.querySelector(".right-div");
-  
-        if (leftDiv) observer.observe(leftDiv);
-        if (rightDiv) observer.observe(rightDiv);
+
+        if (leftDiv) observer.unobserve(leftDiv);
+        if (rightDiv) observer.unobserve(rightDiv);
       }
-      return () => {
-        if (PRSfadeInElement) {
-          const leftDiv = PRSfadeInElement.querySelector(".left-div");
-          const rightDiv = PRSfadeInElement.querySelector(".right-div");
-  
-          if (leftDiv) observer.unobserve(leftDiv);
-          if (rightDiv) observer.unobserve(rightDiv);
-        }
-      };
-    }, []);
+    };
+  }, []);
 
   return (
-    <div ref={PRSfadeInRef} className="flex flex-col lg:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4">
+    <div
+      ref={PRSfadeInRef}
+      className="flex flex-col lg:flex-row min-h-screen w-full bg-gradient-to-br from-skin via-lightPink via-lightBlue via-purpleG to-seaGreen justify-center items-center px-4"
+    >
       <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0">
         <div className="absolute top-9 left-9 flex">
           <div className="flex w-fit gap-2 items-center text-gray-800">
-            <img src="/logo.png" alt="PUAISO Logo" className="h-10 lg:h-12 xl:h-14" />
+            <img
+              src="/logo.png"
+              alt="PUAISO Logo"
+              className="h-10 lg:h-12 xl:h-14"
+            />
             <Link to="/">
-              <p className="text-3xl roboto-flex font-extrabold relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#3E3F4E" }}>
+              <p
+                className="text-3xl roboto-flex font-extrabold relative inline-block transition-transform duration-300 ease-in-out hover:scale-110"
+                style={{ color: "#3E3F4E" }}
+              >
                 PUAISO
               </p>
             </Link>
@@ -155,7 +181,10 @@ const SignUp = () => {
         </div>
         <div className="flex items-center justify-center lg:mt-[0px] mt-[90px] left-div">
           <div className="w-full max-w-fit p-8 space-y-4 rounded-md">
-            <h2 className="text-5xl md:text-8xl font-bold text-center outfit" style={{ color: "#3E3F4E" }}>
+            <h2
+              className="text-5xl md:text-8xl font-bold text-center outfit"
+              style={{ color: "#3E3F4E" }}
+            >
               SIGN UP
             </h2>
             <p className="text-center inter" style={{ color: "#29292B" }}>
@@ -167,7 +196,11 @@ const SignUp = () => {
             <form onSubmit={handleSubmit}>
               <div className="space-y-4">
                 <div>
-                  <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="email">
+                  <label
+                    className="block mb-2 text-sm inter"
+                    style={{ color: "#3E3F4E" }}
+                    htmlFor="email"
+                  >
                     Email
                   </label>
                   <input
@@ -183,7 +216,11 @@ const SignUp = () => {
 
                 <div className="flex flex-wrap -mx-2">
                   <div className="w-full md:w-1/2 px-2">
-                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="firstName">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="firstName"
+                    >
                       First Name
                     </label>
                     <input
@@ -199,7 +236,11 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="lastName">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="lastName"
+                    >
                       Last Name
                     </label>
                     <input
@@ -215,7 +256,11 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="phoneNumber">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="phoneNumber"
+                    >
                       Phone Number
                     </label>
                     <input
@@ -231,7 +276,11 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="enrollment">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="enrollment"
+                    >
                       Enrollment
                     </label>
                     <input
@@ -247,7 +296,11 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="institute">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="institute"
+                    >
                       Institute
                     </label>
                     <select
@@ -264,7 +317,11 @@ const SignUp = () => {
                   </div>
 
                   <div className="w-full md:w-1/2 px-2">
-                    <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="department">
+                    <label
+                      className="block mb-2 text-sm inter"
+                      style={{ color: "#3E3F4E" }}
+                      htmlFor="department"
+                    >
                       Department
                     </label>
                     <select
@@ -282,19 +339,31 @@ const SignUp = () => {
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-sm inter" style={{ color: "#3E3F4E" }} htmlFor="password">
+                  <label
+                    className="block mb-2 text-sm inter"
+                    style={{ color: "#3E3F4E" }}
+                    htmlFor="password"
+                  >
                     Password
                   </label>
-                  <input
-                    className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-                    type="password"
-                    id="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    ref={passwordRef}
-                    onKeyDown={(e) => e.key === 'Enter' && handleSubmit(e)}
-                  />
+                  <div className="relative">
+                    <input
+                      className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      type={showPassword ? "text" : "password"} // Conditionally change input type
+                      id="password"
+                      placeholder="Password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      ref={passwordRef}
+                      onKeyDown={(e) => e.key === "Enter" && handleSubmit(e)}
+                    />
+                    <div
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-sm leading-5 cursor-pointer"
+                      onClick={togglePasswordVisibility}
+                    >
+                      {showPassword ? <FaEyeSlash /> : <FaEye />}
+                    </div>
+                  </div>
                 </div>
               </div>
               <button
@@ -309,10 +378,14 @@ const SignUp = () => {
         </div>
       </div>
       <div className="md:flex lg:w-[50%] md:w-[75%] lg:h-screen h-[300px] md:h-[500px] w-[300px] relative right-div">
-        <img src="/aiimage2.png" alt="Illustration" className="absolute inset-0 object-fit w-full h-full" />
+        <img
+          src="/aiimage2.png"
+          alt="Illustration"
+          className="absolute inset-0 object-fit w-full h-full"
+        />
       </div>
       <style>
-            {`
+        {`
             /* Initial state for both divs */
             .left-div, .right-div {
               opacity: 0;
@@ -340,7 +413,7 @@ const SignUp = () => {
               transform: translateX(90px); /* Start slightly off the right side */
             }
           `}
-          </style>
+      </style>
     </div>
   );
 };
