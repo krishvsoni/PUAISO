@@ -15,16 +15,19 @@ const Createteam = () => {
   const [teamName, setTeamName] = useState("");
   const [teamSize, setTeamSize] = useState("");
   const [category, setCategory] = useState("");
-  const [error, setError] = useState(""); 
+  const [error, setError] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
-  const uniqueID = localStorage.getItem('uniqueID');
+  const uniqueID = localStorage.getItem("uniqueID");
   const { teamLeaderId, hackathonId } = location.state;
   const [isVisible, setIsVisible] = useState(false);
+  const [loading, setLoading] = useState(false); // New loading state
 
   const toggleProfilePopup = () => setIsProfileOpen(!isProfileOpen);
-  const toggleNotificationPopup = () => setIsNotificationOpen(!isNotificationOpen);
-  const toggleAnnouncementsPopup = () => setIsAnnouncementsOpen(!isAnnouncementsOpen);
+  const toggleNotificationPopup = () =>
+    setIsNotificationOpen(!isNotificationOpen);
+  const toggleAnnouncementsPopup = () =>
+    setIsAnnouncementsOpen(!isAnnouncementsOpen);
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -34,9 +37,29 @@ const Createteam = () => {
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
+  const validateFields = () => {
+    if (!teamName) {
+      setError("Team Name is required.");
+      return false;
+    }
+    if (!teamSize || isNaN(teamSize) || teamSize > 5) {
+      setError("Team Size should be a number.");
+      return false;
+    }
+    if (!category) {
+      setError("Category is required.");
+      return false;
+    }
+    return true;
+  };
+
   const handleCreateTeam = async () => {
+    if (!validateFields()) return; // Validation before submission
+    setLoading(true); // Set loading to true when submitting
+    setError(""); // Reset error
+
     try {
-      const response = await post('/api/create-team', {
+      const response = await post("/api/create-team", {
         teamName,
         teamLeaderId,
         hackathonId,
@@ -46,24 +69,46 @@ const Createteam = () => {
 
       if (response.status === 201) {
         const data = response.data;
-        console.log('Team created successfully:', data);
-       
-        localStorage.setItem('teamCode', data.teamCode);
-        navigate('/Hackathondetails', { 
-          state: { 
+        console.log("Team created successfully:", data);
+
+        localStorage.setItem("teamCode", data.teamCode);
+        navigate("/Hackathondetails", {
+          state: {
             teamName,
             teamLeaderId,
             hackathonId,
             teamSize,
             category,
-            teamCode: data.teamCode
-          }
+            teamCode: data.teamCode,
+          },
         });
       } else {
-        throw new Error('Failed to create team');
+        throw new Error("Failed to create team");
       }
     } catch (error) {
       setError(error.message);
+    } finally {
+      setLoading(false); // Set loading to false after the request completes
+    }
+  };
+
+  // Refs for input fields
+  const teamNameRef = useRef(null);
+  const teamSizeRef = useRef(null);
+  const categoryRef = useRef(null);
+
+  const handleKeyPress = (e, ref) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (ref) {
+        ref.current.focus();
+      }
+    }
+  };
+  const handleCategoryKeyPress = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleCreateTeam(); // Submit form after selecting category
     }
   };
 
@@ -165,7 +210,10 @@ const Createteam = () => {
           <img src="/gototop.png" alt="Go to top" className="w-6 h-6" />
         </button>
       )}
-      <h1 ref={TeamsectionRef} className="popup bg-white bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[45px] md:top-[70px] lg:left-[500px] left-[95px] roboto-flex tracking-normal z-[0]">
+      <h1
+        ref={TeamsectionRef}
+        className="popup bg-white bg-clip-text text-transparent text-[4rem] md:text-[6rem] lg:text-[12rem] font-extrabold opacity-50 absolute lg:top-[45px] top-[45px] md:top-[70px] lg:left-[500px] left-[95px] roboto-flex tracking-normal z-[0]"
+      >
         TEAM
       </h1>
       <style>
@@ -183,9 +231,9 @@ const Createteam = () => {
           }
         `}
       </style>
-      
+
       <main className="container mx-auto mt-12 lg:p-0 p-2">
-      <style>
+        <style>
           {`
             /* Initial state for both divs */
             .left-div, .right-div {
@@ -215,7 +263,10 @@ const Createteam = () => {
             }
           `}
         </style>
-        <section ref={PRSfadeInRef} className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0">
+        <section
+          ref={PRSfadeInRef}
+          className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 lg:mt-[150px] md:mt-[100px] mt-8 space-y-6 lg:space-y-0"
+        >
           <div className="left-div w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative bg-white rounded-[40px] backdrop-blur-md flex-grow min-h-full">
             <h1 className="text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex mt-[-50px] ml-[25px] md:mt-[-45px] lg:mt-[-65px] lg:ml-[40px]">
               CREATE TEAM
@@ -223,26 +274,39 @@ const Createteam = () => {
 
             <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8">
               <Link to="/teamup">
-                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
-                  <img src="/hackbackarrow.png" alt="Arrow" className="w-4 h-4 mr-2" />
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter relative transition-transform duration-300 ease-in-out hover:scale-110">
+                  <img
+                    src="/hackbackarrow.png"
+                    alt="Arrow"
+                    className="w-4 h-4 mr-2"
+                  />
                   Back
                 </button>
               </Link>
             </div>
 
-            <div className="relative w-full h-64 mb-4 mt-4 px-6">
-              <img src="/hackathonvideobg.png" alt="Background" className="w-full h-[400px] object-cover rounded-[40px]" />
+            <div className="relative w-full h-[400px] mb-4 mt-4 px-6">
+              <img
+                src="/hackathonvideobg.png"
+                alt="Background"
+                className="w-full h-[400px] object-cover rounded-[40px]"
+              />
               <div className="absolute inset-0 flex items-center justify-center mt-16">
-                <video autoPlay loop muted className="w-[70%] h-[300px] mt-11 rounded-lg">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  className="w-[70%] h-[300px] rounded-lg"
+                >
                   <source src="/hackathonvideo.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
             </div>
-            
+
             {error && <div className="text-red-500 text-center">{error}</div>}
 
-            <div className="px-5 mt-[160px]">
+            <div className="px-5 mt-[20px]">
               <div className="mb-6">
                 <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
                   Team Name
@@ -255,6 +319,8 @@ const Createteam = () => {
                     setTeamName(e.target.value);
                     setError("");
                   }}
+                  ref={teamNameRef}
+                  onKeyDown={(e) => handleKeyPress(e, teamSizeRef)}
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
               </div>
@@ -292,8 +358,11 @@ const Createteam = () => {
                   value={teamSize}
                   onChange={(e) => {
                     setTeamSize(e.target.value);
-                    setError(""); 
+                    setError("");
                   }}
+                  ref={teamSizeRef}
+                  onKeyDown={(e) => handleKeyPress(e, categoryRef)}
+                  placeholder="Enter Team Size"
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
               </div>
@@ -310,7 +379,8 @@ const Createteam = () => {
                     setCategory(e.target.value);
                     setError("");
                   }}
-
+                  ref={categoryRef}
+                  onKeyDown={handleCategoryKeyPress}
                 >
                   <option value="">Please select a category</option>
                   <option value="AI in Manufacturing">
@@ -353,9 +423,14 @@ const Createteam = () => {
               <div className="flex justify-center mb-4">
                 <button
                   onClick={handleCreateTeam}
-                  className="lg:w-[650px] md:w-[470px] w-[280px] bg-[#29292B] text-white text-lg font-semibold py-3 px-8 rounded-2xl"
+                  className={`w-full py-3 bg-blue-500 text-white rounded-lg relative inline-block transition-transform duration-300 ease-in-out hover:scale-105 ${
+                    loading
+                      ? "cursor-not-allowed opacity-50"
+                      : "hover:bg-blue-600"
+                  }`}
+                  disabled={loading}
                 >
-                  Create a Team
+                  {loading ? "Joining..." : "Create Team"}
                 </button>
               </div>
             </div>

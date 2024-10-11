@@ -260,7 +260,7 @@ const Teamup = () => {
             {/* Back Button with Arrow */}
             <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 relative">
               <Link to="/events">
-                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter relative transition-transform duration-300 ease-in-out hover:scale-110">
                   <img
                     src="/hackbackarrow.png"
                     alt="Arrow"
@@ -312,7 +312,7 @@ const Teamup = () => {
                 <Link to="/jointeam" className="w-full">
                   {" "}
                   {/* Make Link full width */}
-                  <button className="w-full bg-[#78AAFA] text-white text-lg font-semibold py-3 rounded-2xl transition-all duration-300 ease-in-out mb-1 roboto-flex">
+                  <button className="w-full bg-[#78AAFA] text-white text-lg font-semibold py-3 rounded-2xl mb-1 roboto-flex  relative inline-block transition-transform duration-300 ease-in-out hover:scale-105">
                     Join a Team
                   </button>
                 </Link>
@@ -322,7 +322,7 @@ const Teamup = () => {
                 </div>
 
                 <button
-                  className="w-full bg-[#29292B] text-white text-lg font-semibold py-3 rounded-2xl transition-all duration-300 ease-in-out mb-6 roboto-flex"
+                  className="w-full bg-[#29292B] text-white text-lg font-semibold py-3 rounded-2xl mb-6 roboto-flex  relative inline-block transition-transform duration-300 ease-in-out hover:scale-105"
                   onClick={handleCreateTeamClick}
                 >
                   Create a Team
