@@ -133,7 +133,7 @@ const Profile = ({ closePopup }) => {
             }}>
           <div className="flex flex-col items-center justify-center w-full md:w-1/2 xl:w-1/2 p-2">
             <img
-              src={selectedAvatar || "/profilephoto.png"}
+              src={selectedAvatar || "/defaultavatar.png"}
               alt="User Avatar"
               className="w-32 h-32 rounded-full mb-4 transition-transform duration-300 ease-in-out hover:scale-110"
             />

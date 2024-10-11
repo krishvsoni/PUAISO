@@ -38,7 +38,7 @@ const AIandML = () => {
       </div>
 
       {/* Date and Venue Info Div */}
-      <div className="flex flex-col justify-start sm:flex-row w-full mb-6 lg:space-x-4 lg:ml-12 md:ml-6 ml-4 ">
+      <div className="flex flex-col justify-start sm:flex-row w-full mb-6 lg:space-x-4 lg:pl-10 md:pl-6 pl-4">
         {/* Date Div */}
         <div className="flex items-center mb-4 sm:mb-0 sm:mr-4">
           <img src="/time.png" alt="Calendar Icon" className="w-8 h-8 mr-2" />
