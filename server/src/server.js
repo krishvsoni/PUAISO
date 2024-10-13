@@ -169,7 +169,7 @@ async function sendOTP(email, otp) {
 }
 
 app.use('/api', eventRoutes); 
-app.use('/api', hackRoute)
+app.use('/api/hackathon', hackRoute)
 app.use('/api/profile', profileRoute);
 
 
@@ -426,6 +426,8 @@ app.post('/api/announcements', (req, res) => {
 app.get('/', (req, res) => {
   res.send('Welcome To PUAISO API');
 });
+
+
 
 app.listen(PORT,'0.0.0.0', () => {
   console.log(`Server is running on port ${PORT}`);

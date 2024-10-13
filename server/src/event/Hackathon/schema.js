@@ -34,7 +34,7 @@ const teamSchema = new mongoose.Schema({
     email: { type: String, required: false }, 
     phone: { type: String, required: false }, 
     //userId: { type: String, required: true }, 
-    role: { type: String, required: true }, // Role within the team (captain, meber etc)
+    role: { type: String, required: true }, 
   }],
   teamCode: { type: String, required: true, unique: true },
   pptLink: { type: String, required: false },
@@ -42,5 +42,5 @@ const teamSchema = new mongoose.Schema({
 
 const Hackathon = mongoose.model('Hackathon', hackathonSchema);
 const Team = mongoose.model('Team', teamSchema);
-
-export { Hackathon, Team };
+const participant = mongoose.model('participant', participantSchema);
+export { Hackathon, Team , participant};
