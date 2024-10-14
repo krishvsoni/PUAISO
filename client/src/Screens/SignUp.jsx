@@ -71,7 +71,7 @@ const SignUp = () => {
       return;
     }
     if (password.length <= 8) {
-      setErrorMessage("Password should be exactly 6 characters long.");
+      setErrorMessage("Password should be atleast 8 characters long.");
       setIsLoading(false);
       return;
     }
