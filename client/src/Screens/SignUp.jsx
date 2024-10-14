@@ -65,7 +65,7 @@ const SignUp = () => {
       setIsLoading(false);
       return;
     }
-    if (!phoneRegex.test(phoneNumber) || phoneNumber !== 10) {
+    if (!phoneRegex.test(phoneNumber)) {
       setErrorMessage("Phone number should be exactly 10 digits.");
       setIsLoading(false);
       return;
