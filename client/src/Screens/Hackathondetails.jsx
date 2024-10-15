@@ -5,7 +5,6 @@ import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
-import axios from "axios";
 import { get, post } from "../utils/API";
 
 const Hackathondetails = () => {
@@ -53,7 +52,7 @@ const Hackathondetails = () => {
           );
         } else {
           response = await get(
-            `/api/get-team/${localStorage.getItem("userId")}`
+            `/api/get-team/${localStorage.getItem("uniqueID")}`
           );
         }
         setTeamDetails(response.data);
