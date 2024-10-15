@@ -29,6 +29,7 @@ const teamSchema = new mongoose.Schema({
   category: { type: String, required: true }, 
   hackathonId: { type: String, required: true },
   teamLeaderId: { type: String, required: true, unique: true },
+  registered: { type: Boolean, required: true, default: false },
   members: [{
     name: { type: String, required: true }, 
     email: { type: String, required: false }, 
@@ -39,7 +40,6 @@ const teamSchema = new mongoose.Schema({
   teamCode: { type: String, required: true, unique: true },
   pptLink: { type: String, required: false },
 });
-
 const Hackathon = mongoose.model('Hackathon', hackathonSchema);
 const Team = mongoose.model('Team', teamSchema);
 const participant = mongoose.model('participant', participantSchema);
