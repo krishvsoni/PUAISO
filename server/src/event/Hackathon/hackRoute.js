@@ -1,6 +1,15 @@
+/*
+
+fetch participant route is remaining
+and final hackathon initialization is remaining
+
+*/
+
+
+
+
 import express from "express";
 import bodyParser from "body-parser";
-import mongoose from "mongoose";
 import { config as configDotenv } from "dotenv";
 import { Team, Hackathon, Participant } from "./schema.js";
 import { sendHackathonRegistrationEmail, sendTeamJoinNotificationEmail } from "./mailer.js";
