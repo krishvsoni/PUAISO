@@ -13,12 +13,16 @@ const hackathonSchema = new mongoose.Schema({
 
 
 const participantSchema = new mongoose.Schema({
-    uniqueID: { type: String, required: true, unique: true },
-    name: { type: String, required: true },
-    email: { type: String, required: true },
-    phone: { type: String, required: true }, 
-    team: { type: mongoose.Schema.Types.ObjectId, ref: "Hackathon" },
+  uniqueID: { type: String, required: true, unique: true },
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  phone: { type: String, required: true },
+  team: {
+    teamName: { type: String, required: true },   
+    teamId: { type: String, required: true },     
+  },
 });
+
 
 const teamSchema = new mongoose.Schema({
   teamId: { type: String, required: true, unique: true },
@@ -34,13 +38,14 @@ const teamSchema = new mongoose.Schema({
     name: { type: String, required: true }, 
     email: { type: String, required: false }, 
     phone: { type: String, required: false }, 
-    //userId: { type: String, required: true }, 
     role: { type: String, required: true }, 
   }],
   teamCode: { type: String, required: true, unique: true },
   pptLink: { type: String, required: false },
 });
+
+
 const Hackathon = mongoose.model('Hackathon', hackathonSchema);
 const Team = mongoose.model('Team', teamSchema);
-const participant = mongoose.model('participant', participantSchema);
-export { Hackathon, Team , participant};
+const Participant = mongoose.model('participant', participantSchema);
+export { Hackathon, Team , Participant};
