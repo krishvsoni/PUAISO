@@ -32,8 +32,8 @@ const hackathonDetails = {
 };
 
 // Create an API endpoint to serve hackathon details
-router.get("/hackathon", (req, res) => {
-  res.json(hackathonDetails);
+router.get('/hackathon', (req, res) => {
+  res.status(200).json(hackathonDetails);
 });
 
 // Save hackathon details to the database

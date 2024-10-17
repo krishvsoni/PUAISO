@@ -13,6 +13,7 @@ import Hackathondetails from './Screens/Hackathondetails';
 import Jointeam from './Screens/Jointeam';
 import Createteam from './Screens/Createteam';
 import Teamup from './Screens/Teamup';
+import HackPop from './components/HackPop';
 
 function App() {
 
@@ -32,7 +33,8 @@ function App() {
             <Route path="/hackathondetails" element={<Hackathondetails />} />
             <Route path="/jointeam" element={<Jointeam />} />
             <Route path="/teamup" element={<Teamup />} />
-            <Route path="/createteam" element={<Createteam />} />  
+            <Route path="/createteam" element={<Createteam />} />
+            <Route path="/hackpop" element={<HackPop />} />  
             <Route path="/forgot-password" element={<ForgotPassword />} /> 
           </Routes>
         </div>
