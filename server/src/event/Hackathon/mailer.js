@@ -16,9 +16,21 @@ const transporter = nodemailer.createTransport({
 
 // Send registration confirmation email
 export const sendHackathonRegistrationEmail = async (team) => {
+  // Ensure team has members and filter out members without email addresses
+  const recipientEmails = team.members
+    .filter(member => member.email) // Only include members with valid email addresses
+    .map(member => member.email)
+    .join(',');
+
+  // Check if recipientEmails is not empty before sending
+  if (!recipientEmails) {
+    console.error('Error: No valid email recipients found');
+    return;
+  }
+
   const mailOptions = {
     from: process.env.EMAIL,
-    to: team.members.map(member => member.email).join(','),
+    to: recipientEmails,
     subject: `Hackathon Registration Confirmation for Team: ${team.teamName}`,
     html: `
       <h1>Your team "${team.teamName}" has been registered for the Hackathon</h1>
@@ -34,7 +46,7 @@ export const sendHackathonRegistrationEmail = async (team) => {
 
   try {
     await transporter.sendMail(mailOptions);
-    console.log(`Hackathon registration email sent to team members: ${team.members.map(member => member.email)}`);
+    console.log(`Hackathon registration email sent to team members: ${recipientEmails}`);
   } catch (error) {
     console.error('Error sending hackathon registration email:', error);
   }
@@ -42,6 +54,12 @@ export const sendHackathonRegistrationEmail = async (team) => {
 
 // Send team join notification email
 export const sendTeamJoinNotificationEmail = async (participant, team) => {
+  // Ensure the participant has a valid email
+  if (!participant.email) {
+    console.error('Error: Participant email not defined');
+    return;
+  }
+
   const mailOptions = {
     from: process.env.EMAIL,
     to: participant.email,
