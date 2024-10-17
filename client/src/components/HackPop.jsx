@@ -1,0 +1,36 @@
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+const HackPop = () => {
+  const [hackathon, setHackathon] = useState(null);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/api/hackathon")
+      .then((response) => response.json())
+      .then((data) => setHackathon(data))
+      .catch((error) =>
+        console.error("Error fetching hackathon details:", error)
+      );
+  }, []);
+
+  if (!hackathon) return <p>Loading...</p>;
+
+  return (
+    <div className="space-y-2">
+      <div className="font-bold outfit">
+        <h1>Upcoming Hackathon</h1>
+      </div>
+      <div className="inter">
+        <h2>{hackathon.title}</h2>
+        <p>{hackathon.description}</p>
+        <p>Location: {hackathon.location}</p>
+        <p>Date: {hackathon.time}</p>
+        <p>Submission Deadline: {hackathon.submissionDeadline}</p>
+        <p>{hackathon.instructions}</p>
+        <p className="relative inline-block transition-transform duration-300 ease-in-out hover:scale-110 underline"><Link to="/teamup">Register Now</Link></p>
+      </div>
+    </div>
+  );
+};
+
+export default HackPop;

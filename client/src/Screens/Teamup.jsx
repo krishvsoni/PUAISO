@@ -259,7 +259,7 @@ const Teamup = () => {
             </h1>
             {/* Back Button with Arrow */}
             <div className="flex justify-end lg:mt-[-25px] lg:pr-10 md:mt-[-10px] md:pr-10 pr-8 relative">
-              <Link to="/events">
+              <Link to="/dashboard">
                 <button className="flex items-center lg:text-2xl text-[#4C5661] inter relative transition-transform duration-300 ease-in-out hover:scale-110">
                   <img
                     src="/hackbackarrow.png"

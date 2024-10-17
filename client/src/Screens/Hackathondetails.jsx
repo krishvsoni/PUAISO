@@ -32,6 +32,8 @@ const Hackathondetails = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isSubmitting, setIsSubmitting] = useState(false); // New loading state for form submission
+  const [isTeamReady, setIsTeamReady] = useState(false); // For controlling button visibility
+  const [isRegistering, setIsRegistering] = useState(false); // For disabling the button and showing "Registering..."
 
   const toggleProfilePopup = () => setIsProfileOpen(!isProfileOpen);
   const toggleNotificationPopup = () =>
@@ -82,6 +84,19 @@ const Hackathondetails = () => {
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(newMember.email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    // Phone number validation (must be 10 digits)
+    const phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(newMember.phone)) {
+      alert("Please enter a valid 10-digit phone number.");
+      return;
+    }
+
     // Check if the member already exists based on email
     const isDuplicateMember = teamDetails.members.some(
       (member) =>
@@ -120,8 +135,16 @@ const Hackathondetails = () => {
     }
   };
 
+  useEffect(() => {
+    // Check if the team size requirement is met
+    if (teamDetails.members.length === teamDetails.teamSize) {
+      setIsTeamReady(true);
+    } else {
+      setIsTeamReady(false);
+    }
+  }, [teamDetails.members, teamDetails.teamSize]); // This effect will re-check the condition whenever team members or size change
+
   const handleTeamRegister = async () => {
-    // Regular expression to check for valid PPT link (Google Drive, OneDrive, or .ppt/.pptx files)
     const validPptLinkRegex =
       /^(https?:\/\/(drive\.google\.com|onedrive\.live\.com|.*\.(pptx?|pdf)))$/;
 
@@ -129,18 +152,22 @@ const Hackathondetails = () => {
       alert("All team members must join before registering.");
       return;
     }
-    // Validate the PPT link
+
     if (!validPptLinkRegex.test(pptLink)) {
       alert(
         "Please provide a valid PPT link (Google Drive, OneDrive, or a direct .ppt/.pptx link)."
       );
       return;
     }
+
     try {
+      setIsRegistering(true); // Disable the button and show "Registering"
+
       const response = await post("/api/register-team", {
         teamId: teamDetails.teamId,
         pptLink,
       });
+
       if (response.status === 200) {
         alert("Team Registered Successfully");
         navigate("/Dashboard");
@@ -148,6 +175,8 @@ const Hackathondetails = () => {
     } catch (error) {
       console.error("Failed to register team:", error);
       alert("Registration failed, please try again.");
+    } finally {
+      setIsRegistering(false); // Enable the button again
     }
   };
 
@@ -270,7 +299,7 @@ const Hackathondetails = () => {
       </style>
 
       <main className="container mx-auto lg:mt-[130px] md:mt-[100px] mt-[50px]">
-      <style>
+        <style>
           {`
             /* Initial state for both divs */
             .left-div, .right-div {
@@ -300,7 +329,10 @@ const Hackathondetails = () => {
             }
           `}
         </style>
-        <section ref={PRSfadeInRef} className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 md:space-y-14 lg:space-y-0">
+        <section
+          ref={PRSfadeInRef}
+          className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 md:space-y-14 lg:space-y-0"
+        >
           <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative left-div flex-grow space-y-4">
             {isJoining && teamDetails.members.length < teamDetails.teamSize && (
               <div className="first-div p-4 bg-white rounded-[40px]">
@@ -358,7 +390,7 @@ const Hackathondetails = () => {
                   </div>
                   <button
                     type="submit"
-                    className={`w-full p-3 bg-blue-600 text-white font-bold rounded-md transition ${
+                    className={`w-full p-3 bg-blue-600 text-white font-bold rounded-md relative inline-block transition-transform duration-300 ease-in-out hover:scale-105 ${
                       isSubmitting ? "bg-gray-400" : "hover:bg-blue-700"
                     }`}
                     disabled={isSubmitting}
@@ -472,21 +504,19 @@ const Hackathondetails = () => {
                   </div>
                 )}
                 <div className="mt-8">
-                  <button
-                    onClick={handleTeamRegister}
-                    disabled={
-                      isSubmitting ||
-                      teamDetails.members.length < teamDetails.teamSize
-                    }
-                    className={`w-full p-3 text-white font-bold rounded-md transition ${
-                      teamDetails.members.length === teamDetails.teamSize &&
-                      pptLink
-                        ? "bg-green-600 hover:bg-green-700"
-                        : "bg-gray-400 cursor-not-allowed"
-                    }`}
-                  >
-                    Register Team
-                  </button>
+                  {isTeamReady && ( // Only show the button when team size is met
+                    <button
+                      onClick={handleTeamRegister}
+                      disabled={isRegistering || !pptLink} // Disable when registering or if no PPT link
+                      className={`w-full p-3 text-white font-bold rounded-md transition ${
+                        isRegistering
+                          ? "bg-gray-500 cursor-not-allowed"
+                          : "bg-green-600 hover:bg-green-700 relative inline-block transition-transform duration-300 ease-in-out hover:scale-105"
+                      } text-white font-bold py-2 px-4 rounded-lg`}
+                    >
+                      {isRegistering ? "Registering..." : "Register"}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -497,7 +527,7 @@ const Hackathondetails = () => {
             </h2>
             <div className="flex lg:mt-[-25px] md:mt-[-10px] lg:pl-[550px] md:pl-[450px]">
               <Link to="/teamup">
-                <button className="flex items-center lg:text-2xl text-[#4C5661] inter">
+                <button className="flex items-center lg:text-2xl text-[#4C5661] inter relative transition-transform duration-300 ease-in-out hover:scale-110">
                   <img
                     src="/hackbackarrow.png"
                     alt="Arrow"
@@ -585,7 +615,11 @@ const Hackathondetails = () => {
                       Click here
                     </a>
                   </li>
-                  <li>Name your ppt with your team name. (You will get disqualified if the name of the ppt will not be same as the team name.)</li>
+                  <li>
+                    Name your ppt with your team name. (You will get
+                    disqualified if the name of the ppt will not be same as the
+                    team name.)
+                  </li>
                   <li>If you are an individual you can give your own name.</li>
                 </ol>
               </div>

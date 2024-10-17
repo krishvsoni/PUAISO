@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
 import SidePanel from "../components/SidePanel";
+import HackPop from '../components/HackPop'; // Adjust path as needed
 
 const Dashboard = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false); // State to manage profile pop-up visibility
@@ -21,6 +22,17 @@ const Dashboard = () => {
   const [isAnnouncementsOpen, setIsAnnouncementsOpen] = useState(false); // State to manage announcement pop-up visibility
   const toggleAnnouncementsPopup = () => {
     setIsAnnouncementsOpen(!isAnnouncementsOpen);
+  };
+
+  const [showPopup, setShowPopup] = useState(false);
+
+  // Show the popup when the page loads
+  useEffect(() => {
+    setShowPopup(true); 
+  }, []);
+
+  const closePopup = () => {
+    setShowPopup(false);
   };
 
   const [isVisible, setIsVisible] = useState(false);
@@ -185,6 +197,52 @@ const Dashboard = () => {
       {isAnnouncementsOpen && (
         <Announcements closePopup={toggleAnnouncementsPopup} />
       )}
+
+      {/* Popup overlay */}
+      {showPopup && (
+        <div className="fixed inset-0 flex items-center justify-center z-50">
+        <style>{`
+          .fade-in-down {
+            animation: fadeInDown 2.5s ease forwards;
+          }
+
+          .fade-out-down {
+            animation: fadeOutDown 0.5s ease forwards;
+          }
+
+          @keyframes fadeInDown {
+            0% {
+              opacity: 0;
+              transform: translateY(-100px);
+            }
+            100% {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          @keyframes fadeOutDown {
+            0% {
+              opacity: 1;
+              transform: translateY(0);
+            }
+            100% {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+          }
+        `}</style>
+        <div className={`relative backdrop-blur-3xl p-4 space-y-3 rounded-2xl bg-white bg-opacity-0 shadow-2xl ${showPopup ? 'fade-in-down' : 'fade-out-down'}`}>
+          <HackPop />
+          <button
+            onClick={closePopup}
+            className="bg-red-500 text-white px-4 py-1 rounded inter"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    )}
 
       <p ref={FutsectionRef} className="fade-in-left text-white text-[60px] text-7xl md:text-[150px] lg:text-[256px] mt-[-2rem] absolute top-[710px] md:top-[530px] left-[40px] md:left-[100px] lg:left-[250px] lg:top-[705px] flex flex-col items-center justify-center z-0 roboto-flex font-extrabold opacity-25">
         FUTURE

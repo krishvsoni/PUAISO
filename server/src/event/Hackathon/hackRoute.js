@@ -31,6 +31,11 @@ const hackathonDetails = {
   instructions: "Submit a PPT and code repository link."
 };
 
+// Create an API endpoint to serve hackathon details
+router.get('/hackathon', (req, res) => {
+  res.status(200).json(hackathonDetails);
+});
+
 // Save hackathon details to the database
 const saveHackathonDetails = async () => {
   try {
@@ -68,7 +73,9 @@ router.post("/create-team", async (req, res) => {
   try {
     const user = await User.findOne({ uniqueID: teamLeaderId });
     if (!user) {
-      return res.status(400).json({ message: "Invalid team leader ID or you haven't registered" });
+      return res
+        .status(400)
+        .json({ message: "Invalid team leader ID or you haven't register" });
     }
 
     // Create the new team
@@ -99,7 +106,9 @@ router.post("/create-team", async (req, res) => {
     res.status(201).json({ message: "Team created successfully", teamId, teamCode });
   } catch (error) {
     console.error("Error creating team:", error);
-    res.status(500).json({ message: "Error creating team", error: error.message });
+    res
+      .status(500)
+      .json({ message: "Error creating team", error: error.message });
   }
 });
 

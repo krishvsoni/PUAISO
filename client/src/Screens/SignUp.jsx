@@ -65,13 +65,13 @@ const SignUp = () => {
       setIsLoading(false);
       return;
     }
-    if (!phoneRegex.test(phoneNumber) || phoneNumber !== 10) {
+    if (!phoneRegex.test(phoneNumber)) {
       setErrorMessage("Phone number should be exactly 10 digits.");
       setIsLoading(false);
       return;
     }
-    if (password.length <= 8) {
-      setErrorMessage("Password should be exactly 6 characters long.");
+    if (password.length < 8) {
+      setErrorMessage("Password should be atleast 8 characters long.");
       setIsLoading(false);
       return;
     }

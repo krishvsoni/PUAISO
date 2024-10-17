@@ -20,18 +20,16 @@ export const sendEventRegistrationEmail = async (user, event) => {
     to: user.email,
     subject: `Registration Confirmation for ${event.eventTitle}`,
     html: `
-      <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-        <h1 style="color: #4CAF50;">Thank you for registering for ${event.eventTitle}</h1>
-        <p>Here are the event details:</p>
-        <ul style="list-style-type: none; padding: 0;">
-          <li><strong>Title:</strong> ${event.eventTitle}</li>
-          <li><strong>Description:</strong> ${event.eventDescription}</li>
-          <li><strong>Date:</strong> ${new Date(event.eventDate).toDateString()}</li>
-          <li><strong>Time:</strong> ${event.eventTime}</li>
-          <li><strong>Venue:</strong> ${event.eventVenue}</li>
-        </ul>
-        <p>We look forward to your participation!</p>
-      </div>
+      <h1>Thank you for registering for ${event.eventTitle}</h1>
+      <p>Here are the event details:</p>
+      <ul>
+        <li><strong>Title:</strong> ${event.eventTitle}</li>
+        <li><strong>Description:</strong> ${event.eventDescription}</li>
+        <li><strong>Date:</strong> ${new Date(event.eventDate).toDateString()}</li>
+        <li><strong>Time:</strong> ${event.eventTime}</li>
+        <li><strong>Venue:</strong> ${event.eventVenue}</li>
+      </ul>
+      <p>We look forward to your participation!</p>
     `,
   };
 

@@ -33,16 +33,14 @@ export const sendHackathonRegistrationEmail = async (team) => {
     to: recipientEmails,
     subject: `Hackathon Registration Confirmation for Team: ${team.teamName}`,
     html: `
-      <div style="font-family: Arial, sans-serif; color: #333;">
-        <h1 style="color: #4CAF50;">Your team "${team.teamName}" has been registered for the Hackathon</h1>
-        <p>Here are the details of your team:</p>
-        <ul>
-          <li><strong>Team Name:</strong> ${team.teamName}</li>
-          <li><strong>Team Code:</strong> ${team.teamCode}</li>
-          <li><strong>PPT Link:</strong> <a href="${team.ppt}" style="color: #1E90FF;">${team.ppt}</a></li>
-        </ul>
-        <p>Best of luck in the hackathon!</p>
-      </div>
+      <h1>Your team "${team.teamName}" has been registered for the Hackathon</h1>
+      <p>Here are the details of your team:</p>
+      <ul>
+        <li><strong>Team Name:</strong> ${team.teamName}</li>
+        <li><strong>Team Code:</strong> ${team.teamCode}</li>
+        <li><strong>PPT Link:</strong> ${team.ppt}</li>
+      </ul>
+      <p>Best of luck in the hackathon!</p>
     `,
   };
 
@@ -67,15 +65,13 @@ export const sendTeamJoinNotificationEmail = async (participant, team) => {
     to: participant.email,
     subject: `Welcome to the Team: ${team.teamName}`,
     html: `
-      <div style="font-family: Arial, sans-serif; color: #333;">
-        <h1 style="color: #4CAF50;">Hello ${participant.name},</h1>
-        <p>You have successfully joined the team "${team.teamName}". Here are the team details:</p>
-        <ul>
-          <li><strong>Team Name:</strong> ${team.teamName}</li>
-          <li><strong>Team Code:</strong> ${team.teamCode}</li>
-        </ul>
-        <p>Best of luck in the hackathon!</p>
-      </div>
+      <h1>Hello ${participant.name},</h1>
+      <p>You have successfully joined the team "${team.teamName}". Here are the team details:</p>
+      <ul>
+        <li><strong>Team Name:</strong> ${team.teamName}</li>
+        <li><strong>Team Code:</strong> ${team.teamCode}</li>
+      </ul>
+      <p>Best of luck in the hackathon!</p>
     `,
   };
 

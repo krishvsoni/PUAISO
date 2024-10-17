@@ -81,6 +81,9 @@ const DashHeader = ({
           <Link to="/events#seminar" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Seminar
           </Link>
+          <Link to="/teamup" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
+            Hackathon
+          </Link>
         </nav>
       </div>
 
@@ -144,6 +147,9 @@ const DashHeader = ({
             </Link>
             <Link to="/events#seminar" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Seminar
+            </Link>
+            <Link to="/teamup" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
+              Hackathon
             </Link>
           </nav>
         </div>

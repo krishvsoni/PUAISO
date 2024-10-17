@@ -430,7 +430,7 @@ const Createteam = () => {
                   }`}
                   disabled={loading}
                 >
-                  {loading ? "Joining..." : "Create Team"}
+                  {loading ? "Creating..." : "Create Team"}
                 </button>
               </div>
             </div>
