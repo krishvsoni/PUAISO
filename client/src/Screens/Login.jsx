@@ -154,7 +154,7 @@ const Login = () => {
                   id="email"
                   placeholder="Username@gmail.com"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => setEmail(e.target.value.toLowerCase())}
                   onKeyDown={handleEmailKeyDown} // Listen for Enter key on email input
                 />
               </div>
