@@ -57,6 +57,9 @@ const tempUserSchema = new mongoose.Schema({
   otpExpires: { type: Date } 
 });
 const TempUser = mongoose.model('TempUser', tempUserSchema);
+
+
+
 const userSchema = new mongoose.Schema({
   uniqueID: { type: String, required: true, unique: true },
   firstName: { type: String, required: true },
@@ -74,11 +77,11 @@ const userSchema = new mongoose.Schema({
       eventDate: Date,
     },
   ],
-  hackathons: [{
-    hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon' }, 
-    teamId: { type: mongoose.Schema.Types.ObjectId, ref: 'Team' }, 
-    role: { type: String }, 
-  }],
+  // hackathons: [{
+  //   hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon' }, 
+  //   teamId: { type: mongoose.Schema.Types.ObjectId, ref: 'Team' }, 
+  //   role: { type: String }, 
+  // }],
 });
 
 
