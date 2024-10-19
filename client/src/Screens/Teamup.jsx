@@ -48,9 +48,8 @@ const Teamup = () => {
       const response = await get("/api/profile");
       const { uniqueID } = response.data;
 
-      const hackathonId = generateRandomAlphanumericString(8);
       navigate("/createteam", {
-        state: { teamLeaderId: uniqueID, hackathonId },
+        state: { teamLeaderId: uniqueID },
       });
     } catch (error) {
       console.error("Error Fetching User data:", error);
