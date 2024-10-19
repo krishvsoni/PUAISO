@@ -46,19 +46,19 @@ const Createteam = () => {
       return false;
     }
     if (!teamLeaderName) {
-      setError("Team Name is required.");
+      setError("Team Leader Name is required.");
       return false;
     }
-    if (!email) {
-      setError("Team Name is required.");
+    if (!email || !email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      setError("Team Leader Email is required and should be a valid email address.");
       return false;
     }
-    if (!phone) {
-      setError("Team Name is required.");
+    if (!phone || !phone.match(/^\d{10}$/)) {
+      setError("Team Leader Phone no. is required and should be of exactly 10 digits.");
       return false;
     }
-    if (!teamSize || isNaN(teamSize) || teamSize > 5) {
-      setError("Team Size should be a number.");
+    if (!teamSize || isNaN(teamSize) || teamSize > 5 || teamSize <= 0) {
+      setError("Team Size should be a number and must be between 0 and 5.");
       return false;
     }
     if (!category) {
@@ -331,7 +331,7 @@ const Createteam = () => {
                     setError("");
                   }}
                   ref={teamNameRef}
-                  onKeyDown={(e) => handleKeyPress(e, emailRef)}
+                  onKeyDown={(e) => handleKeyPress(e, teamLeaderNameRef)}
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
               </div>
