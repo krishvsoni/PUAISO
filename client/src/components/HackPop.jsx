@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { get } from "../utils/API";
 
 const HackPop = () => {
   const [hackathon, setHackathon] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/hackathon")
-      .then((response) => response.json())
-      .then((data) => setHackathon(data))
+    get("/api/hackathon")  // Adjust according to your server-side route prefix
+      .then((response) => setHackathon(response.data)) // Axios handles JSON parsing automatically
       .catch((error) =>
         console.error("Error fetching hackathon details:", error)
       );
   }, []);
+  
 
   if (!hackathon) return <p>Loading...</p>;
 
