@@ -14,6 +14,7 @@ import Jointeam from './Screens/Jointeam';
 import Createteam from './Screens/Createteam';
 import Teamup from './Screens/Teamup';
 import HackPop from './components/HackPop';
+import ResetPassword from './components/ResetPassword';
 
 function App() {
 
@@ -36,6 +37,7 @@ function App() {
             <Route path="/createteam" element={<Createteam />} />
             <Route path="/hackpop" element={<HackPop />} />  
             <Route path="/forgot-password" element={<ForgotPassword />} /> 
+            <Route path="/reset-password/:token" element={<ResetPassword />} /> 
           </Routes>
         </div>
       </Router>

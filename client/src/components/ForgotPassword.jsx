@@ -1,15 +1,35 @@
 import { useState } from 'react';
 import { Link } from "react-router-dom";
+import { post } from '../utils/API';
+// import { set } from 'mongoose';
 
 function ForgotPassword() {
     const [email, setEmail] = useState("");
-    const [newPassword, setNewPassword] = useState("");
+    // const [newPassword, setNewPassword] = useState("");
+    const [error, setError] = useState("");
+    const [message, setMessage ] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleForgetPass = async (e) => {
         e.preventDefault();
-        console.log("Email:", email);
-        console.log("Password:", newPassword);  // Corrected variable name
-    };
+        if (!email) {
+          alert("Please enter your email to reset your password.");
+          return;
+        }
+
+        setLoading(true);
+    
+        try {
+          const response = await post("/api/auth/forgot-password", { email });
+          console.log(response);
+          alert(`Password reset link has been sent to ${email}.`);
+        } catch (error) {
+          console.error("Error sending password reset link:", error);
+          alert("Failed to send password reset link. Please try again.");
+        } finally {
+          setLoading(false);
+        }
+      };
 
     return (
         <>
@@ -40,10 +60,12 @@ function ForgotPassword() {
                         >
                             Forgot Password
                         </h1>
+                        {message && <p className="text-green-500 text-center">{message}</p>}
+                        {error && <p className="text-red-500 text-center">{error}</p>}
                     </div>
 
                     <form
-                        onSubmit={handleSubmit}  // Uncomment the submit handler
+                        onSubmit={handleForgetPass}  // Uncomment the submit handler
                         className="mt-8 items-center space-y-5"
                     >
                         <div className="flex flex-col">
@@ -58,12 +80,12 @@ function ForgotPassword() {
                                 className="w-full px-3 py-2 text-sm inter placeholder-gray-400 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
                                 type="email"
                                 id="email"
-                                placeholder="Username@gmail.com"
+                                placeholder="username@gmail.com"
                                 value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                onChange={(e) => setEmail(e.target.value.toLowerCase())}
                             />
                         </div>
-                        <div className="flex flex-col">
+                        {/* <div className="flex flex-col">
                             <label
                                 className="block mb-2 text-lg inter font-bold"
                                 style={{ color: "#3E3F4E" }}
@@ -79,13 +101,14 @@ function ForgotPassword() {
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
                             />
-                        </div>
+                        </div> */}
 
                         <button
                             type="submit"
                             className="w-64 md:w-72 py-3 text-white bg-black rounded-full focus:outline-none inter font-semibold hover:bg-gray-800"
+                            disabled={loading}
                         >
-                            Submit
+                            {loading ? "Sending Mail..." : "Send Mail"}
                         </button>
                     </form>
                 </div>

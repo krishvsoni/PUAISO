@@ -74,7 +74,7 @@ const Createteam = () => {
     setError(""); // Reset error
 
     try {
-      const response = await post("/api/hackathon/create-team", {
+      const response = await post("/api/create-team", {
         teamName,
         teamLeaderId,
         teamLeaderName,

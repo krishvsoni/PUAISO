@@ -5,7 +5,7 @@ import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
-import { get, post } from "../utils/API";
+import { del, get, post } from "../utils/API";
 
 const Hackathondetails = () => {
   const [teamDetails, setTeamDetails] = useState({
@@ -21,6 +21,7 @@ const Hackathondetails = () => {
     name: "",
     email: "",
     phone: "",
+    uniqueID: "",
   });
   const [pptLink, setPptLink] = useState("");
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -35,6 +36,8 @@ const Hackathondetails = () => {
   const [isTeamReady, setIsTeamReady] = useState(false); // For controlling button visibility
   const [isRegistering, setIsRegistering] = useState(false); // For disabling the button and showing "Registering..."
 
+  const toggleJoining = () => setIsJoining(!isJoining);
+
   const toggleProfilePopup = () => setIsProfileOpen(!isProfileOpen);
   const toggleNotificationPopup = () =>
     setIsNotificationOpen(!isNotificationOpen);
@@ -44,24 +47,28 @@ const Hackathondetails = () => {
   useEffect(() => {
     const fetchTeamDetails = async () => {
       try {
-        let response;
-        if (location.state?.teamCode) {
-          setIsJoining(true);
-          response = await get(
-            `/api/get-team-by-code/${location.state.teamCode}`
-          );
+        const response = await get(`/api/get-team-by-code/${location.state.teamCode}`);
+        if (response.status === 200) {
+          // console.log("team details", response.data.teamCode);
+
+          setTeamDetails(response.data);
         } else {
-          response = await get(
-            `/api/get-team/${localStorage.getItem("uniqueID")}`
-          );
+          console.error("Failed to fetch team details:", response.data.message);
         }
-        setTeamDetails(response.data);
       } catch (error) {
-        console.error("Error fetching team details", error);
+        console.error("Error fetching team details:", error);
       }
     };
 
-    fetchTeamDetails();
+    if (location.state?.teamCode) {
+      fetchTeamDetails();
+    }
+
+    // Retrieve uniqueID from localStorage and set it in newMember state
+    const uniqueID = localStorage.getItem('uniqueID');
+    if (uniqueID) {
+      setNewMember(prevState => ({ ...prevState, uniqueID, email: "", name: "", phone: "" }));
+    }
   }, [location.state]);
 
   // const handleRemoveMember = async (memberEmail) => {
@@ -75,11 +82,12 @@ const Hackathondetails = () => {
   //   }));
   // };
 
+
   const handleAddMember = async (e) => {
     e.preventDefault();
 
     // Simple form validation
-    if (!newMember.name || !newMember.email || !newMember.phone) {
+    if (!newMember.name || !newMember.email || !newMember.phone || !newMember.uniqueID) {
       alert("Please fill out all fields.");
       return;
     }
@@ -100,9 +108,10 @@ const Hackathondetails = () => {
     // Check if the member already exists based on email
     const isDuplicateMember = teamDetails.members.some(
       (member) =>
-        member.email === newMember.email ||
-        member.phone === newMember.phone ||
-        member.name === newMember.name
+        member.email === newMember.email
+      //  ||
+      // member.phone === newMember.phone ||
+      // member.name === newMember.name
     );
 
     if (isDuplicateMember) {
@@ -114,16 +123,30 @@ const Hackathondetails = () => {
 
     try {
       setIsSubmitting(true); // Start loading state
+      console.log("teamDetails", teamDetails);
+
+      console.log("Sending request to join team with data:", {
+        teamCode: teamDetails.teamCode,
+        ...newMember,
+      });
+
       const response = await post("/api/join-team", {
         teamCode: teamDetails.teamCode,
         ...newMember,
       });
+      console.log("Response from server:", response);
+
       if (response.status === 200) {
         setTeamDetails((prevState) => ({
           ...prevState,
           members: [...prevState.members, response.data],
         }));
-        setNewMember({ name: "", email: "", phone: "" }); // Clear form fields
+        setNewMember({
+          uniqueID: response.data.uniqueID,    // Assuming response.data contains required fields
+          name: response.data.name,
+          email: response.data.email,
+          phone: response.data.phone,
+        }); // Clear form fields
       }
     } catch (error) {
       console.error(
@@ -135,6 +158,94 @@ const Hackathondetails = () => {
     }
   };
 
+  const handleLeaveTeam = async () => {
+    // Confirmation before leaving
+    const confirmLeave = window.confirm("Are you sure you want to leave the team?");
+    if (!confirmLeave) return;
+
+    try {
+      const response = await post("/api/leave-team", {
+        teamId: teamDetails.teamId,
+        email: newMember.email.trim(), // or whichever email you want to use
+        uniqueID: newMember.uniqueID,
+        // ...newMember,
+      });
+
+      console.log("response", response);
+
+
+      if (response.status === 200) {
+        // Update team members to reflect leaving the team
+        setTeamDetails((prevState) => ({
+          ...prevState,
+          members: prevState.members.filter((member) => member.email !== newMember.email), // Remove the member locally
+        }));
+        alert("You have successfully left the team.");
+        navigate("/Dashboard"); // Navigate to dashboard or any other route after leaving
+      }
+    } catch (error) {
+      console.log("Error leaving team:", error);
+      alert("Error leaving team: " + (error.response?.data?.message || "Please try again."));
+    }
+  };
+
+  const handleRemoveMember = async (memberEmail) => {
+    // Confirmation before removing a member
+    const confirmRemove = window.confirm("Are you sure you want to remove this member?");
+    if (!confirmRemove) return;
+
+    try {
+      setIsSubmitting(true); // Start loading state
+
+      // Call the API to remove the member
+      const response = await post("/api/remove-member", {
+        teamId: teamDetails.teamId,
+        email: memberEmail,
+        uniqueID: newMember.uniqueID, // Assuming newMember contains the unique ID
+      });
+
+      if (response.status === 200) {
+        // Update team members to reflect removal
+        setTeamDetails((prevState) => ({
+          ...prevState,
+          members: prevState.members.filter((member) => member.email !== memberEmail),
+        }));
+        alert("Member removed successfully.");
+      }
+    } catch (error) {
+      console.error("Error removing member:", error);
+      alert("Error removing member: " + (error.response?.data?.message || "Please try again."));
+    } finally {
+      setIsSubmitting(false); // End loading state
+    }
+  };
+
+  const handleDeleteTeam = async () => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this team? This action cannot be undone.");
+    if (!confirmDelete) return;
+
+    try {
+      setIsSubmitting(true); // Optional: set loading state
+      const response = await del("/api/delete-team", {
+        data: {
+          teamId: teamDetails.teamId,
+          uniqueID: newMember.uniqueID, // Pass the unique ID of the user
+        },
+      });
+
+      if (response.status === 200) {
+        alert("Team deleted successfully.");
+        navigate("/Dashboard"); // Redirect to another page after deletion
+      }
+    } catch (error) {
+      console.error("Error deleting team:", error);
+      alert("Error deleting team: " + (error.response?.data?.message || "Please try again."));
+    } finally {
+      setIsSubmitting(false); // Reset loading state
+    }
+  };
+
+
   useEffect(() => {
     // Check if the team size requirement is met
     if (teamDetails.members.length === teamDetails.teamSize) {
@@ -145,36 +256,62 @@ const Hackathondetails = () => {
   }, [teamDetails.members, teamDetails.teamSize]); // This effect will re-check the condition whenever team members or size change
 
   const handleTeamRegister = async () => {
-    const validPptLinkRegex =
-      /^(https?:\/\/(drive\.google\.com|onedrive\.live\.com|.*\.(pptx?|pdf)))$/;
+    // const validPptLinkRegex =
+    //   /^(https?:\/\/(drive\.google\.com|onedrive\.live\.com|.*\.(pptx?|pdf)))$/;
+    const validPptLinkRegex = /^(https?:\/\/(drive\.google\.com|docs\.google\.com|onedrive\.live\.com|.*\.(pptx?|pdf)))$/;
 
     if (teamDetails.members.length < teamDetails.teamSize) {
       alert("All team members must join before registering.");
       return;
     }
 
-    if (!validPptLinkRegex.test(pptLink)) {
-      alert(
-        "Please provide a valid PPT link (Google Drive, OneDrive, or a direct .ppt/.pptx link)."
-      );
-      return;
-    }
+    // if (!validPptLinkRegex.test(pptLink)) {
+    //   alert(
+    //     "Please provide a valid PPT link (Google Drive, OneDrive, or a direct .ppt/.pptx link)."
+    //   );
+    //   return;
+    // }
 
     try {
+
+      if (!pptLink) {
+        alert("PPT link is required.");
+        return;
+      }
+      
       setIsRegistering(true); // Disable the button and show "Registering"
 
       const response = await post("/api/register-team", {
         teamId: teamDetails.teamId,
+        uniqueID: newMember.uniqueID,
         pptLink,
       });
+
+      console.log(response + "register team response");
+
 
       if (response.status === 200) {
         alert("Team Registered Successfully");
         navigate("/Dashboard");
       }
+      // else if(response.status === 403){
+      //   alert(response.data.message);
+      // }
     } catch (error) {
-      console.error("Failed to register team:", error);
-      alert("Registration failed, please try again.");
+      // console.error("Failed to register team:", error);
+      if (error.response && error.response.status === 403) {
+        alert(error.response.data.message);
+      }
+      else if (error.response && error.response.status === 400) {
+        alert(error.response.data.message);
+      }
+      else if (error.response && error.response.status === 404) {
+        alert(error.response.data.message);
+      }
+      else {
+        console.error("Failed to register team:", error);
+        alert("Registration failed, please try again.");
+      }
     } finally {
       setIsRegistering(false); // Enable the button again
     }
@@ -334,6 +471,11 @@ const Hackathondetails = () => {
           className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 md:space-y-14 lg:space-y-0"
         >
           <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative left-div flex-grow space-y-4">
+            <button onClick={toggleJoining}
+              className={`w-full px-4 py-2 text-white rounded-full focus:outline-none transition-transform duration-300 ease-in-out font-bold ${isJoining ? "bg-red-500 hover:bg-red-600" : "bg-green-500 hover:bg-green-600"
+                }`}>
+              {isJoining ? "Cancel Joining" : "Join Team"}
+            </button>
             {isJoining && teamDetails.members.length < teamDetails.teamSize && (
               <div className="first-div p-4 bg-white rounded-[40px]">
                 <h2 className="text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex ml-5 z-30">
@@ -343,6 +485,22 @@ const Hackathondetails = () => {
                   onSubmit={handleAddMember}
                   className="space-y-4 px-5 text-[#4C5661]"
                 >
+                  <div className="mb-4">
+                    <label className="block text-sm font-bold mb-2 montserrat">
+                      Team Member Id
+                    </label>
+                    <input
+                      type="text"
+                      name="uniqueID"
+                      value={newMember.uniqueID}
+                      readOnly
+                      // onChange={(e) =>
+                      //   setNewMember({ ...newMember, uniqueID: e.target.value })
+                      // }
+                      className="w-full px-4 py-2 bg-gray-200 rounded-md"
+                      required
+                    />
+                  </div>
                   <div className="mb-4">
                     <label className="block text-sm font-bold mb-2 montserrat">
                       Name
@@ -390,9 +548,8 @@ const Hackathondetails = () => {
                   </div>
                   <button
                     type="submit"
-                    className={`w-full p-3 bg-blue-600 text-white font-bold rounded-md relative inline-block transition-transform duration-300 ease-in-out hover:scale-105 ${
-                      isSubmitting ? "bg-gray-400" : "hover:bg-blue-700"
-                    }`}
+                    className={`w-full p-3 bg-blue-600 text-white font-bold rounded-md relative inline-block transition-transform duration-300 ease-in-out hover:scale-105 ${isSubmitting ? "bg-gray-400" : "hover:bg-blue-700"
+                      }`}
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? "Joining..." : "Join Team"}
@@ -414,17 +571,6 @@ const Hackathondetails = () => {
                     value={teamDetails.teamName}
                     disabled
                     className="w-full px-4 py-2 bg-gray-200 rounded-md  cursor-not-allowed"
-                  />
-                </div>
-                <div className="mb-4">
-                  <label className="block text-sm font-bold mb-2 montserrat cursor-not-allowed">
-                    Hackathon ID
-                  </label>
-                  <input
-                    type="text"
-                    value={teamDetails.hackathonId}
-                    disabled
-                    className="w-full px-4 py-2 bg-gray-200 rounded-md cursor-not-allowed"
                   />
                 </div>
                 <div className="mb-4">
@@ -479,17 +625,36 @@ const Hackathondetails = () => {
                           {member.name} ({member.role}) - {member.email}
                         </span>
                         {index > 0 && (
-                          <button
-                            // onClick={() => handleRemoveMember(member.email)}
-                            className="text-red-500 hover:text-red-700 font-bold ml-4"
-                          >
-                            Remove
-                          </button>
+                          <>
+
+                            <button
+                              onClick={() => handleRemoveMember(member.email)}
+                              className="text-red-500 hover:text-red-700 font-bold ml-4"
+                            >
+                              Remove
+                            </button>
+
+                            <button
+                              onClick={handleLeaveTeam}
+                              className="text-red-400 font-bold rounded-md transition hover:bg-red-700 ml-2"
+                            >
+                              Leave Team
+                            </button>
+
+                          </>
+
                         )}
                       </li>
                     ))}
                   </ul>
                 </div>
+                <button
+                  onClick={handleDeleteTeam}
+                  className={`w-full p-3 bg-red-600 text-white font-bold rounded-md transition duration-300 ease-in-out hover:bg-red-700 ${isSubmitting ? "bg-gray-400 cursor-not-allowed" : ""}`}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Deleting..." : "Delete Team"}
+                </button>
                 {teamDetails.members.length === teamDetails.teamSize && (
                   <div className="mb-4">
                     <label className="block text-sm font-bold mb-2 montserrat">
@@ -508,11 +673,10 @@ const Hackathondetails = () => {
                     <button
                       onClick={handleTeamRegister}
                       disabled={isRegistering || !pptLink} // Disable when registering or if no PPT link
-                      className={`w-full p-3 text-white font-bold rounded-md transition ${
-                        isRegistering
-                          ? "bg-gray-500 cursor-not-allowed"
-                          : "bg-green-600 hover:bg-green-700 relative inline-block transition-transform duration-300 ease-in-out hover:scale-105"
-                      } text-white font-bold py-2 px-4 rounded-lg`}
+                      className={`w-full p-3 text-white font-bold rounded-md transition ${isRegistering
+                        ? "bg-gray-500 cursor-not-allowed"
+                        : "bg-green-600 hover:bg-green-700 relative inline-block transition-transform duration-300 ease-in-out hover:scale-105"
+                        } text-white font-bold py-2 px-4 rounded-lg`}
                     >
                       {isRegistering ? "Registering..." : "Register"}
                     </button>

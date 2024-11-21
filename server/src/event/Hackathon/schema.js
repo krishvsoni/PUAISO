@@ -35,6 +35,7 @@ const teamSchema = new mongoose.Schema({
   teamLeaderId: { type: String, required: true, unique: true },
   registered: { type: Boolean, required: true, default: false },
   members: [{
+    uniqueID: { type: String, required: true },
     name: { type: String, required: true }, 
     email: { type: String, required: false }, 
     phone: { type: String, required: false }, 

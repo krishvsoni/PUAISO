@@ -52,23 +52,22 @@ const Login = () => {
     }
   };
 
-  const handleForgetPass = async (e) => {
-    e.preventDefault();
-    if (!email) {
-      alert("Please enter your email to reset your password.");
-      return;
-    }
+  // const handleForgetPass = async (e) => {
+  //   e.preventDefault();
+  //   if (!email) {
+  //     alert("Please enter your email to reset your password.");
+  //     return;
+  //   }
 
-    try {
-      const response = await post("/api/auth/forgot-password", { email });
-      console.log(response.data);
-      alert("Password reset link has been sent to your registered email.");
-      window.location.href = "/forgot-password";
-    } catch (error) {
-      console.error("Error sending password reset link:", error);
-      alert("Failed to send password reset link. Please try again.");
-    }
-  };
+  //   try {
+  //     const response = await post("/api/auth/forgot-password", { email });
+  //     console.log(response);
+  //     alert("Password reset link has been sent to your registered email.");
+  //   } catch (error) {
+  //     console.error("Error sending password reset link:", error);
+  //     alert("Failed to send password reset link. Please try again.");
+  //   }
+  // };
 
   const PRSfadeInRef = useRef(null);
   useEffect(() => {
@@ -187,15 +186,17 @@ const Login = () => {
                   </button>
                 </div>
               </div>
+              <Link to="/forgot-password">
               <div className="text-right">
                 <p
-                  onClick={handleForgetPass}
+                  // onClick={handleForgetPass}
                   className="text-sm hover:text-yellow-400 hover:cursor-pointer opacity-45 inter"
                   style={{ color: "#29292B" }}
                 >
                   Forget Password
                 </p>
               </div>
+              </Link>
             </div>
             <button
               onClick={handleSubmit}
