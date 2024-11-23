@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import Profile from "../components/Profile";
@@ -47,7 +48,7 @@ const Hackathondetails = () => {
   useEffect(() => {
     const fetchTeamDetails = async () => {
       try {
-        const response = await get(`/api/get-team-by-code/${location.state.teamCode}`);
+        const response = await get(`/api/team-details/${location.state.uniqueID}`);
         if (response.status === 200) {
           // console.log("team details", response.data.teamCode);
 

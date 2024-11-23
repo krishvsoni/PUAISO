@@ -58,7 +58,7 @@ const Createteam = () => {
       return false;
     }
     if (!teamSize || isNaN(teamSize) || teamSize > 5 || teamSize <= 0) {
-      setError("Team Size should be a number and must be between 0 and 5.");
+      setError("Team members allowance is  maximum 5 ");
       return false;
     }
     if (!category) {

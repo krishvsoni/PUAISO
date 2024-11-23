@@ -14,7 +14,6 @@ import {
   sendTeamJoinNotificationEmail,
 } from "./mailer.js";
 import { User } from "../../server.js";
-import mongoose from "mongoose";
 
 configDotenv();
 
@@ -22,12 +21,12 @@ const router = express.Router();
 router.use(bodyParser.json());
 
 const hackathonDetails = {
-  hackathonId: "techfest-2024",
-  title: "TechFest 2024",
-  description: "Annual college tech hackathon.",
-  location: "Online",
-  time: "2024-11-15",
-  details: "Hackathon focused on AI, Blockchain, and Cloud technologies.",
+  hackathonId: "AIHACKS2024",
+  title: "AI Hacks 2024",
+  description: "The PU AI Society Annual College Hackathon.",
+  location: "Round 1: Online, Round 2: Onsite",
+  time: "2024-12-02",
+  details: "Hackathon focused on AI technologies.",
   submissionDeadline: "2024-11-20",
   instructions: "Submit a PPT and code repository link.",
 };
@@ -244,6 +243,42 @@ router.post("/validate-team-code", async (req, res) => {
   }
 });
 
+
+router.get("/team-details/:uniqueID", async (req, res) => {
+  const { uniqueID } = req.params;
+
+  try {
+    const participant = await Participant.findOne({ uniqueID });
+    if (!participant || !participant.team) {
+      return res.status(404).json({ message: "User is not part of any team" });
+    }
+
+    const team = await Team.findOne({ teamId: participant.team.teamId });
+    if (!team) {
+      return res.status(404).json({ message: "Team details not found" });
+    }
+
+    res.status(200).json({
+      teamName: team.teamName,
+      teamId: team.teamId,
+      members: team.members.map(({ name, email, role }) => ({
+        name,
+        email,
+        role,
+      })),
+    });
+  } catch (error) {
+    console.error("Error fetching team details:", error);
+    res.status(500).json({
+      message: "Error fetching team details",
+      error: error.message,
+    });
+  }
+});
+
+
+
+// this route is for fetching team details by team code testing purpose only
 router.get("/get-team-by-code/:teamCode", async (req, res) => {
   const { teamCode } = req.params;
 
