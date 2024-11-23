@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import NotificationCard from "./Cards/NotificationCards/NotificationCard";
-
 const Notification = ({ closePopup }) => {
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">

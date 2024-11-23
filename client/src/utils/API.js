@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://localhost:3000'; 
-// const BASE_URL = 'https://puaiso-server.azurewebsites.net';
+// const BASE_URL = 'http://localhost:3000'; 
+const BASE_URL = 'https://puaiso-server.azurewebsites.net';
 
 const api = axios.create({
   baseURL: BASE_URL,
