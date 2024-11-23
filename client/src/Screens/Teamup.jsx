@@ -7,6 +7,7 @@ import DashHeader from "../components/DashHeader";
 import AIandML from "../components/AIandML";
 import Footer from "../components/Footer";
 import { get } from "../utils/API";
+// import { set } from "mongoose";
 
 const Teamup = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false); // State to manage profile pop-up visibility
@@ -26,6 +27,7 @@ const Teamup = () => {
 
   const [isVisible, setIsVisible] = useState(false);
   const [applicationStatus, setApplicationStatus] = useState(null);
+  const [teamDetails, setTeamDetails] = useState(null);
 
   const navigate = useNavigate();
 
@@ -48,9 +50,8 @@ const Teamup = () => {
       const response = await get("/api/profile");
       const { uniqueID } = response.data;
 
-      const hackathonId = generateRandomAlphanumericString(8);
       navigate("/createteam", {
-        state: { teamLeaderId: uniqueID, hackathonId },
+        state: { teamLeaderId: uniqueID },
       });
     } catch (error) {
       console.error("Error Fetching User data:", error);
@@ -60,9 +61,10 @@ const Teamup = () => {
   useEffect(() => {
     const fetchApplicationStatus = async () => {
       try {
-        const response = await get("/api/profile");
-        const { applicationStatus } = response.data;
+        const response = await get("/api/profile/profileDetails");
+        const { applicationStatus, teamDetails } = response.data;
         setApplicationStatus(applicationStatus);
+        setTeamDetails(teamDetails);
       } catch (error) {
         console.error("Error fetching application status:", error);
       }
@@ -307,7 +309,18 @@ const Teamup = () => {
                 </div>
               )}
 
+              {teamDetails && (
+                <div className="text-center text-lg font-semibold mb-6 text-green-500">
+                  Your team is registered for the hackathon and it is being reviewed.
+                  <div>Team ID: {teamDetails.teamId}</div>
+                  <div>Hackathon ID: {teamDetails.hackathonId}</div>
+                  <div>Role: {teamDetails.role}</div>
+                </div>
+              )}
+
               {/* Join Button */}
+              {!teamDetails && (
+
               <div className="flex justify-center px-4 flex-col items-center">
                 <Link to="/jointeam" className="w-full">
                   {" "}
@@ -328,6 +341,7 @@ const Teamup = () => {
                   Create a Team
                 </button>
               </div>
+              )}
             </div>
           </div>
           <AIandML />

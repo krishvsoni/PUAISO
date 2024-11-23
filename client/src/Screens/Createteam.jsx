@@ -13,13 +13,16 @@ const Createteam = () => {
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isAnnouncementsOpen, setIsAnnouncementsOpen] = useState(false);
   const [teamName, setTeamName] = useState("");
+  const [teamLeaderName, setTeamLeaderName] = useState("");
   const [teamSize, setTeamSize] = useState("");
   const [category, setCategory] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
-  const uniqueID = localStorage.getItem("uniqueID");
-  const { teamLeaderId, hackathonId } = location.state;
+  // const uniqueID = localStorage.getItem("uniqueID");
+  const { teamLeaderId } = location.state;
   const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(false); // New loading state
 
@@ -42,8 +45,20 @@ const Createteam = () => {
       setError("Team Name is required.");
       return false;
     }
-    if (!teamSize || isNaN(teamSize) || teamSize > 5) {
-      setError("Team Size should be a number.");
+    if (!teamLeaderName) {
+      setError("Team Leader Name is required.");
+      return false;
+    }
+    if (!email || !email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      setError("Team Leader Email is required and should be a valid email address.");
+      return false;
+    }
+    if (!phone || !phone.match(/^\d{10}$/)) {
+      setError("Team Leader Phone no. is required and should be of exactly 10 digits.");
+      return false;
+    }
+    if (!teamSize || isNaN(teamSize) || teamSize > 5 || teamSize <= 0) {
+      setError("Team Size should be a number and must be between 0 and 5.");
       return false;
     }
     if (!category) {
@@ -62,33 +77,26 @@ const Createteam = () => {
       const response = await post("/api/create-team", {
         teamName,
         teamLeaderId,
-        hackathonId,
+        teamLeaderName,
         teamSize,
         category,
+        email,
+        phone,
       });
 
       if (response.status === 201) {
-        const data = response.data;
-        console.log("Team created successfully:", data);
-
-        localStorage.setItem("teamCode", data.teamCode);
-        navigate("/Hackathondetails", {
-          state: {
-            teamName,
-            teamLeaderId,
-            hackathonId,
-            teamSize,
-            category,
-            teamCode: data.teamCode,
-          },
-        });
+        // Handle success
+        const { teamId, teamCode } = response.data;
+        console.log("Team created successfully:", teamId, teamCode);
+        navigate("/hackathondetails", { state: { teamId, teamCode, teamName, teamSize, category } });
       } else {
-        throw new Error("Failed to create team");
+        setError(response.data.message || "Failed to create team");
       }
     } catch (error) {
-      setError(error.message);
+      console.log("Error creating team:", error);
+      setError("An error occurred while creating the team");
     } finally {
-      setLoading(false); // Set loading to false after the request completes
+      setLoading(false); // Set loading to false after submission
     }
   };
 
@@ -96,6 +104,9 @@ const Createteam = () => {
   const teamNameRef = useRef(null);
   const teamSizeRef = useRef(null);
   const categoryRef = useRef(null);
+  const teamLeaderNameRef = useRef(null);
+  const phoneRef = useRef(null);
+  const emailRef = useRef(null);
 
   const handleKeyPress = (e, ref) => {
     if (e.key === "Enter") {
@@ -320,7 +331,7 @@ const Createteam = () => {
                     setError("");
                   }}
                   ref={teamNameRef}
-                  onKeyDown={(e) => handleKeyPress(e, teamSizeRef)}
+                  onKeyDown={(e) => handleKeyPress(e, teamLeaderNameRef)}
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
               </div>
@@ -339,12 +350,54 @@ const Createteam = () => {
 
               <div className="mb-6">
                 <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
-                  Hackathon ID
+                  Team Leader Name
                 </label>
                 <input
                   type="text"
-                  value={hackathonId}
-                  readOnly
+                  value={teamLeaderName}
+                  onChange={(e) => {
+                    setTeamLeaderName(e.target.value);
+                    setError("");
+                  }}
+                  ref={teamLeaderNameRef}
+                  onKeyDown={(e) => handleKeyPress(e, emailRef)}
+                  placeholder="Enter Team Leader Name"
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
+                  Team Leader Email
+                </label>
+                <input
+                  type="text"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setError("");
+                  }}
+                  ref={emailRef}
+                  onKeyDown={(e) => handleKeyPress(e, phoneRef)}
+                  placeholder="Enter Team Leader Email"
+                  className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-xl font-semibold mb-2 text-[#4C5661] montserrat">
+                  Team Leader Contact Number
+                </label>
+                <input
+                  type="text"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    setError("");
+                  }}
+                  ref={phoneRef}
+                  onKeyDown={(e) => handleKeyPress(e, teamSizeRef)}
+                  placeholder="Enter Contact Number"
                   className="w-full p-3 text-[#4C5661] bg-gray-100 border border-gray-300 rounded-2xl"
                 />
               </div>

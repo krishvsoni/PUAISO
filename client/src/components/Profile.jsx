@@ -36,6 +36,7 @@ const Profile = ({ closePopup }) => {
     const fetchUserData = async () => {
       try {
         const response = await get("/api/profile");
+        console.log("User data:", response.data);
         setUserData(response.data);
       } catch (err) {
         console.error("Error details:", err.response || err.message || err);
@@ -78,7 +79,7 @@ const Profile = ({ closePopup }) => {
   };
 
   const getKeyByValue = (object, value) => {
-    return value;
+    return Object.keys(object).find(key => object[key] === value) || value;
   };
 
   return (

@@ -41,13 +41,12 @@ const Jointeam = () => {
     setIsLoading(true); // Start loading state
     try {
       const response = await post("/api/validate-team-code", { teamCode });
-
-      const data = await response.json();
-      if (response.ok) {
-        navigate("/Hackathondetails", { state: { teamCode: teamCode } });
+      console.log(response);
+      if (response.data.valid) {
+        navigate("/hackathondetails", { state: { teamCode: teamCode } });
       } else {
-        setError(data.message || "Invalid team code.");
-        console.error("Failed to validate team code:", data.message);
+        setError(response.data.message);
+        console.error("Failed to validate team code:", response.data.message);
       }
     } catch (error) {
       setError("An error occurred. Please try again.");
@@ -265,7 +264,7 @@ const Jointeam = () => {
               </p>
 
               {error && (
-                <div className="text-red-500 text-center mb-4">{error}</div>
+                <div className="text-red-500 text-center mb-4">Invalid Team Code</div>
               )}
 
               <div className="mb-6 px-4">

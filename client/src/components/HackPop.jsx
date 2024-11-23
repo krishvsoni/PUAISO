@@ -1,17 +1,19 @@
 import  { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { get } from '../utils/API';
+import { get } from "../utils/API";
 
 const HackPop = () => {
   const [hackathon, setHackathon] = useState(null);
 
   useEffect(() => {
-    get("/hackathon")
+    fetch("http://localhost:3000/api/hackathon")
+      .then((response) => response.json())
       .then((data) => setHackathon(data))
       .catch((error) =>
         console.error("Error fetching hackathon details:", error)
       );
   }, []);
+  
 
   if (!hackathon) return <p>Loading...</p>;
 

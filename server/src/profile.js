@@ -14,7 +14,8 @@ configDotenv();
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.userId = decoded.userId;
+    // req.userId = decoded.userId;
+    req.user = await User.findById(decoded.userId)
     next();
   } catch (error) {
     res.status(401).json({ message: 'Invalid or expired token' });
@@ -24,7 +25,7 @@ configDotenv();
 
 router.get('/', authenticate, async (req, res) => {
   try {
-    const user = await User.findById(req.userId).populate('registeredEvents.eventId');
+    const user = await User.findById(req.user._id).populate('registeredEvents.eventId');
 
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
@@ -40,6 +41,7 @@ router.get('/', authenticate, async (req, res) => {
       institute: user.institute,
       department: user.department,
       registeredEvents: user.registeredEvents,
+      hackathons: user.hackathons,
     });
   } catch (error) {
     res.status(500).json({ message: 'Error fetching user profile', error: error.message });
@@ -58,7 +60,7 @@ router.put('/', authenticate, async (req, res) => {
   } = req.body;
 
   try {
-    const user = await User.findById(req.userId);
+    const user = req.user;
 
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
@@ -82,7 +84,7 @@ router.put('/', authenticate, async (req, res) => {
 
 router.get('/login-history', authenticate, async (req, res) => {
   try {
-    const user = await User.findById(req.userId);
+    const user =req.user;
 
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
@@ -98,6 +100,30 @@ router.get('/login-history', authenticate, async (req, res) => {
     res.status(200).json({ loginHistory: formattedHistory });
   } catch (error) {
     res.status(500).json({ message: 'Error fetching login history', error: error.message });
+  }
+});
+
+router.get("/profileDetails", authenticate, async (req, res) => {
+  try {
+    // const user = await User.findOne({ uniqueID: req.user.uniqueID }).populate("hackathons.hackathonId").populate("hackathons.teamId");
+    const user = req.user;
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const teamDetails = user.hackathons.length > 0 ? user.hackathons[0] : null;
+
+    res.status(200).json({
+      uniqueID: user.uniqueID,
+      applicationStatus: user.applicationStatus,
+      teamDetails,
+    });
+  } catch (error) {
+    console.error("Error fetching profile:", error);
+    res.status(500).json({
+      message: "Error fetching profile",
+      error: error.message,
+    });
   }
 });
 

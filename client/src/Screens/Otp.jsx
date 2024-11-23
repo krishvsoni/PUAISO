@@ -6,6 +6,7 @@ const Otp = () => {
   const [otp, setOtp] = useState(new Array(4).fill(""));
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [verify, setVerify] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const [isRedirecting, setIsRedirecting] = useState(false); // State for redirecting message
@@ -69,7 +70,7 @@ const Otp = () => {
       });
 
       if (response.status === 200) {
-        setSuccess(true); // Show Verified message
+        setVerify(true); // Show Verified message
         setError(null);
 
         setIsRedirecting(true);
@@ -210,7 +211,7 @@ const Otp = () => {
             type="submit"
             disabled={isRedirecting} // Disable button while redirecting
           >
-            {isRedirecting ? "Redirecting..." : "Sign In"}
+            {isRedirecting ? "Verifying..." : "Verify OTP"}
           </button>
         </form>
 

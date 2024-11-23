@@ -77,11 +77,13 @@ const userSchema = new mongoose.Schema({
       eventDate: Date,
     },
   ],
-  // hackathons: [{
-  //   hackathonId: { type: mongoose.Schema.Types.ObjectId, ref: 'Hackathon' }, 
-  //   teamId: { type: mongoose.Schema.Types.ObjectId, ref: 'Team' }, 
-  //   role: { type: String }, 
-  // }],
+  hackathons: [{
+    hackathonId: { type: String, ref: 'Hackathon' }, 
+    teamId: { type: String, ref: 'Team' }, 
+    role: { type: String }, 
+  }],
+  resetToken: { type: String },
+  resetTokenExpires: { type: Date },
 });
 
 
@@ -281,13 +283,18 @@ app.post('/api/auth/forgot-password', async (req, res) => {
     }
 
     const resetToken = crypto.randomBytes(32).toString('hex');
-    const resetTokenExpires = Date.now() + 60 * 60 * 1000;
+    const resetTokenExpires = Date.now() + 2 * 60 * 1000;
 
     user.resetToken = resetToken;
     user.resetTokenExpires = resetTokenExpires;
+    console.log(user + "user.save()");
+    
     await user.save();
 
-    const resetUrl = `https://puaiso.paruluniversity.ac.in/reset-password?token=${resetToken}`;
+    console.log(`Gebretated token ${resetToken} for user: ${email}`);
+    
+
+    const resetUrl = `http://localhost:5173/reset-password/${resetToken}`;
     const mailOptions = {
       from: process.env.EMAIL,
       to: email,
@@ -297,35 +304,81 @@ app.post('/api/auth/forgot-password', async (req, res) => {
 
     await transporter.sendMail(mailOptions);
 
-    res.status(200).json({ message: 'Password reset link sent to your email.' });
+    res.status(200).json({ message: 'Password reset link sent to your email.', resetToken: resetToken });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Server error' });
   }
 });
 
-app.post('/api/auth/reset-password', async (req, res) => {
-  const { token, newPassword } = req.body;
+// app.get('/reset-password/:token', async (req, res) => {
+//   // const { token, newPassword } = req.body;
+//   const { token } = req.params;
+  
+
+//   // if (!token || !newPassword) {
+//   //   return res.status(400).json({ error: 'Token and new password are required' });
+//   // }
+
+//   try {
+//     console.log(`Looking for user with token ${token} /reset-password/:token`);
+    
+//     const user = await User.findOne({
+//       resetToken: token,
+//       resetTokenExpires: { $gt: Date.now() },
+//     });
+
+//     console.log(`User found: ${user} for token ${token} /reset-password/:token`);
+    
+
+//     if (!user) {
+//       return res.status(400).json({ error: 'Invalid or expired token' });
+//     }
+
+//     res.send(`
+//       <form method="post" action="/api/auth/reset-password/${token}">
+//         <input type="hidden" name="token" value="${token}" />
+//         <input type="password" name="password" required placeholder="Enter new password" />
+//         <input type="submit" value="Reset Password" />
+//       </form>
+//     `);
+//   } catch (error) {
+//     console.error(error);
+//     res.status(500).json({ error: 'Server error' });
+//   }
+// });
+
+app.post('/api/auth/reset-password/:token', async (req, res) => {
+  const { password: newPassword } = req.body;
+  const { token } = req.params;
 
   if (!token || !newPassword) {
     return res.status(400).json({ error: 'Token and new password are required' });
   }
 
   try {
+    console.log(`Looking for user with token ${token} /api/auth/reset-password/:token`);
+    
     const user = await User.findOne({
       resetToken: token,
       resetTokenExpires: { $gt: Date.now() },
     });
 
+    console.log(`User found for token ${token}: ${user} /api/auth/reset-password/:token`);
+
     if (!user) {
       return res.status(400).json({ error: 'Invalid or expired token' });
     }
 
-    const salt = await bcrypt.genSalt(10);
-    user.password = await bcrypt.hash(newPassword, salt);
+    // const salt = await bcrypt.genSalt(10);
+    // user.password = await bcrypt.hash(password, salt);
+    user.password = newPassword;
     user.resetToken = undefined;
     user.resetTokenExpires = undefined;
     await user.save();
+
+    console.log("res of reset token: " + res);
+    
 
     res.status(200).json({ message: 'Password reset successful' });
   } catch (error) {
@@ -381,22 +434,22 @@ app.post('/api/auth/login', async (req, res) => {
   try {
     const user = await User.findOne({ email });
     if (!user) {
-      return res.status(401).json({ error: 'Invalid credentials' });
+      return res.status(401).json({ error: 'Invalid email' });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res.status(401).json({ error: 'Invalid credentials' });
+      return res.status(401).json({ error: 'Invalid password' });
     }
 
     user.loginAt = getCurrentIST();  
     user.location = req.location;    
     await user.save();
 
-    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '2m' });
 
-    res.cookie('token', token, { httpOnly: true, maxAge: 3600000 }); // 1 hour
-    res.cookie('uniqueID', user.uniqueID, { httpOnly: true, maxAge: 3600000 }); // 1 hour
+    res.cookie('token', token, { httpOnly: true, maxAge: 120000 }); // 2 minutes
+    res.cookie('uniqueID', user.uniqueID, { httpOnly: true, maxAge: 120000 }); // 2 minutes
 
     res.json({ 
       message: 'Login successful', 
