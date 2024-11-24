@@ -1,22 +1,25 @@
 /* eslint-disable no-unused-vars */
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, useLocation, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link, useParams } from "react-router-dom";
 import Profile from "../components/Profile";
 import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
 import { del, get, post } from "../utils/API";
-
+import { handleAddMember, handleDeleteTeam, handleLeaveTeam, handleRemoveMember, handleTeamRegister, isParticipantInTeam } from "../utils/hackathonFunction";
+ 
 const Hackathondetails = () => {
+  const location = useLocation();
+  const { teamLeaderId } = useParams();
   const [teamDetails, setTeamDetails] = useState({
     teamName: "",
-    members: [],
     teamCode: "",
-    hackathonId: "",
+    // hackathonId: "",
     teamSize: 0,
     category: "",
     teamLeaderId: "",
+    members: [],
   });
   const [newMember, setNewMember] = useState({
     name: "",
@@ -32,7 +35,6 @@ const Hackathondetails = () => {
   const [copied, setCopied] = useState(false);
   const [isJoining, setIsJoining] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation();
   const [isSubmitting, setIsSubmitting] = useState(false); // New loading state for form submission
   const [isTeamReady, setIsTeamReady] = useState(false); // For controlling button visibility
   const [isRegistering, setIsRegistering] = useState(false); // For disabling the button and showing "Registering..."
@@ -45,13 +47,12 @@ const Hackathondetails = () => {
   const toggleAnnouncementsPopup = () =>
     setIsAnnouncementsOpen(!isAnnouncementsOpen);
 
+
   useEffect(() => {
     const fetchTeamDetails = async () => {
       try {
-        const response = await get(`/api/team-details/${location.state.uniqueID}`);
+        const response = await get(`/api/team-details-by-leader/${teamLeaderId}`);
         if (response.status === 200) {
-          // console.log("team details", response.data.teamCode);
-
           setTeamDetails(response.data);
         } else {
           console.error("Failed to fetch team details:", response.data.message);
@@ -61,191 +62,16 @@ const Hackathondetails = () => {
       }
     };
 
-    if (location.state?.teamCode) {
-      fetchTeamDetails();
+    fetchTeamDetails();
+
+    const uniqueID = localStorage.getItem("uniqueID");
+    if(uniqueID){
+      setNewMember((prevState) => ({
+        ...prevState,
+        uniqueID,
+      }));
     }
-
-    // Retrieve uniqueID from localStorage and set it in newMember state
-    const uniqueID = localStorage.getItem('uniqueID');
-    if (uniqueID) {
-      setNewMember(prevState => ({ ...prevState, uniqueID, email: "", name: "", phone: "" }));
-    }
-  }, [location.state]);
-
-  // const handleRemoveMember = async (memberEmail) => {
-  //   // Optional: Make an API call to remove the member from the backend
-  //   // Example: await post("/api/remove-member", { teamId: teamDetails.teamId, email: memberEmail });
-
-  //   // Remove the member locally from the state
-  //   setTeamDetails((prevState) => ({
-  //     ...prevState,
-  //     members: prevState.members.filter((member) => member.email !== memberEmail),
-  //   }));
-  // };
-
-
-  const handleAddMember = async (e) => {
-    e.preventDefault();
-
-    // Simple form validation
-    if (!newMember.name || !newMember.email || !newMember.phone || !newMember.uniqueID) {
-      alert("Please fill out all fields.");
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(newMember.email)) {
-      alert("Please enter a valid email address.");
-      return;
-    }
-
-    // Phone number validation (must be 10 digits)
-    const phoneRegex = /^\d{10}$/;
-    if (!phoneRegex.test(newMember.phone)) {
-      alert("Please enter a valid 10-digit phone number.");
-      return;
-    }
-
-    // Check if the member already exists based on email
-    const isDuplicateMember = teamDetails.members.some(
-      (member) =>
-        member.email === newMember.email
-      //  ||
-      // member.phone === newMember.phone ||
-      // member.name === newMember.name
-    );
-
-    if (isDuplicateMember) {
-      alert(
-        "A member with this email or phone or name is already part of the team."
-      );
-      return;
-    }
-
-    try {
-      setIsSubmitting(true); // Start loading state
-      console.log("teamDetails", teamDetails);
-
-      console.log("Sending request to join team with data:", {
-        teamCode: teamDetails.teamCode,
-        ...newMember,
-      });
-
-      const response = await post("/api/join-team", {
-        teamCode: teamDetails.teamCode,
-        ...newMember,
-      });
-      console.log("Response from server:", response);
-
-      if (response.status === 200) {
-        setTeamDetails((prevState) => ({
-          ...prevState,
-          members: [...prevState.members, response.data],
-        }));
-        setNewMember({
-          uniqueID: response.data.uniqueID,    // Assuming response.data contains required fields
-          name: response.data.name,
-          email: response.data.email,
-          phone: response.data.phone,
-        }); // Clear form fields
-      }
-    } catch (error) {
-      console.error(
-        "Error adding member:",
-        error.response?.data?.message || "Please try again."
-      );
-    } finally {
-      setIsSubmitting(false); // End loading state
-    }
-  };
-
-  const handleLeaveTeam = async () => {
-    // Confirmation before leaving
-    const confirmLeave = window.confirm("Are you sure you want to leave the team?");
-    if (!confirmLeave) return;
-
-    try {
-      const response = await post("/api/leave-team", {
-        teamId: teamDetails.teamId,
-        email: newMember.email.trim(), // or whichever email you want to use
-        uniqueID: newMember.uniqueID,
-        // ...newMember,
-      });
-
-      console.log("response", response);
-
-
-      if (response.status === 200) {
-        // Update team members to reflect leaving the team
-        setTeamDetails((prevState) => ({
-          ...prevState,
-          members: prevState.members.filter((member) => member.email !== newMember.email), // Remove the member locally
-        }));
-        alert("You have successfully left the team.");
-        navigate("/Dashboard"); // Navigate to dashboard or any other route after leaving
-      }
-    } catch (error) {
-      console.log("Error leaving team:", error);
-      alert("Error leaving team: " + (error.response?.data?.message || "Please try again."));
-    }
-  };
-
-  const handleRemoveMember = async (memberEmail) => {
-    // Confirmation before removing a member
-    const confirmRemove = window.confirm("Are you sure you want to remove this member?");
-    if (!confirmRemove) return;
-
-    try {
-      setIsSubmitting(true); // Start loading state
-
-      // Call the API to remove the member
-      const response = await post("/api/remove-member", {
-        teamId: teamDetails.teamId,
-        email: memberEmail,
-        uniqueID: newMember.uniqueID, // Assuming newMember contains the unique ID
-      });
-
-      if (response.status === 200) {
-        // Update team members to reflect removal
-        setTeamDetails((prevState) => ({
-          ...prevState,
-          members: prevState.members.filter((member) => member.email !== memberEmail),
-        }));
-        alert("Member removed successfully.");
-      }
-    } catch (error) {
-      console.error("Error removing member:", error);
-      alert("Error removing member: " + (error.response?.data?.message || "Please try again."));
-    } finally {
-      setIsSubmitting(false); // End loading state
-    }
-  };
-
-  const handleDeleteTeam = async () => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this team? This action cannot be undone.");
-    if (!confirmDelete) return;
-
-    try {
-      setIsSubmitting(true); // Optional: set loading state
-      const response = await del("/api/delete-team", {
-        data: {
-          teamId: teamDetails.teamId,
-          uniqueID: newMember.uniqueID, // Pass the unique ID of the user
-        },
-      });
-
-      if (response.status === 200) {
-        alert("Team deleted successfully.");
-        navigate("/Dashboard"); // Redirect to another page after deletion
-      }
-    } catch (error) {
-      console.error("Error deleting team:", error);
-      alert("Error deleting team: " + (error.response?.data?.message || "Please try again."));
-    } finally {
-      setIsSubmitting(false); // Reset loading state
-    }
-  };
-
+  }, [teamLeaderId]);
 
   useEffect(() => {
     // Check if the team size requirement is met
@@ -256,67 +82,6 @@ const Hackathondetails = () => {
     }
   }, [teamDetails.members, teamDetails.teamSize]); // This effect will re-check the condition whenever team members or size change
 
-  const handleTeamRegister = async () => {
-    // const validPptLinkRegex =
-    //   /^(https?:\/\/(drive\.google\.com|onedrive\.live\.com|.*\.(pptx?|pdf)))$/;
-    const validPptLinkRegex = /^(https?:\/\/(drive\.google\.com|docs\.google\.com|onedrive\.live\.com|.*\.(pptx?|pdf)))$/;
-
-    if (teamDetails.members.length < teamDetails.teamSize) {
-      alert("All team members must join before registering.");
-      return;
-    }
-
-    // if (!validPptLinkRegex.test(pptLink)) {
-    //   alert(
-    //     "Please provide a valid PPT link (Google Drive, OneDrive, or a direct .ppt/.pptx link)."
-    //   );
-    //   return;
-    // }
-
-    try {
-
-      if (!pptLink) {
-        alert("PPT link is required.");
-        return;
-      }
-      
-      setIsRegistering(true); // Disable the button and show "Registering"
-
-      const response = await post("/api/register-team", {
-        teamId: teamDetails.teamId,
-        uniqueID: newMember.uniqueID,
-        pptLink,
-      });
-
-      console.log(response + "register team response");
-
-
-      if (response.status === 200) {
-        alert("Team Registered Successfully");
-        navigate("/Dashboard");
-      }
-      // else if(response.status === 403){
-      //   alert(response.data.message);
-      // }
-    } catch (error) {
-      // console.error("Failed to register team:", error);
-      if (error.response && error.response.status === 403) {
-        alert(error.response.data.message);
-      }
-      else if (error.response && error.response.status === 400) {
-        alert(error.response.data.message);
-      }
-      else if (error.response && error.response.status === 404) {
-        alert(error.response.data.message);
-      }
-      else {
-        console.error("Failed to register team:", error);
-        alert("Registration failed, please try again.");
-      }
-    } finally {
-      setIsRegistering(false); // Enable the button again
-    }
-  };
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(teamDetails.teamCode);
@@ -472,18 +237,20 @@ const Hackathondetails = () => {
           className="flex flex-col lg:flex-row min-h-screen w-full justify-center items-center lg:items-stretch px-4 lg:space-x-16 md:space-y-14 lg:space-y-0"
         >
           <div className="left-part w-full lg:w-[50%] md:w-[75%] p-4 md:p-0 relative left-div flex-grow space-y-4">
-            <button onClick={toggleJoining}
-              className={`w-full px-4 py-2 text-white rounded-full focus:outline-none transition-transform duration-300 ease-in-out font-bold ${isJoining ? "bg-red-500 hover:bg-red-600" : "bg-green-500 hover:bg-green-600"
-                }`}>
-              {isJoining ? "Cancel Joining" : "Join Team"}
-            </button>
+          {!isParticipantInTeam(teamDetails, newMember.uniqueID) && (
+              <button onClick={toggleJoining}
+                className={`w-full px-4 py-2 text-white rounded-full focus:outline-none transition-transform duration-300 ease-in-out font-bold ${isJoining ? "bg-red-500 hover:bg-red-600" : "bg-green-500 hover:bg-green-600"
+                  }`}>
+                {isJoining ? "Cancel Joining" : "Join Team"}
+              </button>
+            )}
             {isJoining && teamDetails.members.length < teamDetails.teamSize && (
               <div className="first-div p-4 bg-white rounded-[40px]">
                 <h2 className="text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex ml-5 z-30">
                   JOIN TEAM
                 </h2>
                 <form
-                  onSubmit={handleAddMember}
+                   onSubmit={(e) => handleAddMember(e, newMember, teamDetails, setTeamDetails, setNewMember, setIsSubmitting)}
                   className="space-y-4 px-5 text-[#4C5661]"
                 >
                   <div className="mb-4">
@@ -629,14 +396,14 @@ const Hackathondetails = () => {
                           <>
 
                             <button
-                              onClick={() => handleRemoveMember(member.email)}
+                              onClick={() => handleRemoveMember(member.email, teamDetails, newMember, setTeamDetails, setIsSubmitting)}
                               className="text-red-500 hover:text-red-700 font-bold ml-4"
                             >
                               Remove
                             </button>
 
                             <button
-                              onClick={handleLeaveTeam}
+                              onClick={() => handleLeaveTeam(teamDetails, newMember, setTeamDetails, navigate)}
                               className="text-red-400 font-bold rounded-md transition hover:bg-red-700 ml-2"
                             >
                               Leave Team
@@ -650,7 +417,7 @@ const Hackathondetails = () => {
                   </ul>
                 </div>
                 <button
-                  onClick={handleDeleteTeam}
+                  onClick={() => handleDeleteTeam(teamDetails, newMember, setIsSubmitting, navigate)}
                   className={`w-full p-3 bg-red-600 text-white font-bold rounded-md transition duration-300 ease-in-out hover:bg-red-700 ${isSubmitting ? "bg-gray-400 cursor-not-allowed" : ""}`}
                   disabled={isSubmitting}
                 >
@@ -672,7 +439,7 @@ const Hackathondetails = () => {
                 <div className="mt-8">
                   {isTeamReady && ( // Only show the button when team size is met
                     <button
-                      onClick={handleTeamRegister}
+                      onClick={() => handleTeamRegister(teamDetails, newMember, pptLink, setIsRegistering, navigate)}
                       disabled={isRegistering || !pptLink} // Disable when registering or if no PPT link
                       className={`w-full p-3 text-white font-bold rounded-md transition ${isRegistering
                         ? "bg-gray-500 cursor-not-allowed"

@@ -14,6 +14,8 @@ import {
   sendTeamJoinNotificationEmail,
 } from "./mailer.js";
 import { User } from "../../server.js";
+import mongoose from "mongoose";
+
 
 configDotenv();
 
@@ -142,12 +144,9 @@ router.post("/register-team", async (req, res) => {
     }
 
     if (team.teamLeaderId !== uniqueID) {
-      return res
-        .status(403)
-        .json({
-          message:
-            "Only the team leader can register the team for the hackathon",
-        });
+      return res.status(403).json({
+        message: "Only the team leader can register the team for the hackathon",
+      });
     }
 
     if (team.registered) {
@@ -208,8 +207,6 @@ router.get("/registered-teams", async (req, res) => {
   }
 });
 
-
-
 // validate team code on join team page
 router.post("/validate-team-code", async (req, res) => {
   const { teamCode } = req.body;
@@ -225,7 +222,7 @@ router.post("/validate-team-code", async (req, res) => {
     if (team) {
       return res
         .status(200)
-        .json({ valid: true, message: "Team code is valid" });
+        .json({ valid: true, message: "Team code is valid", teamLeaderId: team.teamLeaderId });
     }
     // else if (team.teamSize === team.members.length) {
     //   return res.status(404).json({ valid: false, message: "Team is full" });
@@ -245,6 +242,7 @@ router.post("/validate-team-code", async (req, res) => {
 
 
 router.get("/team-details/:uniqueID", async (req, res) => {
+  // const { uniqueID } = localStorage.getItem("uniqueID");
   const { uniqueID } = req.params;
 
   try {
@@ -261,11 +259,16 @@ router.get("/team-details/:uniqueID", async (req, res) => {
     res.status(200).json({
       teamName: team.teamName,
       teamId: team.teamId,
-      members: team.members.map(({ name, email, role }) => ({
+      members: team.members.map(({ name, email, role, uniqueID }) => ({
         name,
         email,
         role,
+        uniqueID,
       })),
+      teamLeaderId: team.teamLeaderId,
+      teamCode: team.teamCode,
+      category: team.category,
+      teamSize: team.teamSize,
     });
   } catch (error) {
     console.error("Error fetching team details:", error);
@@ -275,8 +278,6 @@ router.get("/team-details/:uniqueID", async (req, res) => {
     });
   }
 });
-
-
 
 // this route is for fetching team details by team code testing purpose only
 router.get("/get-team-by-code/:teamCode", async (req, res) => {
@@ -397,12 +398,10 @@ router.post("/leave-team", async (req, res) => {
     }
 
     if (team.teamLeaderId === uniqueID) {
-      return res
-        .status(403)
-        .json({
-          message:
-            "Team leader cannot leave the team. You must delete the team instead.",
-        });
+      return res.status(403).json({
+        message:
+          "Team leader cannot leave the team. You must delete the team instead.",
+      });
     }
 
     team.members.splice(memberIndex, 1);
@@ -514,4 +513,45 @@ router.get("/teams/:teamId", async (req, res) => {
   }
 });
 
+
+router.get("/team-details-by-leader/:teamLeaderId", async (req, res) => {
+  const { teamLeaderId } = req.params;
+
+  try {
+    const team = await Team.findOne({ teamLeaderId });
+    if(!team) {
+      return res.status(404).json({ message: "Team not found" });
+    }
+    res.status(200).json(team);
+  } catch (error) {
+    console.error("Error fetching team details:", error);
+    res.status(500).json({ message: "Error fetching team details", error: error.message });
+  }
+});
+
+
+// New route to fetch team details by participant's unique ID
+router.get("/team-details-by-participant/:uniqueID", async (req, res) => {
+  const { uniqueID } = req.params;
+try {
+  // Find the participant by uniqueID
+  const participant = await Participant.findOne({ uniqueID });
+  if (!participant) {
+    return res.status(404).json({ message: "Participant not found" });
+  }
+
+  // Find the team by teamId from the participant's data
+  const team = await Team.findOne({ teamId: participant.team.teamId });
+  if (!team) {
+    return res.status(404).json({ message: "Team not found" });
+  }
+
+  res.status(200).json(team);
+} catch (error) {
+  console.error("Error fetching team details:", error);
+  res.status(500).json({ message: "Error fetching team details", error: error.message });
+}
+});
+
 export default router;
+

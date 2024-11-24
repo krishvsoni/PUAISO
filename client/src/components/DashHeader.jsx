@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { Link, useNavigate } from "react-router-dom";
+import { get } from "../utils/API";
 
 const DashHeader = ({
   toggleAnnouncementsPopup,
@@ -10,16 +11,47 @@ const DashHeader = ({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAnnouncementBadge, setShowAnnouncementBadge] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [teamLeaderId, setTeamLeaderId] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
       setIsAuthenticated(true);
+      fetchProfileDetails();
     } else {
       navigate("/login");
     }
   }, [navigate]);
+
+  const fetchProfileDetails = async () => {
+    try {
+      const response = await get("/api/profile");
+      const { uniqueID } = response.data;
+      fetchTeamDetails(uniqueID);
+    } catch (error) {
+      console.error("Error fetching profile details:", error);
+    }
+  };
+
+  const fetchTeamDetails = async (uniqueID) => {
+    try {
+      const response = await get(`/api/team-details-by-participant/${uniqueID}`);
+      if (response.status === 200) {
+        setTeamLeaderId(response.data.teamLeaderId);
+      }
+    } catch (error) {
+      console.error("Error fetching team details:", error);
+    }
+  };
+
+  const handleHackathonClick = () => {
+    if (teamLeaderId) {
+      navigate(`/hackathondetails/${teamLeaderId}`);
+    } else {
+      navigate("/teamup");
+    }
+  };
 
   const handleAnnouncementClick = () => {
     toggleAnnouncementsPopup();
@@ -81,9 +113,9 @@ const DashHeader = ({
           <Link to="/events#seminar" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Seminar
           </Link>
-          <Link to="/teamup" className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
+          <p onClick={handleHackathonClick} className="hover:text-black relative inline-block transition-transform duration-300 ease-in-out hover:scale-110">
             Hackathon
-          </Link>
+          </p>
         </nav>
       </div>
 
@@ -120,22 +152,22 @@ const DashHeader = ({
             </a>
           </div>
           <button onClick={handleMenuToggle} aria-label="Toggle navigation menu relative inline-block transition-transform duration-300 ease-in-out hover:scale-110"
-              className="flex justify-center w-8 h-8 rounded-xl sm:hidden">
+            className="flex justify-center w-8 h-8 rounded-xl sm:hidden">
             <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="text-[#3E3F4E]"
-              >
-                <line x1="4" y1="8" x2="20" y2="8" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="16" x2="20" y2="16" />
-              </svg>
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="text-[#3E3F4E]"
+            >
+              <line x1="4" y1="8" x2="20" y2="8" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
           </button>
         </div>
       )}
-      
+
       {isMenuOpen && (
         <div className="animate-slide-in-top absolute right-3 top-[67px] backdrop-blur-[300px] flex flex-row justify-start bg-white bg-opacity-[100%] z-20 rounded-[20px] text-right">
           <nav className="flex flex-col font-medium text-xl w-[140px] space-y-4 pr-5 py-8">
@@ -148,9 +180,9 @@ const DashHeader = ({
             <Link to="/events#seminar" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
               Seminar
             </Link>
-            <Link to="/teamup" className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110" style={{ color: "#29292B" }}>
+            <p onClick={handleHackathonClick} className="outfit relative inline-block transition-transform duration-300 ease-in-out hover:scale-110 cursor-pointer" style={{ color: "#29292B" }}>
               Hackathon
-            </Link>
+            </p>
           </nav>
         </div>
       )}
@@ -171,16 +203,16 @@ const DashHeader = ({
           }
 
           .header-section {
-  opacity: 0;
-  transform: translateY(-50px); /* Slide in from the top */
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
+            opacity: 0;
+            transform: translateY(-50px); /* Slide in from the top */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+          }
 
-/* Slide in and fade in */
-.header-section.slide-in-top {
-  opacity: 1;
-  transform: translateY(0); /* Move to its original position */
-}
+          /* Slide in and fade in */
+          .header-section.slide-in-top {
+            opacity: 1;
+            transform: translateY(0); /* Move to its original position */
+          }
         `}
       </style>
     </header>

@@ -127,4 +127,6 @@ router.get("/profileDetails", authenticate, async (req, res) => {
   }
 });
 
+export { authenticate}
+
 export default router;

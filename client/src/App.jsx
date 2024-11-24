@@ -31,7 +31,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} /> 
             <Route path="/history" element={<History />} /> 
             <Route path="/events" element={<Events />} /> 
-            <Route path="/hackathondetails" element={<Hackathondetails />} />
+            <Route path="/hackathondetails/:teamLeaderId" element={<Hackathondetails />} />
             <Route path="/jointeam" element={<Jointeam />} />
             <Route path="/teamup" element={<Teamup />} />
             <Route path="/createteam" element={<Createteam />} />

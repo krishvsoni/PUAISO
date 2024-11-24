@@ -59,13 +59,17 @@ const Teamup = () => {
     }
   };
 
+
   useEffect(() => {
     const fetchApplicationStatus = async () => {
       try {
         const response = await get("/api/profile/profileDetails");
+        console.log("hc " + response);
+        
         const { applicationStatus, teamDetails } = response.data;
         setApplicationStatus(applicationStatus);
         setTeamDetails(teamDetails);
+
       } catch (error) {
         console.error("Error fetching application status:", error);
       }
@@ -73,6 +77,7 @@ const Teamup = () => {
 
     fetchApplicationStatus();
   }, []);
+
 
   // Show or hide the button based on scroll position
   const toggleVisibility = () => {

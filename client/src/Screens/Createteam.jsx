@@ -22,7 +22,7 @@ const Createteam = () => {
   const navigate = useNavigate();
   const location = useLocation();
   // const uniqueID = localStorage.getItem("uniqueID");
-  const { teamLeaderId } = location.state;
+  const teamLeaderId = localStorage.getItem("uniqueID");
   const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(false); // New loading state
 
@@ -88,7 +88,7 @@ const Createteam = () => {
         // Handle success
         const { teamId, teamCode } = response.data;
         console.log("Team created successfully:", teamId, teamCode);
-        navigate("/hackathondetails", { state: { teamId, teamCode, teamName, teamSize, category } });
+        navigate(`/hackathondetails/${teamLeaderId}`, { state: { teamId, teamCode, teamName, teamSize, category } });
       } else {
         setError(response.data.message || "Failed to create team");
       }

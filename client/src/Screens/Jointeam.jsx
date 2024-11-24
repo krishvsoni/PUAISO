@@ -43,7 +43,9 @@ const Jointeam = () => {
       const response = await post("/api/validate-team-code", { teamCode });
       console.log(response);
       if (response.data.valid) {
-        navigate("/hackathondetails", { state: { teamCode: teamCode } });
+        const uniqueID = localStorage.getItem('uniqueID');
+        const teamLeaderId = response.data.teamLeaderId;
+        navigate(`/hackathondetails/${teamLeaderId}`, { state: { teamCode: teamCode, uniqueID: uniqueID } });
       } else {
         setError(response.data.message);
         console.error("Failed to validate team code:", response.data.message);

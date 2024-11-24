@@ -446,10 +446,10 @@ app.post('/api/auth/login', async (req, res) => {
     user.location = req.location;    
     await user.save();
 
-    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '2m' });
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1hr' });
 
-    res.cookie('token', token, { httpOnly: true, maxAge: 120000 }); // 2 minutes
-    res.cookie('uniqueID', user.uniqueID, { httpOnly: true, maxAge: 120000 }); // 2 minutes
+    res.cookie('token', token, { httpOnly: true, maxAge: 3600000 }); // 1 hour
+    res.cookie('uniqueID', user.uniqueID, { httpOnly: true, maxAge: 3600000 }); // 1 hour
 
     res.json({ 
       message: 'Login successful', 
