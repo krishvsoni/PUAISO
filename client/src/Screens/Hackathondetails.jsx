@@ -6,7 +6,7 @@ import Notification from "../components/Notification";
 import Announcements from "../components/Announcements";
 import Footer from "../components/Footer";
 import DashHeader from "../components/DashHeader";
-import { del, get, post } from "../utils/API";
+import {  get, post } from "../utils/API";
 import { handleAddMember, handleDeleteTeam, handleLeaveTeam, handleRemoveMember, handleTeamRegister, isParticipantInTeam } from "../utils/hackathonFunction";
  
 const Hackathondetails = () => {
@@ -329,6 +329,8 @@ const Hackathondetails = () => {
               <h1 className="relative text-[45px] md:text-[60px] lg:text-[90px] font-bold text-[#3E3F4E] roboto-flex ml-10 z-30">
                 TEAM DETAILS
               </h1>
+              <div className="mt-6 px-10 text-[#4C5661] animate-pulse">Registration will appear once the team size matches the number set by the captain. </div>
+
               <div className="mt-6 px-10 text-[#4C5661]">
                 <div className="mb-4">
                   <label className="block text-sm font-bold mb-2 montserrat cursor-not-allowed">
@@ -402,12 +404,7 @@ const Hackathondetails = () => {
                               Remove
                             </button>
 
-                            <button
-                              onClick={() => handleLeaveTeam(teamDetails, newMember, setTeamDetails, navigate)}
-                              className="text-red-400 font-bold rounded-md transition hover:bg-red-700 ml-2"
-                            >
-                              Leave Team
-                            </button>
+
 
                           </>
 
@@ -423,6 +420,7 @@ const Hackathondetails = () => {
                 >
                   {isSubmitting ? "Deleting..." : "Delete Team"}
                 </button>
+                <div> 
                 {teamDetails.members.length === teamDetails.teamSize && (
                   <div className="mb-4">
                     <label className="block text-sm font-bold mb-2 montserrat">
@@ -449,6 +447,7 @@ const Hackathondetails = () => {
                       {isRegistering ? "Registering..." : "Register"}
                     </button>
                   )}
+                  </div>
                 </div>
               </div>
             </div>

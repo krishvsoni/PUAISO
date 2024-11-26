@@ -77,7 +77,7 @@ const Events = () => {
           }
         });
       },
-      { threshold: 0.1 } // Trigger when 10% of the section is visible
+      { threshold: 0.1 } 
     );
     const EvesectionElement = EvesectionRef.current;
     const EvecarsectionElement = EvecarsectionRef.current;
@@ -140,7 +140,7 @@ const Events = () => {
           className="fixed bottom-4 right-4 p-3 bg-blue-500 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 z-50"
         >
           <img
-            src="/gototop.png" // Update the path according to where your image is stored
+            src="/gototop.png" 
             alt="Go to top"
             className="w-6 h-6"
           />

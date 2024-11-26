@@ -33,6 +33,8 @@ const hackathonDetails = {
   instructions: "Submit a PPT and code repository link.",
 };
 
+export { hackathonDetails };
+
 // Create an API endpoint to serve hackathon details
 router.get("/hackathon", (req, res) => {
   res.status(200).json(hackathonDetails);

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { Link, useNavigate } from "react-router-dom";
@@ -93,7 +94,7 @@ const DashHeader = ({
       <div className="flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
         <div className="flex items-center gap-2">
           <img
-            src="logo.png"
+            src="../../public/logo.png"
             alt="PUAISO Logo"
             className="h-10 lg:h-12 xl:h-14"
           />

@@ -8,6 +8,7 @@ const AnnouncementCard = () => {
 
   useEffect(() => {
     get("/api/announcements")
+    
       .then((response) => {
         if (Array.isArray(response.data)) {
           setAnnouncementData(response.data);

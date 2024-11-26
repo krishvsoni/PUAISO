@@ -103,7 +103,7 @@ const EventsCard = () => {
   }
 
   return (
-    <div className="flex lg:flex-nowrap space-x-6 mt-5 lg:px-0 px-4">
+    <div className="flex lg:flex-nowrap font-semibold space-x-6 mt-5 lg:px-0 px-4">
       {/* Filter buttons */}
       <div className="w-[200px]">
         <div className="space-y-2">

@@ -45,14 +45,14 @@ const NotificationCard = () => {
           setError("Unexpected response status: " + response.status);
         }
       } catch (error) {
-        console.error("Error fetching notifications:", {
+        console.error("Error fetching notification", {
           message: error.message,
           response: error.response ? {
             status: error.response.status,
             data: error.response.data
           } : "No response data"
         });
-        setError("Error fetching notifications. Please try again.");
+        setError("");
       } finally {
         setLoading(false);
       }
