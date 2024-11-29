@@ -1,10 +1,3 @@
-/*
-
-fetch participant route is remaining
-and final hackathon initialization is remaining
-
-*/
-
 import express from "express";
 import bodyParser from "body-parser";
 import { config as configDotenv } from "dotenv";
@@ -14,7 +7,6 @@ import {
   sendTeamJoinNotificationEmail,
 } from "./mailer.js";
 import { User } from "../../server.js";
-import mongoose from "mongoose";
 
 
 configDotenv();
@@ -34,6 +26,29 @@ const hackathonDetails = {
 };
 
 export { hackathonDetails };
+
+
+
+const authenticate = async (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+configDotenv();
+  if (!token) {
+    return res.status(401).json({ message: 'No token provided' });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.userId = decoded.uniqueID;
+    req.user = await User.findById(decoded.userId)
+    next();
+  } catch (error) {
+    res.status(401).json({ message: 'Invalid or expired token' });
+}
+};
+
+
+
 
 // Create an API endpoint to serve hackathon details
 router.get("/hackathon", (req, res) => {
@@ -70,7 +85,7 @@ const generateTeamCode = (teamName) => {
   return `${teamName.replace(/\s+/g, "").toUpperCase()}-${randomPart}`;
 };
 
-router.post("/create-team", async (req, res) => {
+router.post("/create-team", authenticate,async (req, res) => {
   const {
     teamName,
     teamLeaderId,
@@ -210,7 +225,7 @@ router.get("/registered-teams", async (req, res) => {
 });
 
 // validate team code on join team page
-router.post("/validate-team-code", async (req, res) => {
+router.post("/validate-team-code", authenticate, async (req, res) => {
   const { teamCode } = req.body;
 
   try {
@@ -350,7 +365,7 @@ router.post("/join-team", async (req, res) => {
 });
 
 // Delete a team
-router.delete("/delete-team", async (req, res) => {
+router.delete("/delete-team",authenticate, async (req, res) => {
   const { teamId, uniqueID } = req.body;
   const { hackathonId } = hackathonDetails;
 
@@ -379,7 +394,7 @@ router.delete("/delete-team", async (req, res) => {
 });
 
 // Leave a team
-router.post("/leave-team", async (req, res) => {
+router.post("/leave-team", authenticate, async (req, res) => {
   const { teamId, email, uniqueID } = req.body;
   // const uniqueID = req.uniqueID;
 
@@ -431,7 +446,7 @@ router.post("/leave-team", async (req, res) => {
   }
 });
 
-router.post("/remove-member", async (req, res) => {
+router.post("/remove-member",authenticate, async (req, res) => {
   const { teamId, email, uniqueID } = req.body; // Get uniqueID from request body
 
   try {

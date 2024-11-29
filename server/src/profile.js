@@ -4,6 +4,9 @@ import { User } from './server.js';
 import { getCurrentIST } from '../authHistory/getCurrentIST.js'; 
 import { configDotenv } from 'dotenv';
 const router = express.Router();
+
+
+
 const authenticate = async (req, res, next) => {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
@@ -14,7 +17,7 @@ configDotenv();
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    // req.userId = decoded.userId;
+    req.userId = decoded.uniqueID;
     req.user = await User.findById(decoded.userId)
     next();
   } catch (error) {
